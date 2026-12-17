@@ -19,4 +19,5 @@
 - What are the minimum supported hardware profiles and the hosted deployment target for cross-device use?
 - What is the measured beginner time budget for M01/P01 and later projects?
 - Which exact Make and Zapier connectors are available on free plans for P08/P09 at lesson publication?
+- Will published assessments be open-book self-checks, or will scored question banks and keys live outside the public repository? Public Git history cannot keep committed keys secret.
 

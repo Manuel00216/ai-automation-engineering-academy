@@ -1,5 +1,7 @@
 # Curriculum map
 
+Planning summary. The canonical module sequence and authoring contract are in [CURRICULUM.md](../CURRICULUM.md).
+
 The blueprint describes 90 **study sessions**, nominally 2–3 hours each. Calendar dates should be generated from each learner's start date and rest days; they are not fixed consecutive deadlines. The amount of work must be tested with beginners before it is promised as a 90-calendar-day outcome.
 
 | Course | Sessions | Modules | Main competency |

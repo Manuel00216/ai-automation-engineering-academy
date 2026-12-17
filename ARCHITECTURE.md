@@ -30,6 +30,12 @@ Make and Zapier: course practice environments, not grade authorities
 
 Outbound jobs need correlation IDs, idempotency keys, timeouts, bounded retries, and sanitized logs. Inbound callbacks need schema validation, authenticated origin/signature where supported, event IDs, and replay protection. A provider outage must not block core learning. Sensitive outgoing messages and financial drafts require a human approval step.
 
+## Engagement and notifications
+
+XP uses a server-side append-only reward ledger with a unique qualifying source event. Streaks use meaningful study activity in the learner's timezone and respect planned rest days; missed dates never erase completed work. Ranks require assessment and project evidence, not XP alone.
+
+Laravel's scheduler selects reminder candidates; queued delivery rechecks current preferences and task completion, enforces quiet hours, and deduplicates user/event/channel/window. In-app messages are the default; push and weekly reports require opt-in. No routine learner progress is sent to administrators.
+
 ## Client and operations boundaries
 
 Start with a responsive web app. Add a manifest/service worker only after core flows work. Cache versioned public assets and selected non-sensitive lesson material; keep authenticated submissions, grades, credentials, and answer keys network-only. Cross-device progress requires the same reachable Laravel backend. Document local Windows development separately from any HTTPS deployment, backup, scheduler, queue, and restoration procedure.

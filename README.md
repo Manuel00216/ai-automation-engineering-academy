@@ -6,19 +6,22 @@ An open learning project for aspiring AI automation engineers. The planned progr
 
 **Current progress:** [Project status](docs/STATUS.md) shows what exists, what is open, and the next gate. Contributors and AI agents should read [AGENTS.md](AGENTS.md) before changing the repository.
 
-## Start here
+## Project documents
 
-- [Phase 0 baseline and exit gate](docs/PHASE_0.md)
-- [Architecture and curriculum review](docs/REVIEW.md)
-- [Product scope and release priorities](docs/PRODUCT.md)
-- [Curriculum map](docs/CURRICULUM_MAP.md)
-- [Project inventory](docs/PROJECTS.md)
-- [Free access matrix](docs/FREE_PATH.md)
-- [Architecture decisions](docs/DECISIONS.md)
-- [Technology stack](STACK.md)
-- [Application architecture](docs/ARCHITECTURE.md)
-- [Development roadmap](docs/ROADMAP.md)
-- [Risk register](docs/RISKS.md)
+| Read for | Document |
+| --- | --- |
+| Current progress and next task | [STATUS.md](docs/STATUS.md), [MEMORY.md](MEMORY.md), [CHANGELOG.md](CHANGELOG.md) |
+| Product scope and acceptance | [PRD.md](PRD.md) |
+| Course and project plan | [CURRICULUM.md](CURRICULUM.md), [PROJECTS.md](PROJECTS.md) |
+| Verified sources and free alternatives | [RESOURCES.md](RESOURCES.md), [FREE_PATH.md](docs/FREE_PATH.md) |
+| Stack, service boundaries and data | [STACK.md](STACK.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DATABASE.md](DATABASE.md) |
+| Interface and working standards | [DESIGN.md](DESIGN.md), [RULES.md](RULES.md), [AGENTS.md](AGENTS.md) |
+| Phases and quality gates | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [TESTING.md](TESTING.md), [Phase 0 exit gate](docs/PHASE_0.md) |
+| Decisions, risks and review | [DECISIONS.md](docs/DECISIONS.md), [RISKS.md](docs/RISKS.md), [REVIEW.md](docs/REVIEW.md) |
+| Licensing and acknowledgments | [LICENSE](LICENSE), [CONTENT_LICENSE.md](CONTENT_LICENSE.md), [ATTRIBUTIONS.md](ATTRIBUTIONS.md) |
+| Actual and planned folders | [STRUCTURE.md](STRUCTURE.md), [content templates](content/README.md) |
+
+The named documents are specifications at this stage. Full lesson manuscripts, project fixtures, assessment banks, and final ERD are [Phase 1 work](IMPLEMENTATION_PLAN.md).
 
 ## Open locally in VS Code
 

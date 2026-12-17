@@ -1,5 +1,7 @@
 # Product scope and release priorities
 
+Planning summary. The canonical acceptance specification is [PRD.md](../PRD.md).
+
 ## Learner promise
 
 Help a beginner gradually gain the knowledge and practical judgment to design, build, evaluate, and explain AI-assisted business automations. The course should make deterministic automation and failure handling as visible as AI prompting. A learner should leave with reproducible examples and evidence of what worked, what failed, and what needed human approval.

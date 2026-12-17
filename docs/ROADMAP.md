@@ -1,5 +1,7 @@
 # Development roadmap
 
+Planning summary. The canonical phase task list and gates are in [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md).
+
 The **phase numbers** below describe building the project. The **P0–P3 labels** in `docs/PRODUCT.md` describe release priority. The 90 learner study sessions are a separate schedule. Estimates come from the blueprint and must be revised after the beginner pilot and Phase 1 review.
 
 | Phase | Blueprint estimate | Outcome | State / gate |

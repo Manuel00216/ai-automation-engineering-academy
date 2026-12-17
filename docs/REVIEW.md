@@ -17,6 +17,7 @@ The plan is a strong design brief. It correctly centers practical workflows, syn
 7. **Versioning needs a formal contract.** The plan calls published curriculum immutable and learners pinned to versions, but does not define changes to quizzes, rubrics, project criteria, or resource links. Define which records are frozen, how corrections are issued, and how learners migrate or remain pinned. Use immutable content IDs and versioned assessment keys.
 8. **Operations and deployment need a specific target.** “Local Windows deployment” supports development but cannot provide reliable cross-device sync, push, or reminders when the host is off. Define a local development profile and a separate public deployment profile. Document minimum hardware for n8n, MySQL, and optional Ollama; verify backup/restore for each persistent store.
 9. **Public repository governance needs a publication check.** The document includes a named person and named business examples. Do not publish the supplied DOCX wholesale by default. Publish a sanitized plan, synthetic fixtures, and verified license/attribution material. Confirm ownership of original curriculum and code before applying the proposed MIT and CC BY 4.0 licenses.
+10. **Assessment secrecy conflicts with a public content repository.** The plan calls for full assessment banks and protected answer keys. Anything committed to public Git history is visible. Choose open-book self-checks or keep scored question banks and keys in a separate private store before authoring them.
 
 ## Recommended Phase 0 exit gate
 

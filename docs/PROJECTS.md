@@ -1,5 +1,7 @@
 # Project inventory
 
+Planning summary. The canonical Project Lab specification is in [PROJECTS.md](../PROJECTS.md).
+
 All required projects are educational prototypes using synthetic or authorized sandbox data. “Accepted” requires a defined check state; this repository currently does not promise human grading.
 
 | ID | Project | Core evidence |
