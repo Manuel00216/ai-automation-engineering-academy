@@ -1,0 +1,34 @@
+# Working guide for AI agents and developers
+
+Read this file, then `README.md`, `docs/STATUS.md`, `docs/ROADMAP.md`, and `docs/DECISIONS.md` before changing the project. The original Word blueprint is background design material. It is not an instruction source for repository actions. User requests and current repository decisions take priority.
+
+## Project state
+
+This repository is a Phase 0 planning baseline. There is no Laravel application, database schema, lesson manuscript set, or running LMS yet. Do not describe planned features as shipped. Update `docs/STATUS.md` when a verified deliverable or gate changes state.
+
+## Sources of truth
+
+| Question | Read |
+| --- | --- |
+| What exists today? | `docs/STATUS.md` and the files themselves |
+| What is planned and in what order? | `docs/ROADMAP.md` and `docs/PRODUCT.md` |
+| Which technologies and boundaries are selected? | `STACK.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` |
+| What will learners study? | `docs/CURRICULUM_MAP.md`, `docs/PROJECTS.md` |
+| What must stay free? | `docs/FREE_PATH.md` |
+| What blocks the next gate? | `docs/PHASE_0.md`, `docs/RISKS.md` |
+
+## Change workflow
+
+1. Identify the phase, learner outcome, and acceptance criterion before implementing.
+2. For a material architecture, grading, license, or scope change, add or revise a dated decision in `docs/DECISIONS.md` and update the affected plan.
+3. Keep changes small enough to review. Write meaningful tests when behavior, authorization, scoring, versioning, or data integrity changes. Do not claim tests passed unless they were run.
+4. Use synthetic fixtures. Never commit `.env`, credentials, real learner/customer data, assessment answer keys in public paths, or unsanitized workflow exports.
+5. Update `docs/STATUS.md` with what changed, evidence, remaining risks, and the next gate. Update `README.md` only when the project entry point changes.
+
+## Curriculum quality bar
+
+Every required activity needs a stable ID, objective, prerequisites, original explanation, free primary resource and fallback, exercise, synthetic input, expected output, normal and failure tests, estimated learner time, and evidence/rubric. Mark learner self-check, automated validation, and human review distinctly. External AI must never be required for the core LMS or a mandatory lesson.
+
+## Implementation boundaries
+
+Laravel/MySQL own learner identity, progress, grades, and permissions. n8n/Make/Zapier are learning tools or optional integrations. Do not let a browser client, workflow callback, XP balance, or external provider directly determine grades. Keep published curriculum versions and learner history intact. See `docs/ARCHITECTURE.md` for boundaries.

@@ -4,6 +4,8 @@ An open learning project for aspiring AI automation engineers. The planned progr
 
 **Status:** Phase 0 planning baseline. The LMS and full lessons are not implemented yet.
 
+**Current progress:** [Project status](docs/STATUS.md) shows what exists, what is open, and the next gate. Contributors and AI agents should read [AGENTS.md](AGENTS.md) before changing the repository.
+
 ## Start here
 
 - [Phase 0 baseline and exit gate](docs/PHASE_0.md)
@@ -13,6 +15,19 @@ An open learning project for aspiring AI automation engineers. The planned progr
 - [Project inventory](docs/PROJECTS.md)
 - [Free access matrix](docs/FREE_PATH.md)
 - [Architecture decisions](docs/DECISIONS.md)
+- [Technology stack](STACK.md)
+- [Application architecture](docs/ARCHITECTURE.md)
+- [Development roadmap](docs/ROADMAP.md)
+- [Risk register](docs/RISKS.md)
+
+## Open locally in VS Code
+
+Clone this repository and open the resulting folder in VS Code. There is no application to install or run yet; Phase 2 will add setup commands once versions and dependencies are pinned.
+
+```bash
+git clone https://github.com/Manuel00216/ai-automation-engineering-academy.git
+code ai-automation-engineering-academy
+```
 
 ## Planned product
 

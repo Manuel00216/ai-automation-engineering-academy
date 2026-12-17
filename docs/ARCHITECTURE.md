@@ -1,0 +1,45 @@
+# Proposed application architecture
+
+**State:** planning only. This document describes the target boundaries; no services or migrations are implemented. Detailed schema and deployment choices are Phase 1 deliverables.
+
+## Core request path
+
+```text
+Browser / optional installed PWA
+  -> Blade + Livewire UI
+  -> Laravel routes, validation, policies
+  -> domain actions/services
+  -> Eloquent + MySQL
+```
+
+Keep a modular monolith. Course, Learning, Project, Assessment, Portfolio, Resource, and Administration are domain areas within one Laravel app. MySQL is authoritative for enrollments, progress, project evidence, assessment attempts, and content publication. Calculate completion and competency on the server. Keep schedules and XP separate from mastery.
+
+## Content and versioning
+
+Author original content in version-controlled files, then import it through stable IDs. Published curriculum versions should be immutable for enrolled learners. Phase 1 must define how corrections to lessons, question keys, rubrics, and resources are released and whether a learner can migrate to a newer version without losing history. The database must enforce ownership, foreign keys, uniqueness, and transactional completion/reward writes.
+
+## Optional integrations
+
+```text
+Laravel queue / integration adapter
+  -> n8n on a separate private service
+  -> optional local Ollama or eligible cloud AI
+
+Make and Zapier: course practice environments, not grade authorities
+```
+
+Outbound jobs need correlation IDs, idempotency keys, timeouts, bounded retries, and sanitized logs. Inbound callbacks need schema validation, authenticated origin/signature where supported, event IDs, and replay protection. A provider outage must not block core learning. Sensitive outgoing messages and financial drafts require a human approval step.
+
+## Client and operations boundaries
+
+Start with a responsive web app. Add a manifest/service worker only after core flows work. Cache versioned public assets and selected non-sensitive lesson material; keep authenticated submissions, grades, credentials, and answer keys network-only. Cross-device progress requires the same reachable Laravel backend. Document local Windows development separately from any HTTPS deployment, backup, scheduler, queue, and restoration procedure.
+
+## Planned data areas
+
+- Curriculum: programs, versions, courses, modules, lessons, activities, resources.
+- Learner records: users, enrollments, progress, study sessions, journals, skills.
+- Evidence and grading: projects, tasks, submissions, assessments, attempts, rubric results, portfolio items.
+- Operations: notifications/preferences/deliveries, audit logs, integration events.
+- Engagement: XP ledger, achievements, streaks, goals, schedules.
+
+See `docs/DECISIONS.md` for choices still open before defining exact columns and migrations.
