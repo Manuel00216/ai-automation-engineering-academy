@@ -35,7 +35,7 @@ Help a beginner gradually design, build, test, and explain AI-assisted business 
 
 ## Experience direction
 
-Navigation: Home, Learn, Projects, Skills, Resources, Portfolio, Profile; admin tools separate. Desktop uses a sidebar, central visual path, and optional progress panel. Mobile uses a vertical path, touch-sized cards, and bottom navigation. Provide a linear text alternative to the visual path, readable lesson area, visible focus, clear error/offline states, and progress labels that do not rely on color alone. Learners may revisit completed/reference lessons. Rescheduling must preserve original planned and actual dates. No public leaderboard, limited lives, paid streak recovery, or pressure messaging. Use original engineering-themed visuals, not copied branding or assets.
+Navigation: Home, Learn, Projects, Skills, Resources, Portfolio, Profile; admin tools separate. Desktop uses a sidebar, central visual path, and optional progress panel. Mobile uses a vertical path, touch-sized cards, and bottom navigation. Provide a linear text alternative to the visual path, readable lesson area, visible focus, clear error/offline states, and progress labels that do not rely on color alone. Learners may revisit completed/reference lessons. Rescheduling must preserve original planned and actual dates. No public leaderboard, limited lives, paid streak recovery, or pressure messaging. Use original engineering-themed visuals, not copied branding or assets. First-slice screens, flows, and responsive states are drafted in [UX.md](UX.md), which also records how a Duolingo-style guided path is used as a reference only.
 
 ## One-phase-at-a-time procedure
 

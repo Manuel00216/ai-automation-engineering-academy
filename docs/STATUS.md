@@ -4,11 +4,11 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 
 ## Current state
 
-**Phase 0 gate closed; Phase 1 design is under way.** The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has only a proposed draft of first-slice acceptance examples and five accepted first-slice decisions (ADR-012 to ADR-016); UX flows, backend actions/authorization, and the ERD have not started, and Phase 2 Laravel implementation has not started. No runnable LMS, full course, graduation assessment, or final ERD exists.
+**Phase 0 gate closed; Phase 1 design is under way.** The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has a proposed draft of first-slice acceptance examples, five accepted first-slice decisions (ADR-012 to ADR-016), and a proposed draft of first-slice UX flows and responsive states with six open questions; backend actions/authorization and the ERD have not started, and Phase 2 Laravel implementation has not started. No runnable LMS, full course, graduation assessment, or final ERD exists.
 
 | Work | State | Evidence or blocker |
 | --- | --- | --- |
-| Public repo, MIT/CC BY split, centralized documentation | Done | Root README/policies and the seven canonical `docs/` documents |
+| Public repo, MIT/CC BY split, centralized documentation | Done | Root README/policies and the canonical `docs/` documents (seven, plus `UX.md` added in Phase 1) |
 | Blueprint review and risk analysis | Done | Active findings in [DECISIONS.md](DECISIONS.md) |
 | M01/P01 pilot content | Internal draft check passed; learner review later | [Seven lessons](../content/pilot/M01.md), [project brief](../content/pilot/P01.md), [starter workflow](../content/pilot/workflows/P01-M01-segment.json), synthetic fixtures and expected outcomes |
 | Beginner time trial | Scheduled after Phase 4 slice | Requires a usable interactive learning flow and observed completion times |
@@ -17,12 +17,13 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 | Curriculum correction/version contract | Decided for first slice | Enrollment pin and immutable published scoring content in [DECISIONS.md](DECISIONS.md); exact ERD is Phase 1 work |
 | Local/reachable deployment profiles | Local pilot defined; hosted profile later | Official local n8n route and Node support in [ARCHITECTURE.md](ARCHITECTURE.md); machine minimum needs Phase 4 measurement, reachable HTTPS deployment is later work |
 | Phase 1 first-slice acceptance examples | Drafted and proposed; examples not yet reviewed; five related questions decided | [46 examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft) and the decisions in [DECISIONS.md](DECISIONS.md) (ADR-012 to ADR-016); no example is implemented or tested yet |
-| Phase 1 UX flows, backend actions/authorization, ERD | Not started | Follow the maintainer's review of the examples |
+| Phase 1 UX flows and responsive states | Drafted and proposed; unreviewed; six open questions (UQ-1 to UQ-6) with recommended defaults, none accepted | [UX.md](UX.md): 20 screens, 10 flows, responsive and accessibility requirements; text wireframes only, no visual design, nothing built or learner-tested. `scripts/verify_phase0.py` checks that it accounts for all 46 acceptance examples and that its IDs are consistent; that is a consistency check, not a design review |
+| Phase 1 backend actions/authorization, ERD | Not started | Follow the maintainer's review of the examples and the UX questions |
 | Laravel application and tests | Not started | Phase 2 after Phase 1 gate |
 
 ## Next task
 
-Review the drafted [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft); their five open questions are decided in ADR-012 to ADR-016. Then continue Phase 1 with the first-slice UX flows and responsive states, backend actions/authorization, and the ERD. Close that design gate before scaffolding the Laravel application. A learner trial follows the usable slice in Phase 4.
+Review the drafted [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft) and the [UX flows](UX.md), and answer UQ-1 to UQ-6 in UX.md (accepted defaults become ADR-017 onward). Then continue Phase 1 with backend actions/authorization and the ERD, which carry the requirements listed at the end of UX.md. Close that design gate before scaffolding the Laravel application. A learner trial follows the usable slice in Phase 4.
 
 ## Phase 0 gate evidence
 
@@ -51,5 +52,6 @@ Checks were run by the project authoring agent on 18 December 2026. The n8n test
 | 2026-12-18 | Made the starter workflow trim `sku` before the empty check; matched M01-S06 and the P01 starter note | Gap above closed for the SKU field and verified in n8n (see “SKU trim fix”). The public fixture is unchanged at seven rows, so the whitespace cases are not in `products.csv`; trimming `product_name` and storing trimmed values remain M02 work |
 | 2026-12-18 | Drafted Phase 1 first-slice acceptance examples in QUALITY.md: 46 examples, traceability to PLAN behaviors, M01 sessions and the P01 rubric, and five open questions | Proposed and unreviewed; nothing is implemented or tested. Open questions recorded in DECISIONS.md. `scripts/verify_phase0.py` now checks that example IDs are unique and every cited ID is defined |
 | 2026-12-18 | Accepted the recommended defaults for the five first-slice questions: validator checks reported results with no upload (ADR-012); project measure counts validated items in the pinned version (ADR-013); M01 self-check is self-checked, unscored (ADR-014); one activity per session (ADR-015); prerequisites are soft (ADR-016) | Recorded in DECISIONS.md and QUALITY.md. The examples still need review, and the Phase 1 ERD, UX flows, and backend actions must follow these decisions |
+| 2026-12-18 | Drafted first-slice UX flows and responsive states in the new [UX.md](UX.md): guest, learner, and admin flows, 20 screens, vocabulary contract, shell and responsive rules, accessibility requirements, content gaps in the M01 draft, and six open questions. Records the maintainer's instruction that Duolingo is a reference for the interface and that we build our own version: the guided-path idea is adopted; lives, currency, leaderboards, paid streak recovery, pressure messages, and its branding and assets are not. Also corrected QUALITY.md, which sent the full accessibility review to "Phase 8" although PLAN makes Phase 7 the release QA phase | Proposed and unreviewed; nothing is built. `scripts/verify_phase0.py` now checks UX.md covers all 46 examples and has consistent screen, flow, and question IDs. UX.md also flags that AC-M2's Then clause needs clarifying under the proposed schedule rule (UQ-2) |
 
 Update this file with the deliverable, evidence link or test result, remaining blocker, and next gate whenever verified work changes state. Record accepted choices in [DECISIONS.md](DECISIONS.md), not here.
