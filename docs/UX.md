@@ -1,6 +1,6 @@
 # First-slice UX flows and responsive states
 
-**State: proposed and not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). These are text wireframes and written flows, not visual design: there is no palette, typography, artwork, or mockup, and no learner has used any screen. The flows follow [PLAN.md](PLAN.md), ADR-004 and ADR-009 to ADR-016 in [DECISIONS.md](DECISIONS.md), and the 46 [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft). Six questions (UQ-1 to UQ-6) each have a recommended default and are **not accepted yet**; a flow that depends on one says so. Dates in wireframes are examples.
+**State: proposed and not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). These are text wireframes and written flows, not visual design: there is no palette, typography, artwork, or mockup, and no learner has used any screen. The flows follow [PLAN.md](PLAN.md), ADR-004 and ADR-009 to ADR-022 in [DECISIONS.md](DECISIONS.md), and the 46 [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft). The maintainer decided six questions (UQ-1 to UQ-6) on 18 December 2026; a flow that depends on one cites it. The screens and flows themselves still need review. Dates in wireframes are examples.
 
 ## Design reference: a guided path, our own version
 
@@ -312,14 +312,14 @@ These are requirements for the next two Phase 1 deliverables, not design decisio
 | Publish, import, and repair write audit entries with who, when, old, and new | ERD, backend action |
 | Measures computed on the server for every view | Backend action |
 
-## Open UX questions
+## UX decisions (UQ-1 to UQ-6)
 
-Each question has a recommended default. Nothing here is decided until the maintainer accepts it; accepted defaults become ADR-017 onward.
+The maintainer accepted the recommended default for each question on 18 December 2026. They are recorded in [DECISIONS.md](DECISIONS.md) as ADR-017 to ADR-022.
 
-| ID | Question | Recommended default | Alternative | Affects |
+| ID | Question | Decision | Alternative not chosen | Affects |
 | --- | --- | --- | --- | --- |
 | UQ-1 | What must a learner do to complete a session, and does completion depend on validation? | Confirm the session's evidence checklist and write a non-blank answer to the review prompt (the LMS does not judge it). The artifact stays with the learner, as M01 says. Completion never waits for the P01 validator. It is stored once with the answer and is read-only. | A plain "mark complete" button with optional notes (less friction, weaker record); or require typed artifacts (heavy on a phone) | FL-4, FL-5, AC-L2, AC-L3, ERD |
-| UQ-2 | How are planned dates and the schedule measure set? | Study days are weekday checkboxes (default Mon, Wed, Fri) and a start date of today or later. The k-th study day is session k's planned date. "Due" means planned before today. Behind by N means N fewer completed than due; On track means equal; Ahead means more. No rescheduling in the first slice (the P1 flexible calendar); the ERD keeps planned dates so a later plan revision can add to them. AC-M2's Then clause needs wording to match: a late session shows Behind only while another session is due and not completed. | A count of sessions per week; or allow plan revisions now | FL-2, FL-8, AC-M2, ERD |
+| UQ-2 | How are planned dates and the schedule measure set? | Study days are weekday checkboxes (default Mon, Wed, Fri) and a start date of today or later. The k-th study day is session k's planned date. "Due" means planned before today. Behind by N means N fewer completed than due; On track means equal; Ahead means more. No rescheduling in the first slice (the P1 flexible calendar); the ERD keeps planned dates so a later plan revision can add to them. A late session shows Behind only while a due session is not completed (AC-M2). | A count of sessions per week; or allow plan revisions now | FL-2, FL-8, AC-M2, ERD |
 | UQ-3 | What do accounts need in the first slice? | Display name, email, password. No email verification and no password reset in the local pilot; a maintainer console command resets a password. Revisit with the hosted profile. | Mail-based verification and reset now (needs a mail service, which the local free route does not have) | FL-2, SC-G3, SC-G4 |
 | UQ-4 | Can a guest read a full lesson? | No. A guest sees session summaries; the full text needs sign-in and enrollment, because progress records attach to a pinned version. | Public read-only lessons: better discovery, but needs a read-only mode and a rule for which version a guest sees | FL-1, AC-A1, AC-A2 |
 | UQ-5 | How do the four self-attested P01 criteria work, and do they affect the validated item? | Each has a checkbox and an optional one-line note, shown as Self-checked. The first-segment item counts as validated when the machine-checked parts pass, whatever the self-checks say. | Require all five criteria addressed before the item counts: stricter, but it mixes self-attested and machine checks that ADR-010 keeps separate | FL-6, AC-P1, AC-M5, ADR-013, ERD |

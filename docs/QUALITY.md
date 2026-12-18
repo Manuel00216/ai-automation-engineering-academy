@@ -36,7 +36,7 @@ A learner completes and resumes a mandatory module and project with clear eviden
 
 ## First-slice acceptance examples (Phase 1 draft)
 
-**Status: proposed and not implemented; the five first-slice questions are decided.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, decided in [DECISIONS.md](DECISIONS.md) as ADR-012 to ADR-016). The maintainer accepted those decisions on 18 December 2026; the examples themselves still need review.
+**Status: proposed and not implemented; the five first-slice questions are decided.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, decided in [DECISIONS.md](DECISIONS.md) as ADR-012 to ADR-016). The maintainer accepted those decisions on 18 December 2026; the examples themselves still need review. AC-M2 was reworded the same day to match the schedule rule in ADR-018.
 
 **Decision (OQ-4, ADR-015).** Each M01 session is one required activity, so the pinned slice version has seven. If a later decision splits a session into several activities, the arithmetic changes but the rules do not.
 
@@ -114,7 +114,7 @@ Decided for the first slice (OQ-1, ADR-012): the learner types a results table w
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
 | AC-M1 | **Given** A completed S01 to S03, **then** Home shows separately labeled measures: learning 3 of 7 (43%), project (OQ-2), skill mastery as "not yet measured" (OQ-3), and schedule as ahead, on track, or behind. No XP or streak appears. | Feature | 4 | PLAN behavior 6, ADR-004 |
-| AC-M2 | **Given** A completed S01 two days after its planned date, **then** schedule shows behind, both the planned and actual dates are kept, and nothing is locked or removed. | Feature | 3 | PLAN behavior 6 |
+| AC-M2 | **Given** S01 is the only due session and A has not completed it, **then** schedule shows behind by 1 session. **When** A completes S01 late, **then** schedule shows on track, both the planned and actual dates are kept, and nothing is locked or removed (UQ-2, ADR-018). | Feature | 3 | PLAN behavior 6 |
 | AC-M3 | **Given** an activity flagged optional and not completed, **then** learning progress is unchanged. | Unit | 3 | ADR-004 |
 | AC-M4 | **Given** a tampered client or Livewire payload that sets a progress or measure value, **then** it is ignored and the server recomputes the value. | Feature | 3, 4 | ARCHITECTURE core path |
 | AC-M5 | **Given** the P01 segment is automatically validated, **then** no screen says "P01 accepted" or counts an accepted mandatory project. It says "P01 first segment: automatically validated (reported results)" (OQ-2). | Feature | 4 | ADR-010 |
