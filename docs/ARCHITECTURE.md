@@ -1,6 +1,6 @@
 # Proposed application architecture
 
-**State:** planning only. This document describes the target boundaries; no services or migrations are implemented. Detailed schema and deployment choices are Phase 1 deliverables.
+**State:** Phase 2 is in progress. This document describes the target boundaries. So far only the application's accounts and layout are built, with their `users`, `sessions`, and cache tables; no other services or migrations exist. See [STATUS.md](STATUS.md).
 
 ## Core request path
 
@@ -48,27 +48,28 @@ Start with a responsive web app. Add a manifest/service worker only after core f
 - Operations: notifications/preferences/deliveries, audit logs, integration events.
 - Engagement: XP ledger, achievements, streaks, goals, schedules.
 
-## Selected stack (not installed)
+## Selected stack
 
-| Area | Proposed choice | Role |
+| Area | Choice | Role |
 | --- | --- | --- |
 | Application | PHP, Laravel | Modular monolith, authorization, scheduler and queues |
 | Interface | Blade, Livewire, Tailwind CSS | Responsive server-rendered UI |
 | Application store | MySQL Community Edition, Eloquent migrations | Authoritative learner and content records |
 | n8n store | Separate n8n SQLite for local training | Workflow internal state, not LMS records |
-| Charts | Chart.js | Display only; never calculate grades in the client |
+| Charts | Chart.js (not installed yet) | Display only; never calculate grades in the client |
 | AI practice | Mock fixtures first; optional Ollama/Gemini | Validate and route uncertainty; no paid API requirement |
-| Tooling | Composer, npm/Vite, Git/GitHub, Pest | Pin versions and commands when Phase 2 begins |
+| Tooling | Composer, npm/Vite, Git/GitHub, Pest | Setup steps are in the [README](../README.md#run-it-locally) |
 | Delivery | Responsive web first; optional PWA later | HTTPS and reachable backend needed for connected devices |
 
-No package manifests exist yet. Phase 2 pins supported PHP/Node/MySQL/Laravel versions before scaffolding. For the M01 pilot, the [official n8n npm guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm.md) installs n8n 2.x. On 18 December 2026 that guide said Node 20.19–24.x, but the current npm release (n8n 2.50.15) declares `node >=24.0.0` and exits at startup on Node 22, so use Node 24 or newer for the pilot. Learners should compare the guide with `npm view n8n engines` before installation. Use `npx n8n` or the official Docker Compose route on a local computer, with the editor bound to localhost, synthetic rows, and no real credentials or public tunnel. The paper table is a setup fallback, not proof that the runnable workflow works. A memory/CPU minimum is not claimed until the Phase 4 beginner trial measures supported machines. A separate reachable deployment needs HTTPS, scheduled jobs, persistent stores, and tested backups before cross-device features are promised.
+`composer.lock` and `package-lock.json` pin the application's exact package versions. For the M01 pilot, the [official n8n npm guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm.md) installs n8n 2.x. On 18 December 2026 that guide said Node 20.19–24.x, but the current npm release (n8n 2.50.15) declares `node >=24.0.0` and exits at startup on Node 22, so use Node 24 or newer for the pilot. Learners should compare the guide with `npm view n8n engines` before installation. Use `npx n8n` or the official Docker Compose route on a local computer, with the editor bound to localhost, synthetic rows, and no real credentials or public tunnel. The paper table is a setup fallback, not proof that the runnable workflow works. A memory/CPU minimum is not claimed until the Phase 4 beginner trial measures supported machines. A separate reachable deployment needs HTTPS, scheduled jobs, persistent stores, and tested backups before cross-device features are promised.
 
-### Laravel versions and packages (ADR-030)
+### Laravel versions and packages (ADR-030, ADR-031)
 
-Chosen on 18 December 2026. The lock files pin exact versions when the application is created.
+Chosen and installed on 18 December 2026. The lock files pin exact versions.
 
-| Area | Choice | Checked on 18 December 2026 |
+| Area | Choice | Installed or checked on 18 December 2026 |
 | --- | --- | --- |
+| Language and database | PHP 8.5 (8.4 or newer required) and MySQL 8.4, in Ubuntu 26.04 on WSL 2 | PHP 8.5.4 and MySQL 8.4.13 from Ubuntu's packages; Node 22.22.1 builds the styles |
 | Framework | Laravel 13 | `laravel/framework` v13.48.0, MIT, PHP ^8.3 |
 | Interface | Livewire 4, Blade, Tailwind CSS, and the Alpine.js that ships with Livewire; no Inertia, Vue, or React (ADR-002) | `livewire/livewire` v4.4.13, MIT; the Livewire 4 documentation says Alpine is included |
 | Sign-in | Laravel Fortify, with only the features the design uses | The Laravel 13 starter kit documentation uses Fortify for sign-in |

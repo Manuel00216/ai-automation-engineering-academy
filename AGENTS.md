@@ -4,7 +4,7 @@ Read this file, then `README.md`, `docs/STATUS.md`, `docs/PLAN.md`, and `docs/DE
 
 ## Project state
 
-This repository is a Phase 0 planning baseline. There is no Laravel application, database schema, lesson manuscript set, or running LMS yet. Do not describe planned features as shipped. Update `docs/STATUS.md` when a verified deliverable or gate changes state.
+Phase 2 (Laravel foundation) is in progress. There is a Laravel application with accounts and a basic layout; it has no curriculum tables or lessons yet, and the full lesson manuscript set is not written. Run and test steps are in `README.md`. Do not describe planned features as shipped. Update `docs/STATUS.md` when a verified deliverable or gate changes state.
 
 ## Sources of truth
 

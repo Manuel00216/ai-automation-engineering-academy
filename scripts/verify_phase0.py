@@ -76,11 +76,10 @@ for label, definition, cite in (
     print(f"UX {label}s: {len(ids)} defined, IDs unique, every cited ID defined")
 print(f"UX.md accounts for all {len(defined)} acceptance examples")
 
-markdown_files = list(ROOT.rglob("*.md"))
+skipped = {".git", "vendor", "node_modules"}  # other people's files
+markdown_files = [f for f in ROOT.rglob("*.md") if not skipped & set(f.relative_to(ROOT).parts)]
 broken = []
 for file in markdown_files:
-    if ".git" in file.parts:
-        continue
     content = file.read_text(encoding="utf-8")
     for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", content):
         if target.startswith(("https://", "http://", "mailto:", "#")):

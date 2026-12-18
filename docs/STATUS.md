@@ -4,7 +4,7 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 
 ## Current state
 
-**Phase 1 gate closed; Phase 2 (Laravel foundation) is next.** The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has 60 first-slice acceptance examples (55 reviewed by the maintainer; five added and one changed since), eighteen accepted first-slice decisions (ADR-012 to ADR-029), and accepted UX flows, server actions, and database design. Phase 2 Laravel implementation has not started. No runnable LMS, full course, or graduation assessment exists.
+**Phase 2 (Laravel foundation) is in progress; its gate is not met.** The application runs locally with accounts and a basic layout. It has no curriculum tables, lessons, or study plan yet. The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has 60 first-slice acceptance examples (55 reviewed by the maintainer; five added and one changed since), eighteen accepted first-slice decisions (ADR-012 to ADR-029), and accepted UX flows, server actions, and database design. No full course or graduation assessment exists.
 
 | Work | State | Evidence or blocker |
 | --- | --- | --- |
@@ -19,12 +19,24 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 | Local/reachable deployment profiles | Local pilot defined; hosted profile later | Official local n8n route and Node support in [ARCHITECTURE.md](ARCHITECTURE.md); machine minimum needs Phase 4 measurement, reachable HTTPS deployment is later work |
 | Phase 1 first-slice acceptance examples | Reviewed by the maintainer except six added or changed by ADR-025 to ADR-028; not implemented or tested | [60 examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft) and the decisions in [DECISIONS.md](DECISIONS.md) (ADR-012 to ADR-029) |
 | Phase 1 UX flows and responsive states | Accepted by the maintainer with three additions (ADR-027), from a summary rather than a screen-by-screen walk-through; six UX questions decided (ADR-017 to ADR-022, with UQ-2 changed by ADR-025 and ADR-026) | [UX.md](UX.md): 20 screens, 10 flows, responsive and accessibility requirements; text wireframes only, no visual design, nothing built or learner-tested. `scripts/verify_phase0.py` checks that it accounts for all 60 acceptance examples and that its IDs are consistent; that is a consistency check, not a design review |
-| Phase 1 backend actions/authorization, ERD | Accepted by the maintainer (ADR-029) | [BACKEND.md](BACKEND.md) and [DATA-MODEL.md](DATA-MODEL.md); no migrations or code |
-| Laravel application and tests | Not started | Phase 2 is next |
+| Phase 1 backend actions/authorization, ERD | Accepted by the maintainer (ADR-029) | [BACKEND.md](BACKEND.md) and [DATA-MODEL.md](DATA-MODEL.md); only the accounts part is built |
+| Phase 2 application: accounts, permissions, layout | Built and tested locally | Register, sign in and out, change name and password, the admin ability, `user:make-admin`, `user:reset-password`, header and navigation, error pages; 19 tests ([evidence](#phase-2-evidence-first-part)) |
+| Phase 2 content, enrollment, and evidence tables | Not started | The other tables in [DATA-MODEL.md](DATA-MODEL.md), their ownership tests, seed fixtures, and `user:delete` (ADR-028) |
 
 ## Next task
 
-Start Phase 2: pin the PHP, Laravel, Livewire, and MySQL versions, then scaffold the application with accounts, permissions, the first-slice migrations, and the responsive shell. Write the five self-check explanations before Phase 4. A learner trial follows the usable slice in Phase 4.
+Finish Phase 2: the first-slice migrations from [DATA-MODEL.md](DATA-MODEL.md), policies and ownership tests for them, seed fixtures, and `user:delete`. The start page is a placeholder until the program catalog (SC-G1) in Phase 3. Write the five self-check explanations before Phase 4. A learner trial follows the usable slice in Phase 4.
+
+## Phase 2 evidence (first part)
+
+| Check | Environment and procedure | Actual result |
+| --- | --- | --- |
+| Tests | Ubuntu 26.04 on WSL 2, PHP 8.5.4, MySQL 8.4.13; `php artisan test` | 19 passed, 66 assertions. They cover AC-A6 to AC-A8, the sign-in return in AC-A2, the admin ability for AC-A4 (no admin screens yet), and the console commands |
+| Fresh copy | The project files without `vendor`, `node_modules`, or `.env`, copied to a new folder; `composer run setup`, then `php artisan test` | Setup succeeded and the same 19 tests passed. It reused the installed tools and database user, so the Ubuntu install steps were not repeated |
+| Browser | Local app: register, Home, Profile, change name, account menu, sign out, then open Home again; a 375 px wide phone layout | All worked; `/home` asked for sign-in after sign out. A wrapped "Sign in" button found on the phone layout was fixed and re-checked. The password form was not submitted in the browser; tests cover it |
+| Code style and packages | `./vendor/bin/pint --test`, `composer audit`, `npm install` | Style passed; no known vulnerabilities reported |
+
+Run by the project authoring agent on 18 December 2026 with synthetic accounts. Accessibility was not audited, and no one else has tried the app. The repository has no continuous integration.
 
 ## Phase 0 gate evidence
 
@@ -61,5 +73,6 @@ Checks were run by the project authoring agent on 18 December 2026. The n8n test
 | 2026-12-18 | Maintainer accepted the screens with a visitor header, sign out, and Profile contents (ADR-027) and chose command-based account removal (ADR-028); added AC-A7 to AC-A9; drafted [BACKEND.md](BACKEND.md) and [DATA-MODEL.md](DATA-MODEL.md) | Design proposed; no code, migrations, or tests |
 | 2026-12-18 | Maintainer accepted the server and database design (ADR-029), closing the Phase 1 gate | Accepted as a whole after a summary; the five added and one changed acceptance examples and the two design documents were not walked through one by one. Phase 2 is next |
 | 2026-12-18 | Maintainer chose the TALL stack with PHP 8.4, MySQL 8.4, Fortify, and Pest (ADR-030) | Recorded; nothing is installed |
+| 2026-12-18 | Moved development to Ubuntu on WSL 2 with PHP 8.5 (ADR-031), created the Laravel application, and built accounts, the admin ability, two console commands, and the responsive layout. `scripts/verify_phase0.py` now skips installed packages when it checks links | 19 tests pass locally and on a fresh copy. Phase 2 continues with the remaining tables |
 
 Update this file with the deliverable, evidence link or test result, remaining blocker, and next gate whenever verified work changes state. Record accepted choices in [DECISIONS.md](DECISIONS.md), not here.

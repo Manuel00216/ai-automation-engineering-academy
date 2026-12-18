@@ -1,6 +1,6 @@
 # First-slice database and content design
 
-**State: accepted by the maintainer on 18 December 2026 (ADR-029); no migrations exist.** Drafted 18 December 2026 (Phase 1). It serves the actions in [BACKEND.md](BACKEND.md). Versions are pinned in Phase 2.
+**State: accepted by the maintainer on 18 December 2026 (ADR-029); only the `users` table has a migration.** Drafted 18 December 2026 (Phase 1). It serves the actions in [BACKEND.md](BACKEND.md). Package versions are pinned by the lock files (ADR-030, ADR-031).
 
 ## Conventions
 
