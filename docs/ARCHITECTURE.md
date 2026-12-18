@@ -63,6 +63,21 @@ Start with a responsive web app. Add a manifest/service worker only after core f
 
 No package manifests exist yet. Phase 2 pins supported PHP/Node/MySQL/Laravel versions before scaffolding. For the M01 pilot, the [official n8n npm guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm.md) installs n8n 2.x. On 18 December 2026 that guide said Node 20.19–24.x, but the current npm release (n8n 2.50.15) declares `node >=24.0.0` and exits at startup on Node 22, so use Node 24 or newer for the pilot. Learners should compare the guide with `npm view n8n engines` before installation. Use `npx n8n` or the official Docker Compose route on a local computer, with the editor bound to localhost, synthetic rows, and no real credentials or public tunnel. The paper table is a setup fallback, not proof that the runnable workflow works. A memory/CPU minimum is not claimed until the Phase 4 beginner trial measures supported machines. A separate reachable deployment needs HTTPS, scheduled jobs, persistent stores, and tested backups before cross-device features are promised.
 
+### Laravel candidates for Phase 2 (not accepted)
+
+Recorded from a Packagist check on 18 December 2026 so Phase 2 starts from a checked list. Nothing is installed and no decision accepts these choices; Phase 2 re-checks and pins the versions.
+
+| Area | Candidate | Checked on Packagist |
+| --- | --- | --- |
+| Framework | Laravel 13.x | `laravel/framework` v13.48.0, MIT, PHP ^8.3 |
+| Interface | Livewire 4 with Blade and Tailwind; no Inertia, Vue, or React (ADR-002) | `livewire/livewire` v4.4.13, MIT |
+| Sign-in | Laravel Breeze | v2.4.3, MIT, supports Laravel 12 and 13 |
+| Tests | Pest 5 | v5.4.0, MIT, requires PHP ^8.4, so choosing it makes PHP 8.4 the minimum |
+| Queue and scheduler | Database queue and the Laravel scheduler, with no Redis | Design reasoning, not a package check |
+| Avoid | The official Livewire starter kit | v1.0.1 (February 2025) requires Laravel ^12 and `livewire/flux`, whose Packagist license is "proprietary"; that conflicts with the free route unless its terms are verified |
+
+Not verified: Breeze's current stack options, whether Livewire 4 bundles Alpine, any Flux price or terms, and Pest 4's PHP range.
+
 ## Data model and integrity contract
 
 ```text
