@@ -1,6 +1,6 @@
 # First-slice UX flows and responsive states
 
-**State: proposed and not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). These are text wireframes and written flows, not visual design: there is no palette, typography, artwork, or mockup, and no learner has used any screen. The flows follow [PLAN.md](PLAN.md), ADR-004 and ADR-009 to ADR-022 in [DECISIONS.md](DECISIONS.md), and the 46 [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft). The maintainer decided six questions (UQ-1 to UQ-6) on 18 December 2026; a flow that depends on one cites it. The screens and flows themselves still need review. Dates in wireframes are examples.
+**State: proposed and not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). These are text wireframes and written flows, not visual design: there is no palette, typography, artwork, or mockup, and no learner has used any screen. The flows follow [PLAN.md](PLAN.md), ADR-004 and ADR-009 to ADR-024 in [DECISIONS.md](DECISIONS.md), and the 55 [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft). The maintainer decided six questions (UQ-1 to UQ-6) on 18 December 2026; a flow that depends on one cites it. The screens and flows themselves still need review. Dates in wireframes are examples.
 
 ## Design reference: a guided path, our own version
 
@@ -67,16 +67,16 @@ Paths are illustrative; the backend deliverable fixes them. A record that belong
 | --- | --- | --- | --- | --- | --- |
 | SC-G1 | Program catalog | Anyone | `/` | 3 | AC-A1 |
 | SC-G2 | M01 module page | Anyone | `/modules/m01` | 3 | AC-A1 |
-| SC-G3 | Register | Guest | `/register` | 2 | AC-A2 |
-| SC-G4 | Sign in | Guest | `/login` | 2 | AC-A2 |
+| SC-G3 | Register | Guest | `/register` | 2 | AC-A2, AC-A6 |
+| SC-G4 | Sign in | Guest | `/login` | 2 | AC-A2, AC-A6 |
 | SC-L1 | Enroll | Learner | `/enroll` | 3 | AC-E1, AC-E2 |
-| SC-L2 | Home | Learner | `/home` | 3 (project and skill measures in 4) | AC-M1, AC-M2, AC-M5 |
+| SC-L2 | Home | Learner | `/home` | 3 (project and skill measures in 4) | AC-M1, AC-M2, AC-M5, AC-M6, AC-M7 |
 | SC-L3 | Learn: module path | Learner | `/learn` | 3 | AC-L4, AC-L5, AC-X3 |
-| SC-L4 | Session | Learner | `/learn/m01-s03` | 3 | AC-L1, AC-L2, AC-L3, AC-L5, AC-L6 |
+| SC-L4 | Session | Learner | `/learn/m01-s03` | 3 | AC-A5, AC-L1, AC-L2, AC-L3, AC-L5, AC-L6, AC-L7 |
 | SC-L5 | Projects | Learner | `/projects` | 4 | AC-P1 |
-| SC-L6 | P01 task and results form | Learner | `/projects/p01` | 4 | AC-P1 to AC-P12 |
-| SC-L7 | Revision and check result | Learner | `/projects/p01/revisions/2` | 4 | AC-P3, AC-P4, AC-P5 |
-| SC-L8 | M01 self-check and attempts | Learner | `/learn/m01-s07/self-check` | 4 | AC-K1, AC-K2, AC-K3 |
+| SC-L6 | P01 task and results form | Learner | `/projects/p01` | 4 | AC-P1 to AC-P15 |
+| SC-L7 | Revision and check result | Learner | `/projects/p01/revisions/2` | 4 | AC-P3, AC-P4, AC-P5, AC-P13, AC-P15 |
+| SC-L8 | M01 self-check and attempts | Learner | `/learn/m01-s07/self-check` | 4 | AC-K1, AC-K2, AC-K3, AC-K5 |
 | SC-L9 | Resources | Learner | `/resources` | 3 | AC-L1 |
 | SC-L10 | Profile | Learner | `/profile` | 2 | AC-A2 |
 | SC-A1 | Curriculum versions | Admin | `/admin/versions` | 6 (Phase 3 uses a console command) | AC-E3, AC-E4 |
@@ -96,15 +96,15 @@ Each flow names the screens it uses and the examples it covers. "If it goes wron
 2. SC-G2 lists the seven sessions with outcome, time, recommended prerequisite, and source access label, plus the P01 first-segment summary and its five rubric criteria. The main action is "Start M01". The guest sees summaries only (UQ-4).
 3. "Start M01" opens SC-G3 or SC-G4 and remembers SC-L1 as the place to return to.
 
-If it goes wrong: a guest who opens a private page directly is sent to SC-G4 and returned afterwards; the response says nothing about any learner (AC-A2). Examples: AC-A1, AC-A2.
+If it goes wrong: a guest who opens a private page directly is sent to SC-G4 and returned afterwards; the response says nothing about any learner (AC-A2). A session page returns no lesson text to a guest, and sends a signed-in learner who is not enrolled to SC-L1 (AC-A5). Examples: AC-A1, AC-A2, AC-A5.
 
 ### FL-2 Register, sign in, enroll
 
 1. SC-G3 asks for display name, email, and password (UQ-3). No real name, phone, or birth date.
-2. SC-L1 shows "M01 Automation foundations, curriculum v1.0", a start date (today or later), and study days (UQ-2). "Enroll" creates one enrollment pinned to the published version.
+2. SC-L1 shows "M01 Automation foundations, curriculum v1.0", a start date (today or later), and study days (UQ-2). A past start date or no study day is refused. "Enroll" creates one enrollment pinned to the published version.
 3. The learner lands on SC-L2 with Continue pointing to M01-S01.
 
-If it goes wrong: a second submit (double click, second tab, two devices) finds the existing enrollment and shows Home, not an error (AC-E2). A learner who is already enrolled and opens SC-L1 goes to Home. If no version is published, SC-L1 says "No curriculum is published yet" and offers nothing to submit. Examples: AC-E1, AC-E2.
+If it goes wrong: a second submit (double click, second tab, two devices) finds the existing enrollment and shows Home, not an error (AC-E2). A learner who is already enrolled and opens SC-L1 goes to Home. If no version is published, SC-L1 says "No curriculum is published yet" and offers nothing to submit. A wrong password is refused without saying whether the email is registered, and registering an already registered email creates no second account (AC-A6). Examples: AC-A6, AC-E1, AC-E2.
 
 ### FL-3 Resume and continue
 
@@ -118,28 +118,28 @@ Examples: AC-L4, AC-L5, AC-X3.
 ### FL-4 Complete a session
 
 1. SC-L4 shows the session contract in order: outcome, recommended prerequisite and estimated time, source with access label and fallback, explanation, discover, guided practice, independent build, evaluate, evidence, review prompt (AC-L1 is the minimum set).
-2. The complete panel at the end lists the session's evidence items as a checklist the learner confirms and asks the review-prompt question (UQ-1). "Mark session complete" records one completion with a server timestamp.
+2. The complete panel at the end lists the session's evidence items as a checklist the learner confirms and asks the review-prompt question (UQ-1). "Mark session complete" records one completion with a server timestamp. An unticked item or a blank answer records nothing.
 3. The panel then reads "Completed on Mon 21 Dec. Self-checked." and shows the saved answer read-only. Home reads 1 of 7.
 
-For S06 and S07 the checklist includes "I entered my P01 results", and the panel links to SC-L6, where the results are submitted. Completing the session does not require those results to be validated.
+For S06 and S07 the panel links to SC-L6, where the P01 results are submitted; the checklist does not ask whether they have been. Completing the session does not require those results to be submitted or validated, or a self-check attempt (AC-L7).
 
-If it goes wrong: a repeated request (double click, retry, second tab) shows "Already completed on Mon 21 Dec" with the first timestamp and changes nothing (AC-L3). A failed save shows an error, no success state, and keeps the typed text; a retry yields one record (AC-F3). The panel never waits for n8n or the P01 validator (UQ-1). Examples: AC-L1, AC-L2, AC-L3, AC-F1, AC-F3.
+If it goes wrong: a repeated request (double click, retry, second tab) shows "Already completed on Mon 21 Dec" with the first timestamp and changes nothing (AC-L3). A failed save shows an error, no success state, and keeps the typed text; a retry yields one record (AC-F3). The panel never waits for n8n or the P01 validator (UQ-1). Examples: AC-L1, AC-L2, AC-L3, AC-L7, AC-F1, AC-F3.
 
 ### FL-5 S05 when n8n will not run
 
 1. S05's panel first asks "How did the session go?" with two choices: "I ran n8n on my computer" and "I could not run n8n".
-2. The first choice asks for a short description of the run. The second asks for a setup-failure record and a paper workflow.
+2. The first choice asks for a short description of the run. The second asks for a short note on what failed; the paper workflow stays with the learner and is ticked on the checklist.
 3. Completion is labeled "Self-checked, local run" or "Self-checked, paper fallback (setup failure)". The paper path is never shown as a run result.
 
 Examples: AC-L6, AC-F1.
 
 ### FL-6 Submit the P01 first-segment results
 
-1. SC-L6 shows the brief, links to `products.csv`, `expected.csv`, and the starter workflow, and the five rubric criteria with their check type.
+1. SC-L6 shows the brief, links to `products.csv`, the starter workflow, and `expected.csv` (labeled as the full project's answers), and the five rubric criteria with their check type. Failure evidence reads "partly machine-checked".
 2. The learner states how they got the results: "I ran the starter workflow in n8n" or "I worked them out on paper".
 3. For C01, C03, and C04 the learner picks `validation_status` and `reason` from lists, then writes one limitation sentence. The lists are the allowed values, and the server checks them again (AC-P6). Selecting nothing counts as missing.
 4. "Save draft" keeps a private draft that counts for nothing (AC-P2). "Submit results" stores a numbered revision and runs the validator.
-5. SC-L7 shows the outcome per case and per criterion. When all three cases match, a limitation is written, and the method is n8n: Working segment is "Automatically validated (reported results)", with the sentence "This compares the results you reported with the expected results. It does not prove the workflow ran." The four self-attested criteria show Self-checked or Not yet self-checked (UQ-5).
+5. SC-L7 shows the outcome per case and per criterion. When all three cases match, a limitation is written, and the method is n8n: Working segment is "Automatically validated (reported results)", with the sentence "This compares the results you reported with the expected results. It does not prove the workflow ran." The four self-attested criteria show Self-checked or Not yet self-checked (UQ-5) and never change whether the segment counts (AC-P14). Once a revision passes, the segment stays counted (ADR-024).
 
 If it goes wrong:
 
@@ -147,25 +147,27 @@ If it goes wrong:
 | --- | --- | --- |
 | A case does not match | "Needs revision." The case, the field, the expected value, and the reported value, in plain words. Earlier revisions stay viewable | AC-P4, AC-X4 |
 | A case is missing | "Not validated: case C04 is missing" | AC-P5 |
+| The limitation is blank | "Not validated: the limitation is missing" | AC-P13 |
+| A later revision does not match after one passed | The new revision reads Needs revision; the segment stays counted | AC-P15 |
 | Paper method | "Self-checked only. A paper result is never automatically validated" | AC-P7 |
 | Same content submitted twice | "Nothing changed since revision 2". No new revision | AC-P8 |
-| Validator or database fails | "Submitted. We could not check it yet." The revision is kept as submitted, with a "Check again" action | AC-F2 |
+| The check fails after the submission is saved | "Submitted. We could not check it yet." The revision is kept as submitted, with a "Check again" action that creates no new revision | AC-F2 |
 | Text contains HTML or script | Shown as plain text. A length limit and a warning against credentials and real customer data sit beside the field | AC-P11 |
 | Newer curriculum version exists | The page names the learner's version. Checks use the pinned expected results | AC-P12 |
 
-Examples: AC-P1 to AC-P12, AC-M5, AC-F2, AC-F3.
+Examples: AC-P1 to AC-P15, AC-M5, AC-F2, AC-F3.
 
 ### FL-7 Open-book self-check (S07)
 
 1. SC-L8 shows the five prompts and the statement "This is practice. It is not an exam and has no pass mark."
-2. "Submit answers" stores attempt N. The page then shows each learner answer beside the public explanation, with an optional mark per prompt: Covered, Partly, or Not yet (UQ-6). The label is Self-checked.
+2. "Submit answers" needs a non-blank answer to all five prompts and stores attempt N once, even on a double click. The page then shows each learner answer beside the public explanation, with an optional mark per prompt: Covered, Partly, or Not yet (UQ-6). Marks can be changed later; answers cannot (AC-K5). The label is Self-checked.
 3. "Try again" starts attempt N+1. Earlier attempts stay readable and are never averaged or overwritten (AC-K3).
 
-Examples: AC-K1, AC-K2, AC-K3.
+Examples: AC-K1, AC-K2, AC-K3, AC-K5.
 
 ### FL-8 Read the four measures
 
-SC-L2 shows four separately labeled measures and nothing else that looks like progress. Values are computed on the server on every view (AC-M4). Schedule uses the rule in UQ-2; the planned and the actual date of each session stay visible on SC-L3 (AC-M2).
+SC-L2 shows four separately labeled measures and nothing else that looks like progress. Values are computed on the server on every view (AC-M4). Schedule uses the rule in UQ-2 and the app time zone, Asia/Manila by default (ADR-023); the planned and the actual date of each session stay visible on SC-L3 (AC-M2).
 
 ```text
 Continue
@@ -183,7 +185,7 @@ Skill mastery   Not yet measured
 Schedule        On track. Next planned: S04, Mon 28 Dec
 ```
 
-Examples: AC-M1, AC-M2, AC-M3, AC-M4, AC-M5.
+Examples: AC-M1, AC-M2, AC-M3, AC-M4, AC-M5, AC-M6, AC-M7.
 
 ### FL-9 Errors, denial, and degraded states
 
@@ -192,17 +194,18 @@ Examples: AC-M1, AC-M2, AC-M3, AC-M4, AC-M5.
 | Guest opens a private page | Sign-in page, then back to the page | AC-A2 |
 | Another learner's record, or one that does not exist | SC-E1, identical text: "We could not find that page." No hint that a record exists | AC-A3 |
 | A non-admin opens an admin page or action | SC-E2: "You do not have access to this area." Nothing changes | AC-A4 |
+| A learner who is not enrolled opens a session | Sent to enrollment; no lesson text is returned | AC-A5 |
 | A save fails (network, server, or expired sign-in) | A visible error with the text kept; no success state; a retry yields one record | AC-F3 |
 | n8n absent or unreachable | No change. The site never connects to n8n; n8n is a tool on the learner's own computer | AC-F1 |
-| Validator or database fails on submit | Stored as submitted, a retry message, no partial validated label | AC-F2 |
+| The check fails after a submission is saved | Stays submitted, a retry message, no partial validated label | AC-F2 |
 
 ### FL-10 Administrator: import, publish, correct
 
 Before Phase 6 an administrator runs the import as a console command (Phase 3). Phase 6 adds the screens below.
 
-1. Import. SC-A2 reports created, unchanged, and refused items. A lesson with no stable ID fails and names it; an activity with no primary resource or no fallback fails and names the activity (AC-E6, AC-E8). Running it twice, or on unchanged files, changes nothing (AC-E6, AC-E7).
+1. Import. SC-A2 reports created, unchanged, and refused items. A lesson with no stable ID fails and names it; an activity with no primary resource or no fallback fails and names the activity (AC-E6, AC-E8). Running it twice, or on unchanged files, changes nothing, and a failed import saves nothing (AC-E6, AC-E7).
 2. Publish. SC-A1 lists versions and their state. "Publish v1.1" shows a confirmation: "Learners already on v1.0 stay on v1.0. New learners start on v1.1." A published version cannot be edited by the importer, a form, or a model update; the change must be a new version (AC-E4). An audit entry records who published what (AC-E3).
-3. Repair a link. SC-A3 changes a resource URL and requires a reason. Learners see the new link; no expected outcome or score changes; the audit entry keeps the old and new value (AC-E5).
+3. Repair a link. SC-A3 changes a resource URL and requires a reason. Learners see the new link; no expected outcome or score changes; the audit entry keeps the reason and the old and new values (AC-E5).
 4. Audit. SC-A4 is a read-only list of publish and repair entries.
 
 The administrator screens show counts of enrollments per version, never an individual learner's progress. Examples: AC-A4, AC-E3 to AC-E8, AC-P12.
@@ -271,7 +274,7 @@ Revision 1 is still available.
 | Results form | One card per case, stacked lists | One row per case |
 | Check result | A list of cases with words | A table with the same words |
 | Admin | Readable, read-only is acceptable | Designed for desktop |
-| Page scrolling | No sideways scrolling for lesson text or forms (AC-X2) | Same |
+| Page scrolling | No sideways scrolling on any learner screen (AC-X2) | Same |
 
 ## Accessibility design requirements
 
@@ -293,7 +296,7 @@ The current M01 draft does not yet provide everything the screens show. The cont
 | --- | --- |
 | Public explanations for the five S07 prompts (AC-K2) | M01 tells the learner to compare with S01 to S06 and P01; no explanations are written |
 | Evidence checklist items per session | The text names an Evidence line per session; the items are not split out |
-| Access label and fallback per resource (AC-E8) | S01 to S04, S06, and S07 name this lesson or the P01 brief as the source; no fallback is stated |
+| Access label and fallback per resource (AC-E8, AC-L1) | Fallback lines were added to S01 to S04, S06, and S07 on 18 December 2026; M01 does not yet label each source's access |
 | Allowed values for `validation_status` and `reason` | Defined in P01 and M01-S06; they need a machine-readable home |
 | Section names for the session page | The importer needs the lesson headings (Discover, Guided practice, and so on) as fields |
 
@@ -304,13 +307,16 @@ These are requirements for the next two Phase 1 deliverables, not design decisio
 | Screen need | Carried to |
 | --- | --- |
 | Enrollment with pinned version, start date, and study days; planned date and actual completion date per session (AC-M2) | ERD |
-| One completion per enrollment and activity with first timestamp, confirmed checklist, review answer, and the S05 variant (local run or paper fallback) | ERD, backend action |
+| One completion per enrollment and activity with first timestamp, confirmed checklist, review answer, and the S05 variant (local run or paper fallback) with its short note | ERD, backend action |
 | Numbered submission revisions with method, case rows, limitation, per-criterion state, and a check result per case (expected, reported, match); identical content detected | ERD, backend action |
 | Self-check attempts with answers and optional per-prompt marks, never summed | ERD |
 | Validator outcome for a stored submission can be re-run ("Check again") without a new revision | Backend action |
 | Same Not found for missing and foreign records; admin denial with no side effect | Authorization |
 | Publish, import, and repair write audit entries with who, when, old, and new | ERD, backend action |
 | Measures computed on the server for every view | Backend action |
+| One app time zone for today, due sessions, and shown dates (ADR-023) | Backend action |
+| A segment stays counted once any revision passes (ADR-024) | ERD, backend action |
+| One self-check attempt per submit, with marks editable afterwards (AC-K3, AC-K5) | ERD, backend action |
 
 ## UX decisions (UQ-1 to UQ-6)
 
@@ -331,22 +337,22 @@ Every acceptance example is covered by a screen or flow. "Behavior" means a rule
 
 | Examples | Screens and flows |
 | --- | --- |
-| AC-A1, AC-A2 | SC-G1, SC-G2, SC-G3, SC-G4, FL-1, FL-9 |
+| AC-A1, AC-A2, AC-A5, AC-A6 | SC-G1, SC-G2, SC-G3, SC-G4, FL-1, FL-2, FL-9 |
 | AC-A3 | SC-E1, FL-9 |
 | AC-A4 | SC-E2, FL-9, FL-10 |
 | AC-E1, AC-E2 | SC-L1, FL-2 |
 | AC-E3, AC-E5 | SC-A1, SC-A3, SC-A4, FL-10 |
 | AC-E4, AC-E6, AC-E7, AC-E8 | SC-A2, FL-10 (behavior of the importer) |
-| AC-L1, AC-L2, AC-L3 | SC-L4, FL-4 |
+| AC-L1, AC-L2, AC-L3, AC-L7 | SC-L4, FL-4 |
 | AC-L4, AC-L5 | SC-L2, SC-L3, FL-3 |
 | AC-L6 | SC-L4, FL-5 |
-| AC-P1, AC-P2, AC-P3, AC-P4, AC-P5, AC-P7, AC-P8, AC-P11, AC-P12 | SC-L6, SC-L7, FL-6 |
+| AC-P1, AC-P2, AC-P3, AC-P4, AC-P5, AC-P7, AC-P8, AC-P11, AC-P12, AC-P13, AC-P14, AC-P15 | SC-L6, SC-L7, FL-6 |
 | AC-P6, AC-P9 | FL-6 (server validation; the form offers only allowed values) |
 | AC-P10 | Vocabulary contract, FL-6 |
-| AC-K1, AC-K2, AC-K3 | SC-L8, FL-7 |
+| AC-K1, AC-K2, AC-K3, AC-K5 | SC-L8, FL-7 |
 | AC-K4 | Behavior (content lint; no screen) |
-| AC-M1, AC-M2, AC-M5 | SC-L2, SC-L3, FL-8 |
-| AC-M3, AC-M4 | FL-8 (server computes every value) |
+| AC-M1, AC-M2, AC-M5, AC-M6 | SC-L2, SC-L3, FL-8 |
+| AC-M3, AC-M4, AC-M7 | FL-8 (server computes every value) |
 | AC-F1, AC-F2, AC-F3 | FL-4, FL-6, FL-9 |
 | AC-X1, AC-X2, AC-X3, AC-X4 | Accessibility design requirements, Responsive states, SC-L3, SC-L7 |
 

@@ -36,7 +36,7 @@ A learner completes and resumes a mandatory module and project with clear eviden
 
 ## First-slice acceptance examples (Phase 1 draft)
 
-**Status: proposed and not implemented; the five first-slice questions are decided.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, decided in [DECISIONS.md](DECISIONS.md) as ADR-012 to ADR-016). The maintainer accepted those decisions on 18 December 2026; the examples themselves still need review. AC-M2 was reworded the same day to match the schedule rule in ADR-018.
+**Status: reviewed by the maintainer on 18 December 2026; not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, or an ADR in [DECISIONS.md](DECISIONS.md)). The review changed 21 examples and added 9, for 55 in total.
 
 **Decision (OQ-4, ADR-015).** Each M01 session is one required activity, so the pinned slice version has seven. If a later decision splits a session into several activities, the arithmetic changes but the rules do not.
 
@@ -47,20 +47,22 @@ A learner completes and resumes a mandatory module and project with clear eviden
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
 | AC-A1 | **Given** a Guest, **when** they open the public catalog, **then** they see the program, the M01 title, its seven sessions, and resource access labels, and no learner data. | Feature | 3 | PLAN behavior 1 |
-| AC-A2 | **Given** a Guest, **when** they open a progress, submission, or self-check page, **then** they are sent to sign in and nothing about any learner is returned. | Feature | 3 | PLAN behaviors 1, 7 |
+| AC-A2 | **Given** a Guest, **when** they open a progress, submission, or self-check page, **then** they are sent to sign in and nothing about any learner is returned. | Feature | 3, 4 | PLAN behaviors 1, 7 |
 | AC-A3 | **Given** Learner A has progress, a submission, and a self-check attempt, **when** Learner B requests each by its ID, **then** access is denied and the response does not reveal whether the record exists. | Feature | 3, 4 | PLAN behavior 7 |
 | AC-A4 | **Given** Learner A, **when** they call an admin action (import, publish, edit content), **then** it is denied and no content or version changes. | Feature | 2 | PLAN behavior 7 |
+| AC-A5 | **Given** a Guest, or a signed-in learner who is not enrolled, **when** they open a session page, **then** no lesson text is returned; the Guest is sent to sign in and the learner to enrollment. | Feature | 3 | ADR-020 |
+| AC-A6 | **Given** a Guest, **when** they register with a display name, email, and password, **then** one account is created and they are signed in. An email that is already registered creates no second account, a wrong password is refused without saying whether the email is registered, and a maintainer console command can set a new password. | Feature | 2 | ADR-019 |
 
 ### Enrollment, versions, and content import
 
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
-| AC-E1 | **Given** curriculum v1.0 is published, **when** Learner A enrolls with a chosen start date, **then** the enrollment stores v1.0 and that date, and Learn offers M01-S01 as the next activity. | Feature | 3 | PLAN behavior 2 |
+| AC-E1 | **Given** curriculum v1.0 is published, **when** Learner A enrolls with a start date (today or later) and study weekdays, **then** the enrollment stores v1.0, the date, and the weekdays, and Learn offers M01-S01 as the next activity. A past start date, or no weekday, is refused. | Feature | 3 | PLAN behavior 2, ADR-018 |
 | AC-E2 | **Given** Learner A is enrolled, **when** enrollment is sent again (double click, second device, or two simultaneous requests), **then** exactly one enrollment exists and A sees it. | Feature | 3 | QUALITY rule 3 |
 | AC-E3 | **Given** A is on v1.0 and has completed S01 and S02, **when** Admin publishes v1.1 with a corrected lesson, **then** A keeps v1.0 content, expected outcomes, and rubric with progress and attempts unchanged, a new Learner B enrolls on v1.1, and an audit entry records who published what. | Feature | 6 | ADR-011 |
 | AC-E4 | **Given** v1.0 is published, **when** the import command, an admin form, or a model update tries to change its lessons, questions, fixtures, rubrics, weights, or required activities, **then** it is refused and the change must be a new version. | Feature | 3 | ADR-011 |
-| AC-E5 | **Given** a published lesson with a dead resource link, **when** Admin repairs the link, **then** learners see the new link, an audit entry records who, when, and old and new values, and no expected outcome or score changes. | Feature | 6 | ADR-011 |
-| AC-E6 | **Given** the M01 content files, **when** the import runs twice, **then** the stable IDs and records are identical with no duplicates, and a lesson without a stable ID fails the import. | Feature | 3 | PLAN Phase 3 |
+| AC-E5 | **Given** a published lesson with a dead resource link, **when** Admin repairs the link, **then** learners see the new link, an audit entry records who, when, why, and the old and new values, and no expected outcome or score changes. | Feature | 6 | ADR-011 |
+| AC-E6 | **Given** the M01 content files, **when** the import runs twice, **then** the stable IDs and records are identical with no duplicates. A lesson without a stable ID fails the import, and a failed import saves nothing. | Feature | 3 | PLAN Phase 3 |
 | AC-E7 | **Given** learner history exists on v1.0, **when** the import runs again on unchanged files, **then** no enrollment, progress, attempt, or submission changes. | Feature | 3 | ADR-011 |
 | AC-E8 | **Given** the importer reads M01, **when** a required activity has no primary resource or no fallback, **then** the import fails and names the activity. | Unit | 3 | CURRICULUM lesson definition of ready |
 
@@ -68,12 +70,13 @@ A learner completes and resumes a mandatory module and project with clear eviden
 
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
-| AC-L1 | **Given** M01-S03, **when** Learner A opens it, **then** the page shows objective, prerequisite, estimated time, original explanation, free source and fallback, guided practice, independent build, evidence prompt, and review prompt. | Manual | 3 | PLAN behavior 3 |
-| AC-L2 | **Given** A has completed nothing, **when** A marks S01 complete, **then** one completion is recorded with a server timestamp and learning progress reads 1 of 7. | Feature | 3 | PLAN behavior 4 |
-| AC-L3 | **Given** A already completed S01, **when** completion is sent again (double click, retry, second tab or device, or two simultaneous requests), **then** one completion exists with the first timestamp and progress still reads 1 of 7. | Feature | 3 | PLAN behavior 4 |
+| AC-L1 | **Given** M01-S03, **when** Learner A opens it, **then** the page shows objective, prerequisite, estimated time, original explanation, free source with its access label and fallback, guided practice, independent build, evaluate, evidence prompt, and review prompt. | Manual | 3 | PLAN behavior 3 |
+| AC-L2 | **Given** A has completed nothing, **when** A ticks every evidence item for S01, writes a non-blank review answer, and marks it complete, **then** one completion is recorded with that answer and a server timestamp, and learning progress reads 1 of 7. An unticked item or a blank answer records nothing. The answer is stored as plain text and length-limited. | Feature | 3 | PLAN behavior 4, ADR-017 |
+| AC-L3 | **Given** A already completed S01, **when** completion is sent again (double click, retry, second tab or device, or two simultaneous requests), **then** one completion exists with the first timestamp and the first saved answer, and progress still reads 1 of 7. | Feature | 3 | PLAN behavior 4 |
 | AC-L4 | **Given** A completed S01 to S03 and closed the browser, **when** A signs in on another device, **then** Learn says to continue with M01-S04 and S01 to S03 are marked complete and still readable. | Feature | 3 | PLAN behavior 4 |
-| AC-L5 | **Given** A has not completed S04, **when** A opens S05, **then** it opens with a notice that S04 is a recommended prerequisite, A may complete it, and the continue pointer still shows S04 (OQ-5). | Feature | 3 | PLAN behavior 4 |
-| AC-L6 | **Given** S05 and A cannot run n8n, **when** A submits the written setup-failure record and the paper workflow, **then** S05 can be completed, the evidence is labeled self-checked as a setup failure or paper fallback, and it is never shown as a run result. | Feature | 4 | M01-S05 |
+| AC-L5 | **Given** A has completed S01 to S03 only, **when** A opens S05, **then** it opens with a notice that S04 is a recommended prerequisite, A may complete it, and the continue pointer still shows S04 (OQ-5). | Feature | 3 | PLAN behavior 4 |
+| AC-L6 | **Given** S05 and A cannot run n8n, **when** A chooses that they could not run n8n, writes a short note on what failed, ticks that the paper workflow is done, and answers the review prompt, **then** S05 is completed, labeled self-checked as a setup failure or paper fallback, and never shown as a run result. The paper workflow stays with the learner. | Feature | 4 | M01-S05, ADR-017 |
+| AC-L7 | **Given** A has not submitted P01 results, or they have not passed, and has made no self-check attempt, **when** A completes S06 or S07, **then** the completion is recorded. | Feature | 4 | ADR-017 |
 
 ### Evidence and the P01 first segment
 
@@ -87,27 +90,31 @@ Decided for the first slice (OQ-1, ADR-012): the learner types a results table w
 
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
-| AC-P1 | **Given** Learner A opens the P01 task, **then** they see the brief, links to `products.csv` and `expected.csv`, the starter workflow, and the five rubric criteria each labeled machine-checked or self-attested. | Feature | 4 | P01 rubric |
+| AC-P1 | **Given** Learner A opens the P01 task, **then** they see the brief, links to `products.csv`, the starter workflow, and `expected.csv` labeled as the full project's answers, and the five rubric criteria labeled machine-checked, self-attested, or, for Failure evidence, partly machine-checked. | Feature | 4 | P01 rubric |
 | AC-P2 | **Given** a draft results table, **when** A saves without submitting, **then** it is a draft, visible only to A, and counts for nothing. | Feature | 4 | ADR-010 |
-| AC-P3 | **Given** A submits the three rows above and a non-empty limitation, **then** the validator marks the Working segment criterion *automatically validated*, lists the three case checks, and the label says it compares reported results and does not prove the workflow ran. Revision 1 is kept. | Unit, Feature | 4 | ADR-010, P01 rubric |
+| AC-P3 | **Given** A states the results came from n8n, **when** A submits the three rows above and a non-empty limitation, **then** the validator marks the Working segment criterion *automatically validated*, lists the three case checks, and the label says it compares reported results and does not prove the workflow ran. Revision 1 is kept. | Unit, Feature | 4 | ADR-010, P01 rubric |
 | AC-P4 | **Given** A submits C03 as `ready_for_next_check`, **then** the validator fails C03 and names the case, field, expected value, and reported value, the submission is *needs revision*, and no validated label appears. **When** A corrects and resubmits, **then** revision 2 is stored and revision 1 stays viewable. | Feature | 4 | PLAN behavior 5 |
 | AC-P5 | **Given** A submits only C01 and C03, **then** the submission is not validated and the message says C04 is missing. | Unit | 4 | P01 rubric |
-| AC-P6 | **Given** a row with an unknown `case_id` or a status outside the allowed list (for example `approved` or `published`), **then** it is rejected with a message, because the segment never produces those outcomes. | Unit | 4 | M01-S06 |
+| AC-P6 | **Given** a row with an unknown `case_id`, or a status or reason outside the allowed lists (for example `approved` or `published`), **then** it is rejected with a message, because the segment never produces those outcomes. | Unit | 4 | M01-S06 |
 | AC-P7 | **Given** A declares a paper fallback with no n8n run, **then** the submission is labeled self-checked only and is never automatically validated, even if the values match. | Feature | 4 | P01 free route |
 | AC-P8 | **Given** the same submit request is sent twice, **then** one revision exists; **given** changed content, **then** the next revision is created. | Feature | 4 | QUALITY rule 3 |
 | AC-P9 | **Given** a crafted request that sets the state to automatically validated, or edits another learner's revision, **then** it is refused and the state is unchanged. State comes only from the server validator. | Feature | 4 | ADR-010, PLAN behavior 7 |
 | AC-P10 | **Given** the first slice, **then** no screen offers or shows *human-reviewed*. The label exists only when a reviewer role with an assignment exists. | Feature | 4 | ADR-010 |
 | AC-P11 | **Given** free-text fields containing HTML or script, **then** they are stored as text, displayed sanitized, and length-limited, and the form warns against credentials and real customer data. | Feature | 4 | QUALITY rule 2 |
 | AC-P12 | **Given** A's pinned version v1.0 and a later v1.1 with different expected outcomes, **when** A resubmits, **then** validation uses the v1.0 outcomes. | Feature | 6 | ADR-011 |
+| AC-P13 | **Given** A states the results came from n8n and all three rows match, **when** the limitation is blank, **then** the submission is not validated and the message says the limitation is missing. | Unit | 4 | P01 rubric |
+| AC-P14 | **Given** the self-attested criteria, **when** A ticks or unticks one, **then** it shows as self-checked or not yet self-checked, and whether the segment counts as validated does not change. | Feature | 4 | ADR-021 |
+| AC-P15 | **Given** revision 1 passed, **when** A submits a later revision that does not match, **then** the new revision is kept and marked *needs revision*, revision 1 keeps its validated label, and the project measure still counts the segment. | Feature | 4 | ADR-024 |
 
 ### M01 open-book self-check
 
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
 | AC-K1 | **Given** S07, **when** A opens the self-check, **then** the five open-book prompts appear with a statement that it is formative, not a secure exam. | Manual | 4 | M01-S07, ADR-009 |
-| AC-K2 | **Given** A submits answers, **then** an attempt with its number, timestamp, and answers is stored, the public explanations are shown, the label is self-checked, and there is no pass or fail threshold (OQ-3). | Feature | 4 | ADR-009 |
-| AC-K3 | **Given** A retries, **then** attempt 2 is stored and attempt 1 is unchanged. Nothing is overwritten or averaged. | Feature | 4 | PLAN behavior 5 |
+| AC-K2 | **Given** the five prompts, **when** A submits a non-blank answer to each, **then** an attempt with its number, timestamp, and answers is stored, the public explanations are shown, the label is self-checked, and there is no pass or fail threshold (OQ-3). A blank answer stores no attempt. Answers are stored as plain text and length-limited. | Feature | 4 | ADR-009 |
+| AC-K3 | **Given** A retries, **then** attempt 2 is stored and attempt 1 is unchanged. Nothing is overwritten or averaged. A double click or repeated request creates only one attempt. | Feature | 4 | PLAN behavior 5 |
 | AC-K4 | **Given** content files under `content/`, **when** the lint runs, **then** it fails if a question declares a hidden scoring key. | Unit | 3 | ADR-009 |
+| AC-K5 | **Given** a stored attempt, **when** A marks a prompt Covered, Partly, or Not yet, or changes a mark, **then** the mark is saved with that attempt, the answers do not change, no total is computed, and skill mastery stays "not yet measured". | Feature | 4 | ADR-022 |
 
 ### Progress measures
 
@@ -115,17 +122,19 @@ Decided for the first slice (OQ-1, ADR-012): the learner types a results table w
 | --- | --- | --- | --- | --- |
 | AC-M1 | **Given** A completed S01 to S03, **then** Home shows separately labeled measures: learning 3 of 7 (43%), project (OQ-2), skill mastery as "not yet measured" (OQ-3), and schedule as ahead, on track, or behind. No XP or streak appears. | Feature | 4 | PLAN behavior 6, ADR-004 |
 | AC-M2 | **Given** S01 is the only due session and A has not completed it, **then** schedule shows behind by 1 session. **When** A completes S01 late, **then** schedule shows on track, both the planned and actual dates are kept, and nothing is locked or removed (UQ-2, ADR-018). | Feature | 3 | PLAN behavior 6 |
-| AC-M3 | **Given** an activity flagged optional and not completed, **then** learning progress is unchanged. | Unit | 3 | ADR-004 |
+| AC-M3 | **Given** an activity flagged optional, **then** learning progress is the same whether or not it is completed. | Unit | 3 | ADR-004 |
 | AC-M4 | **Given** a tampered client or Livewire payload that sets a progress or measure value, **then** it is ignored and the server recomputes the value. | Feature | 3, 4 | ARCHITECTURE core path |
 | AC-M5 | **Given** the P01 segment is automatically validated, **then** no screen says "P01 accepted" or counts an accepted mandatory project. It says "P01 first segment: automatically validated (reported results)" (OQ-2). | Feature | 4 | ADR-010 |
+| AC-M6 | **Given** S01 and S02 are due and neither is completed, **then** schedule reads behind by 2. **Given** no session is due and A has completed S01, **then** it reads ahead by 1. **Given** S01 is planned today and not completed, **then** it reads on track. | Unit | 3 | ADR-018 |
+| AC-M7 | **Given** the app time zone is Asia/Manila, **when** A completes a session at 07:00 on a Tuesday in Manila (23:00 Monday UTC), **then** the completion is dated Tuesday, and the same time zone decides which sessions are due. | Unit | 3 | ADR-023 |
 
 ### Failure and degraded behavior
 
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
-| AC-F1 | **Given** n8n is not installed, configured, or reachable, **then** every M01 and P01 page, completion, submission, and self-check still works. Run the suite with the n8n setting empty. | Feature | 3, 4 | ADR-003 |
-| AC-F2 | **Given** the validator or database fails during a submission, **then** the submission is stored as submitted and not validated, the learner sees a retry message, and no partial validated label appears. | Feature | 4 | PLAN Phase 4 |
-| AC-F3 | **Given** a save fails on the network or server, **then** the learner sees an error and no success state, and a retry yields one record. | Browser | 4 | QUALITY rule 3 |
+| AC-F1 | **Given** n8n is not installed or reachable, **then** every M01 and P01 page, completion, submission, and self-check still works, and no part of the site calls n8n. | Feature | 3, 4 | ADR-003 |
+| AC-F2 | **Given** a submission has been saved, **when** the check then fails (a validator error or a failed write of its result), **then** it stays *submitted* and not validated, the learner sees a retry message, and no partial validated label appears. "Check again" checks the same revision without creating a new one. | Feature | 4 | PLAN Phase 4 |
+| AC-F3 | **Given** a save fails on the network or server, or because the sign-in expired, **then** the learner sees an error and no success state, the typed text stays on screen, and a retry yields one record. | Browser | 3, 4 | QUALITY rule 3 |
 
 ### Accessibility and layout minimum
 
@@ -133,10 +142,10 @@ The full review is Phase 7 (essential release QA). These checks run once when th
 
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
-| AC-X1 | **Given** keyboard only, **when** a person goes from the public catalog through enrolling, completing S01, and submitting P01 results, **then** every step is reachable, focus is visible, and there is no keyboard trap. | Manual | 4 | PLAN behavior 8 |
-| AC-X2 | **Given** a narrow viewport of about 360 px and a desktop viewport, **then** lesson text and the results form are usable without sideways scrolling. | Manual | 4 | PLAN behavior 8 |
+| AC-X1 | **Given** keyboard only, **when** a person goes from the public catalog through registering, enrolling, completing S01, doing the self-check, and submitting P01 results, **then** every step is reachable, focus is visible, and there is no keyboard trap. | Manual | 4 | PLAN behavior 8 |
+| AC-X2 | **Given** a narrow viewport of about 360 px and a desktop viewport, **then** every learner screen is usable without sideways scrolling of the page; code blocks may scroll inside their own box. | Manual | 4 | PLAN behavior 8 |
 | AC-X3 | **Given** the learning path, **then** a linear text list shows the same states, and state is conveyed by words, not color alone. | Manual | 4 | PLAN experience direction |
-| AC-X4 | **Given** a validation failure, **then** the message uses plain words and names the case and field. | Manual | 4 | PLAN behavior 8 |
+| AC-X4 | **Given** a form or check fails on any screen, **then** the message uses plain words, names the field (for results, the case and field), links to it, and is announced to screen readers. | Manual | 4 | PLAN behavior 8 |
 
 ### Traceability
 
@@ -144,33 +153,33 @@ PLAN P0 behaviors:
 
 | P0 behavior | Examples |
 | --- | --- |
-| 1. Guest catalog, private records closed | AC-A1, AC-A2 |
+| 1. Guest catalog, private records closed | AC-A1, AC-A2, AC-A5 |
 | 2. Enrollment pins a published version | AC-E1, AC-E3 |
 | 3. Lesson shows the contract | AC-L1, AC-E8 |
-| 4. Completion recorded once, resume | AC-L2, AC-L3, AC-L4, AC-E2 |
-| 5. Submission revisions, check state, formative attempts | AC-P3, AC-P4, AC-P8, AC-K2, AC-K3 |
-| 6. Four separate measures | AC-M1, AC-M2, AC-M3, AC-M5 |
+| 4. Completion recorded once, resume | AC-L2, AC-L3, AC-L4, AC-L7, AC-E2 |
+| 5. Submission revisions, check state, formative attempts | AC-P3, AC-P4, AC-P8, AC-P15, AC-K2, AC-K3, AC-K5 |
+| 6. Four separate measures | AC-M1, AC-M2, AC-M3, AC-M5, AC-M6, AC-M7 |
 | 7. Only admins publish, no cross-user access | AC-A3, AC-A4, AC-E3, AC-P9 |
-| 8. Keyboard, narrow and desktop layouts | AC-X1, AC-X2, AC-X3 |
+| 8. Keyboard, narrow and desktop layouts | AC-X1, AC-X2, AC-X3, AC-X4 |
 
-M01 sessions. S01 to S05 evidence is typed and self-attested. The P01 first segment is one project task, and the S06 and S07 evidence prompts feed it.
+M01 sessions. The learner keeps their own work; to complete a session the LMS records a ticked checklist and a review answer (ADR-017), plus a short note for S05. The P01 first segment is one project task, and the S06 and S07 evidence prompts feed it.
 
 | Session | Evidence in the LMS | Check type | Examples |
 | --- | --- | --- | --- |
-| S01 to S04 | Typed tables, maps, brief, decision table | Self-attested | AC-L1, AC-L2, AC-L3 |
-| S05 | Typed run description, or setup-failure record plus paper workflow | Self-attested | AC-L5, AC-L6 |
-| S06 | Results for C01 and C03, then C04, with a limitation | Machine-checked on reported results; diagram self-attested | AC-P3, AC-P4, AC-P5, AC-P6, AC-P7 |
-| S07 | Test table C01, C03, C04, next-step diagram, demo, reflection, and the self-check | Machine-checked on reported results; the rest self-attested | AC-P3, AC-K1, AC-K2, AC-K3 |
+| S01 to S04 | Checklist and review answer; tables, maps, brief, and decision table stay with the learner | Self-attested | AC-L1, AC-L2, AC-L3 |
+| S05 | Checklist, review answer, and a short note on the run or on what failed; a paper workflow stays with the learner | Self-attested | AC-L5, AC-L6 |
+| S06 | Results for C01 and C03, then C04, with a limitation | Machine-checked on reported results; diagram self-attested | AC-L7, AC-P3, AC-P4, AC-P5, AC-P6, AC-P7, AC-P13 |
+| S07 | Test table C01, C03, C04, next-step diagram, demo, reflection, and the self-check | Machine-checked on reported results; the rest self-attested | AC-L7, AC-P3, AC-K1, AC-K2, AC-K3, AC-K5 |
 
 P01 rubric:
 
 | Criterion | Check type | Examples |
 | --- | --- | --- |
-| Business fit | Self-attested | AC-P1 |
-| Data understanding | Self-attested | AC-P1 |
-| Working segment | Machine-checked on reported results | AC-P3, AC-P4, AC-P5, AC-P6 |
-| Failure evidence | Case rows machine-checked; limitation self-attested | AC-P3, AC-P4 |
-| Handover | Self-attested | AC-P1, AC-P7 |
+| Business fit | Self-attested | AC-P1, AC-P14 |
+| Data understanding | Self-attested | AC-P1, AC-P14 |
+| Working segment | Machine-checked on reported results | AC-P3, AC-P4, AC-P5, AC-P6, AC-P15 |
+| Failure evidence | Case rows machine-checked; limitation self-attested | AC-P3, AC-P4, AC-P13 |
+| Handover | Self-attested | AC-P1, AC-P7, AC-P14 |
 
 P01 requirements R1 and R2 are covered for SKU and price by the segment examples. R3 to R6 (duplicate prevention, MySQL storage, listing draft, approval queue) belong to M02, so add their examples when M02 enters Phase 5.
 
@@ -188,4 +197,4 @@ The maintainer accepted the recommended default for each question on 18 December
 | OQ-4 | How granular is a required activity? | One required activity per session, with evidence prompts as parts of it. | Separate guided, independent, and evidence activities: finer progress, more rows and rules. | ADR-015 |
 | OQ-5 | Are prerequisites enforced? | Soft: a notice, no lock. It matches revisitable lessons and the rule never to lock essential resources. | Hard lock for the setup step before S06. | ADR-016 |
 
-The acceptance examples are complete as a Phase 1 deliverable when the maintainer has reviewed them. The first-slice UX flows and responsive states are drafted in [UX.md](UX.md), which accounts for every example above. The remaining Phase 1 work is backend actions and authorization, and the ERD.
+The maintainer reviewed the acceptance examples on 18 December 2026, which completes them as a Phase 1 deliverable. The first-slice UX flows and responsive states are drafted in [UX.md](UX.md), which accounts for every example above. The remaining Phase 1 work is backend actions and authorization, and the ERD.
