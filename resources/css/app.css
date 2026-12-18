@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Targets are at least 44 px high (UX: accessibility design requirements). */
+@utility btn {
+    display: inline-flex;
+    min-height: --spacing(11);
+    align-items: center;
+    justify-content: center;
+    gap: --spacing(2);
+    border-radius: var(--radius-md);
+    background-color: var(--color-indigo-700);
+    padding-inline: --spacing(4);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-white);
+    &:hover { background-color: var(--color-indigo-800); }
+}
+
+@utility btn-quiet {
+    white-space: nowrap;
+    display: inline-flex;
+    min-height: --spacing(11);
+    align-items: center;
+    justify-content: center;
+    gap: --spacing(2);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-slate-300);
+    background-color: var(--color-white);
+    padding-inline: --spacing(4);
+    font-weight: var(--font-weight-medium);
+    &:hover { background-color: var(--color-slate-100); }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
