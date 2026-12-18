@@ -4,11 +4,11 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 
 ## Current state
 
-**Phase 0 gate closed; Phase 1 design is under way.** The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has 55 first-slice acceptance examples reviewed by the maintainer, thirteen accepted first-slice decisions (ADR-012 to ADR-024), and a proposed draft of first-slice UX flows and responsive states that is not yet reviewed; backend actions/authorization and the ERD have not started, and Phase 2 Laravel implementation has not started. No runnable LMS, full course, graduation assessment, or final ERD exists.
+**Phase 1 gate closed; Phase 2 (Laravel foundation) is next.** The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has 60 first-slice acceptance examples (55 reviewed by the maintainer; five added and one changed since), eighteen accepted first-slice decisions (ADR-012 to ADR-029), and accepted UX flows, server actions, and database design. Phase 2 Laravel implementation has not started. No runnable LMS, full course, or graduation assessment exists.
 
 | Work | State | Evidence or blocker |
 | --- | --- | --- |
-| Public repo, MIT/CC BY split, centralized documentation | Done | Root README/policies and the canonical `docs/` documents (seven, plus `UX.md` added in Phase 1) |
+| Public repo, MIT/CC BY split, centralized documentation | Done | Root README/policies and the canonical `docs/` documents (seven, plus `UX.md`, `BACKEND.md`, and `DATA-MODEL.md` added in Phase 1) |
 | Blueprint review and risk analysis | Done | Active findings in [DECISIONS.md](DECISIONS.md) |
 | M01/P01 pilot content | Internal draft check passed; learner review later | [Seven lessons](../content/pilot/M01.md), [project brief](../content/pilot/P01.md), [starter workflow](../content/pilot/workflows/P01-M01-segment.json), synthetic fixtures and expected outcomes |
 | M01 content the screens need | Partly done | Fallback lines added to six sessions; self-check explanations, access labels, split-out checklist items, and section fields are still needed ([list](UX.md#content-these-screens-need)) |
@@ -17,14 +17,14 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 | P08/P09 exact no-cost recipes | Open for Phase 5 batch | Provider limits are recorded in [RESOURCES.md](RESOURCES.md); connectors and usage budgets unproven |
 | Curriculum correction/version contract | Decided for first slice | Enrollment pin and immutable published scoring content in [DECISIONS.md](DECISIONS.md); exact ERD is Phase 1 work |
 | Local/reachable deployment profiles | Local pilot defined; hosted profile later | Official local n8n route and Node support in [ARCHITECTURE.md](ARCHITECTURE.md); machine minimum needs Phase 4 measurement, reachable HTTPS deployment is later work |
-| Phase 1 first-slice acceptance examples | Reviewed by the maintainer; not implemented or tested | [55 examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft) and the decisions in [DECISIONS.md](DECISIONS.md) (ADR-012 to ADR-024) |
-| Phase 1 UX flows and responsive states | Drafted and proposed; screens and flows unreviewed; six UX questions decided (ADR-017 to ADR-022) | [UX.md](UX.md): 20 screens, 10 flows, responsive and accessibility requirements; text wireframes only, no visual design, nothing built or learner-tested. `scripts/verify_phase0.py` checks that it accounts for all 55 acceptance examples and that its IDs are consistent; that is a consistency check, not a design review |
-| Phase 1 backend actions/authorization, ERD | Not started | Follow the maintainer's review of the UX flows |
-| Laravel application and tests | Not started | Phase 2 after Phase 1 gate |
+| Phase 1 first-slice acceptance examples | Reviewed by the maintainer except six added or changed by ADR-025 to ADR-028; not implemented or tested | [60 examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft) and the decisions in [DECISIONS.md](DECISIONS.md) (ADR-012 to ADR-029) |
+| Phase 1 UX flows and responsive states | Accepted by the maintainer with three additions (ADR-027), from a summary rather than a screen-by-screen walk-through; six UX questions decided (ADR-017 to ADR-022, with UQ-2 changed by ADR-025 and ADR-026) | [UX.md](UX.md): 20 screens, 10 flows, responsive and accessibility requirements; text wireframes only, no visual design, nothing built or learner-tested. `scripts/verify_phase0.py` checks that it accounts for all 60 acceptance examples and that its IDs are consistent; that is a consistency check, not a design review |
+| Phase 1 backend actions/authorization, ERD | Accepted by the maintainer (ADR-029) | [BACKEND.md](BACKEND.md) and [DATA-MODEL.md](DATA-MODEL.md); no migrations or code |
+| Laravel application and tests | Not started | Phase 2 is next |
 
 ## Next task
 
-Review the [UX flows](UX.md); the acceptance examples are reviewed. Then continue Phase 1 with backend actions/authorization and the ERD, which carry the requirements listed in UX.md. Close that design gate before scaffolding the Laravel application. Write the five self-check explanations before Phase 4. A learner trial follows the usable slice in Phase 4.
+Start Phase 2: pin the PHP, Laravel, Livewire, and MySQL versions, then scaffold the application with accounts, permissions, the first-slice migrations, and the responsive shell. Write the five self-check explanations before Phase 4. A learner trial follows the usable slice in Phase 4.
 
 ## Phase 0 gate evidence
 
@@ -57,5 +57,9 @@ Checks were run by the project authoring agent on 18 December 2026. The n8n test
 | 2026-12-18 | Saved the earlier Laravel sub-stack discussion in ARCHITECTURE.md as "Laravel candidates for Phase 2 (not accepted)" after re-checking the versions and dependency constraints on Packagist | Candidates only; no ADR, nothing installed. Pinning and the open "not verified" items belong to Phase 2 |
 | 2026-12-18 | Accepted the recommended defaults for the six UX questions: session completion needs a checklist and review answer (ADR-017); weekday study schedule with no rescheduling (ADR-018); no email verification or self-service reset in the local pilot (ADR-019); guests see summaries only (ADR-020); self-attested P01 criteria do not gate the validated item (ADR-021); optional unscored self-marks (ADR-022) | Recorded in DECISIONS.md and UX.md; AC-M2 reworded to match ADR-018. Screens, flows, and examples still need review; the ERD and backend actions must follow these decisions |
 | 2026-12-18 | Reviewed the first-slice acceptance examples with the maintainer in eight groups: 21 changed and 9 added (55 in total); chose one app time zone (ADR-023) and that a passed project segment stays counted (ADR-024); added fallback lines to M01-S01 to S04, S06, and S07 | Examples reviewed; nothing is implemented or tested. Self-check explanations and access labels are still unwritten, and the UX flows are still unreviewed |
+| 2026-12-18 | Allowed learners to change their start date and study days (ADR-025) and changed when the schedule reads ahead (ADR-026): added AC-M8 and AC-M9, changed AC-M6, updated PLAN and UX | Recorded in the documents; nothing is implemented or tested. The three examples have not been reviewed |
+| 2026-12-18 | Maintainer accepted the screens with a visitor header, sign out, and Profile contents (ADR-027) and chose command-based account removal (ADR-028); added AC-A7 to AC-A9; drafted [BACKEND.md](BACKEND.md) and [DATA-MODEL.md](DATA-MODEL.md) | Design proposed; no code, migrations, or tests |
+| 2026-12-18 | Maintainer accepted the server and database design (ADR-029), closing the Phase 1 gate | Accepted as a whole after a summary; the five added and one changed acceptance examples and the two design documents were not walked through one by one. Phase 2 is next |
+| 2026-12-18 | Maintainer chose the TALL stack with PHP 8.4, MySQL 8.4, Fortify, and Pest (ADR-030) | Recorded; nothing is installed |
 
 Update this file with the deliverable, evidence link or test result, remaining blocker, and next gate whenever verified work changes state. Record accepted choices in [DECISIONS.md](DECISIONS.md), not here.

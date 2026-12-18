@@ -36,7 +36,7 @@ A learner completes and resumes a mandatory module and project with clear eviden
 
 ## First-slice acceptance examples (Phase 1 draft)
 
-**Status: reviewed by the maintainer on 18 December 2026; not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, or an ADR in [DECISIONS.md](DECISIONS.md)). The review changed 21 examples and added 9, for 55 in total.
+**Status: reviewed by the maintainer on 18 December 2026; not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, or an ADR in [DECISIONS.md](DECISIONS.md)). The review changed 21 examples and added 9, for 55 in total. After the review, ADR-025 and ADR-026 added AC-M8 and AC-M9 and changed AC-M6, for 57 in total; those three have not been through a review. ADR-027 and ADR-028 then added AC-A7 to AC-A9, for 60 in total; these have not been through a review either.
 
 **Decision (OQ-4, ADR-015).** Each M01 session is one required activity, so the pinned slice version has seven. If a later decision splits a session into several activities, the arithmetic changes but the rules do not.
 
@@ -52,6 +52,9 @@ A learner completes and resumes a mandatory module and project with clear eviden
 | AC-A4 | **Given** Learner A, **when** they call an admin action (import, publish, edit content), **then** it is denied and no content or version changes. | Feature | 2 | PLAN behavior 7 |
 | AC-A5 | **Given** a Guest, or a signed-in learner who is not enrolled, **when** they open a session page, **then** no lesson text is returned; the Guest is sent to sign in and the learner to enrollment. | Feature | 3 | ADR-020 |
 | AC-A6 | **Given** a Guest, **when** they register with a display name, email, and password, **then** one account is created and they are signed in. An email that is already registered creates no second account, a wrong password is refused without saying whether the email is registered, and a maintainer console command can set a new password. | Feature | 2 | ADR-019 |
+| AC-A7 | **Given** Learner A is signed in, **when** A signs out, **then** the session ends and opening a private page asks for sign-in again. | Feature | 2 | ADR-027 |
+| AC-A8 | **Given** A on Profile, **when** A changes the display name, or changes the password giving the current one, **then** only A's account changes. A wrong current password changes nothing, and the email cannot be changed. | Feature | 2 | ADR-027 |
+| AC-A9 | **Given** A has an enrollment, completions, submissions, and self-check attempts, **when** the maintainer runs the account removal command for A and confirms, **then** A's account and every record under it are gone and A cannot sign in, while other learners and all content are unchanged. | Feature | 4 | ADR-028 |
 
 ### Enrollment, versions, and content import
 
@@ -125,8 +128,10 @@ Decided for the first slice (OQ-1, ADR-012): the learner types a results table w
 | AC-M3 | **Given** an activity flagged optional, **then** learning progress is the same whether or not it is completed. | Unit | 3 | ADR-004 |
 | AC-M4 | **Given** a tampered client or Livewire payload that sets a progress or measure value, **then** it is ignored and the server recomputes the value. | Feature | 3, 4 | ARCHITECTURE core path |
 | AC-M5 | **Given** the P01 segment is automatically validated, **then** no screen says "P01 accepted" or counts an accepted mandatory project. It says "P01 first segment: automatically validated (reported results)" (OQ-2). | Feature | 4 | ADR-010 |
-| AC-M6 | **Given** S01 and S02 are due and neither is completed, **then** schedule reads behind by 2. **Given** no session is due and A has completed S01, **then** it reads ahead by 1. **Given** S01 is planned today and not completed, **then** it reads on track. | Unit | 3 | ADR-018 |
+| AC-M6 | **Given** S01 and S02 are planned before today and neither is completed, **then** schedule reads behind by 2. **Given** S01 is planned today, **then** it reads on track whether or not A has completed it. **Given** no session is planned today or earlier and A has completed S01, **then** it reads ahead by 1. | Unit | 3 | ADR-018, ADR-026 |
 | AC-M7 | **Given** the app time zone is Asia/Manila, **when** A completes a session at 07:00 on a Tuesday in Manila (23:00 Monday UTC), **then** the completion is dated Tuesday, and the same time zone decides which sessions are due. | Unit | 3 | ADR-023 |
+| AC-M8 | **Given** A completed S01 to S03 and is behind by 2, **when** A chooses a new start date (today or later) and study weekdays, **then** S04 onward get new planned dates, one per chosen study day in order, S01 to S03 keep their planned and actual dates, the earlier plan is kept, and schedule reads on track. | Feature | 3 | ADR-025, ADR-026 |
+| AC-M9 | **Given** A is enrolled, **when** A sends a plan change with a past start date or no study day, **then** it is refused and the plan is unchanged. A valid change sent twice creates one new plan. A change never alters completions, submissions, self-check attempts, or the other three measures, and Learner B cannot change A's plan. | Feature | 3 | ADR-025, QUALITY rule 3 |
 
 ### Failure and degraded behavior
 
@@ -153,13 +158,13 @@ PLAN P0 behaviors:
 
 | P0 behavior | Examples |
 | --- | --- |
-| 1. Guest catalog, private records closed | AC-A1, AC-A2, AC-A5 |
+| 1. Guest catalog, private records closed | AC-A1, AC-A2, AC-A5, AC-A7 |
 | 2. Enrollment pins a published version | AC-E1, AC-E3 |
 | 3. Lesson shows the contract | AC-L1, AC-E8 |
 | 4. Completion recorded once, resume | AC-L2, AC-L3, AC-L4, AC-L7, AC-E2 |
 | 5. Submission revisions, check state, formative attempts | AC-P3, AC-P4, AC-P8, AC-P15, AC-K2, AC-K3, AC-K5 |
-| 6. Four separate measures | AC-M1, AC-M2, AC-M3, AC-M5, AC-M6, AC-M7 |
-| 7. Only admins publish, no cross-user access | AC-A3, AC-A4, AC-E3, AC-P9 |
+| 6. Four separate measures | AC-M1, AC-M2, AC-M3, AC-M5, AC-M6, AC-M7, AC-M8, AC-M9 |
+| 7. Only admins publish, no cross-user access | AC-A3, AC-A4, AC-A8, AC-A9, AC-E3, AC-P9 |
 | 8. Keyboard, narrow and desktop layouts | AC-X1, AC-X2, AC-X3, AC-X4 |
 
 M01 sessions. The learner keeps their own work; to complete a session the LMS records a ticked checklist and a review answer (ADR-017), plus a short note for S05. The P01 first segment is one project task, and the S06 and S07 evidence prompts feed it.
@@ -197,4 +202,4 @@ The maintainer accepted the recommended default for each question on 18 December
 | OQ-4 | How granular is a required activity? | One required activity per session, with evidence prompts as parts of it. | Separate guided, independent, and evidence activities: finer progress, more rows and rules. | ADR-015 |
 | OQ-5 | Are prerequisites enforced? | Soft: a notice, no lock. It matches revisitable lessons and the rule never to lock essential resources. | Hard lock for the setup step before S06. | ADR-016 |
 
-The maintainer reviewed the acceptance examples on 18 December 2026, which completes them as a Phase 1 deliverable. The first-slice UX flows and responsive states are drafted in [UX.md](UX.md), which accounts for every example above. The remaining Phase 1 work is backend actions and authorization, and the ERD.
+The maintainer reviewed the acceptance examples on 18 December 2026, which completes them as a Phase 1 deliverable. The first-slice UX flows and responsive states are in [UX.md](UX.md), which accounts for every example above. Server actions and permissions are in [BACKEND.md](BACKEND.md) and the database design in [DATA-MODEL.md](DATA-MODEL.md), both accepted by the maintainer (ADR-029).

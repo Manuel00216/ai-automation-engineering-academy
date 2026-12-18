@@ -13,6 +13,8 @@ All project plans and progress live in `docs/`:
 | Current progress and next task | [Status](docs/STATUS.md) |
 | Product scope, UX, phases, tasks | [Plan](docs/PLAN.md) |
 | Screens, flows, responsive states (first slice) | [UX](docs/UX.md) |
+| Server actions and permissions (first slice) | [Backend](docs/BACKEND.md) |
+| Database and content files (first slice) | [Data model](docs/DATA-MODEL.md) |
 | Modules, projects, assessment contract | [Curriculum](docs/CURRICULUM.md) |
 | Stack, boundaries, data model | [Architecture](docs/ARCHITECTURE.md) |
 | Engineering rules and test gates | [Quality](docs/QUALITY.md) |

@@ -16,7 +16,7 @@ Keep a modular monolith. Course, Learning, Project, Assessment, Portfolio, Resou
 
 ## Content and versioning
 
-Author original content in version-controlled files, then import it through stable IDs. Each enrollment and score pins a published curriculum version. Objectives, questions, fixtures, rubrics, weights, and required activities are immutable after publication; changes create a new version. Existing learners remain pinned. A later explicit migration must retain prior attempts, evidence, and grades. Resource-link repairs require an audit trail and cannot alter scoring. Phase 1 specifies the exact tables and migration path. The database must enforce ownership, foreign keys, uniqueness, and transactional completion/reward writes.
+Author original content in version-controlled files, then import it through stable IDs. Each enrollment and score pins a published curriculum version. Objectives, questions, fixtures, rubrics, weights, and required activities are immutable after publication; changes create a new version. Existing learners remain pinned. A later explicit migration must retain prior attempts, evidence, and grades. Resource-link repairs require an audit trail and cannot alter scoring. The proposed first-slice tables are in [DATA-MODEL.md](DATA-MODEL.md) and the server actions in [BACKEND.md](BACKEND.md). The database must enforce ownership, foreign keys, uniqueness, and transactional completion/reward writes.
 
 ## Optional integrations
 
@@ -63,20 +63,18 @@ Start with a responsive web app. Add a manifest/service worker only after core f
 
 No package manifests exist yet. Phase 2 pins supported PHP/Node/MySQL/Laravel versions before scaffolding. For the M01 pilot, the [official n8n npm guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm.md) installs n8n 2.x. On 18 December 2026 that guide said Node 20.19–24.x, but the current npm release (n8n 2.50.15) declares `node >=24.0.0` and exits at startup on Node 22, so use Node 24 or newer for the pilot. Learners should compare the guide with `npm view n8n engines` before installation. Use `npx n8n` or the official Docker Compose route on a local computer, with the editor bound to localhost, synthetic rows, and no real credentials or public tunnel. The paper table is a setup fallback, not proof that the runnable workflow works. A memory/CPU minimum is not claimed until the Phase 4 beginner trial measures supported machines. A separate reachable deployment needs HTTPS, scheduled jobs, persistent stores, and tested backups before cross-device features are promised.
 
-### Laravel candidates for Phase 2 (not accepted)
+### Laravel versions and packages (ADR-030)
 
-Recorded from a Packagist check on 18 December 2026 so Phase 2 starts from a checked list. Nothing is installed and no decision accepts these choices; Phase 2 re-checks and pins the versions.
+Chosen on 18 December 2026. The lock files pin exact versions when the application is created.
 
-| Area | Candidate | Checked on Packagist |
+| Area | Choice | Checked on 18 December 2026 |
 | --- | --- | --- |
-| Framework | Laravel 13.x | `laravel/framework` v13.48.0, MIT, PHP ^8.3 |
-| Interface | Livewire 4 with Blade and Tailwind; no Inertia, Vue, or React (ADR-002) | `livewire/livewire` v4.4.13, MIT |
-| Sign-in | Laravel Breeze | v2.4.3, MIT, supports Laravel 12 and 13 |
-| Tests | Pest 5 | v5.4.0, MIT, requires PHP ^8.4, so choosing it makes PHP 8.4 the minimum |
-| Queue and scheduler | Database queue and the Laravel scheduler, with no Redis | Design reasoning, not a package check |
-| Avoid | The official Livewire starter kit | v1.0.1 (February 2025) requires Laravel ^12 and `livewire/flux`, whose Packagist license is "proprietary"; that conflicts with the free route unless its terms are verified |
-
-Not verified: Breeze's current stack options, whether Livewire 4 bundles Alpine, any Flux price or terms, and Pest 4's PHP range.
+| Framework | Laravel 13 | `laravel/framework` v13.48.0, MIT, PHP ^8.3 |
+| Interface | Livewire 4, Blade, Tailwind CSS, and the Alpine.js that ships with Livewire; no Inertia, Vue, or React (ADR-002) | `livewire/livewire` v4.4.13, MIT; the Livewire 4 documentation says Alpine is included |
+| Sign-in | Laravel Fortify, with only the features the design uses | The Laravel 13 starter kit documentation uses Fortify for sign-in |
+| Tests | Pest 5 | v5.4.0, MIT, requires PHP ^8.4 |
+| Queue and scheduler | Database queue and the Laravel scheduler, with no Redis; the first slice needs no queue | Design reasoning, not a package check |
+| Not used | Laravel Breeze and the official Livewire starter kit | Breeze's Livewire stack installs Livewire 3; the starter kit uses Flux UI, listed as proprietary |
 
 ## Data model and integrity contract
 
@@ -95,4 +93,4 @@ project_submission -> rubric_result -> optional portfolio_item
 | Engagement | xp_transactions, achievements, streaks, goals, schedules | Unique source reward and transactional grants; rest-day history retained |
 | Operations | preferences, notifications/deliveries, push_subscriptions, integration_events, audit_logs | Consent, dedupe, bounded retries, sanitized logs |
 
-Use foreign keys, unique constraints, transactions, and owner/version/status indexes. Store UTC timestamps and display learner-local dates. Exact columns, migration constraints, and retention periods are Phase 1 decisions. Knowledge checks and explanations are public and open-book; no secret scored key belongs in Git. See [DECISIONS.md](DECISIONS.md).
+Use foreign keys, unique constraints, transactions, and owner/version/status indexes. Store UTC timestamps and display learner-local dates. The first-slice columns and constraints are proposed in [DATA-MODEL.md](DATA-MODEL.md); retention periods are undecided. Knowledge checks and explanations are public and open-book; no secret scored key belongs in Git. See [DECISIONS.md](DECISIONS.md).
