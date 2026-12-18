@@ -1,6 +1,6 @@
 # Curriculum plan
 
-**Status:** topic map from the blueprint, not completed learning content. [Progress](docs/STATUS.md) and [Phase 0 gate](docs/PHASE_0.md) show what remains to author and test. A session is a unit of study, not necessarily one consecutive calendar day; learners may schedule rest days.
+**Status:** topic and project map from the blueprint, not completed learning content. [STATUS.md](STATUS.md) shows what remains to author and test. A session is a unit of study, not necessarily one consecutive calendar day; learners may schedule rest days.
 
 ## Learning design
 
@@ -36,3 +36,32 @@ A required lesson needs a stable ID/version, one observable outcome, prerequisit
 ## Immediate authoring slice
 
 Complete M01 and the P01 V1 brief before bulk writing. Add a local-tooling orientation, simple data-table and debugging concepts, and a no-cost fixture path before MySQL. Test with actual beginners and revise time estimates. Exact lesson manuscripts and assessment questions are Phase 1 deliverables.
+
+## Project Lab
+
+All projects are educational prototypes. Full briefs, fixtures, workflow exports, rubrics, and observed results are Phase 1 deliverables. Five portfolio cases are proposed: P01 catalog; integrated P03/P04 feedback/support; P05 invoice/reminders; P06 knowledge assistant; and P10 capstone.
+
+| ID | Study sessions | Prototype and required evidence |
+| --- | --- | --- |
+| P01 | 5–14; AI extension later | Product listing/data entry: validation, duplicate tests, approved drafts. |
+| P02 | 15–21 | Appointment booking: availability, confirmation, reminders, conflict/repeat tests. |
+| P03 | 22–29 | Feedback analytics: classification, validated report, accuracy/uncertainty tests. |
+| P04 | 27–31 | Email/support: categorization, routing, draft, escalation, approval. |
+| P05 | 32–37 | Invoice/reminders: extraction, deterministic calculations, duplicate/unjustified-reminder tests. |
+| P06 | 38–53 | SOP assistant: approved checklist, source-grounded answers, citation/abstention tests. |
+| P07 | 46–60 | IT help desk: scoped tools, retrieval, escalation, restriction/recovery tests. |
+| P08 | 61–75 | Make lead qualification/reactivation: eligibility, opt-out, segments, approved draft, dedupe. |
+| P09 | 76–84 | Free-plan Zapier intake/notification plus separate local FAQ exercise; unsupported-question test. |
+| P10 | 54–60 kickoff; 85–90 | End-to-end inquiry to confirmed booking, approved follow-up and report; failure/restore tests. |
+
+Optional P11–P15 cover simulated voice reception, proposal response, sales-call analysis, contract checklist, and churn/win-back. They do not block graduation. Each project needs a simulated client brief, requirements, architecture, synthetic fixture, reproducible sanitized workflow, normal/failure tests, security review, rubric, limitations, and handover. Claims of saved time or accuracy need measured evidence or an explicit estimate label.
+
+## Assessment and evidence policy to decide
+
+Keep four signals separate: required activity completion, accepted required projects, skill mastery, and schedule position. XP and streaks do not prove mastery. The blueprint proposes weights of 10% knowledge, 15% guided practice, 25% independent challenges, 35% project implementation, and 15% testing/documentation; the final formula, missing work, retries, and the 80% graduation threshold still need an accepted decision.
+
+Evidence states should distinguish draft, submitted, self-checked, automatically validated, review requested, accepted, and needs revision. Human review must not be implied when unavailable. Public Git content cannot hold secret scored answer keys: choose open-book self-checks or a separate private item bank before publishing questions. See [DECISIONS.md](DECISIONS.md).
+
+## Authoring contracts
+
+For a lesson, record stable ID/version, objective, prerequisites, estimated time, original explanation, specific free source and fallback, guided practice, independent build, synthetic input, expected output, normal and failure tests, evidence/rubric, and review prompt. For a project, add the client problem, scope, constraints, measurable success, V1–V4 outcomes, approval boundary, evaluation set, and known limitations. Templates are unnecessary until authors start Phase 1; these contracts are the current source of truth.

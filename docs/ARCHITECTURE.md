@@ -48,4 +48,36 @@ Start with a responsive web app. Add a manifest/service worker only after core f
 - Operations: notifications/preferences/deliveries, audit logs, integration events.
 - Engagement: XP ledger, achievements, streaks, goals, schedules.
 
-See `docs/DECISIONS.md` for choices still open before defining exact columns and migrations.
+## Selected stack (not installed)
+
+| Area | Proposed choice | Role |
+| --- | --- | --- |
+| Application | PHP, Laravel | Modular monolith, authorization, scheduler and queues |
+| Interface | Blade, Livewire, Tailwind CSS | Responsive server-rendered UI |
+| Application store | MySQL Community Edition, Eloquent migrations | Authoritative learner and content records |
+| n8n store | Separate n8n SQLite for local training | Workflow internal state, not LMS records |
+| Charts | Chart.js | Display only; never calculate grades in the client |
+| AI practice | Mock fixtures first; optional Ollama/Gemini | Validate and route uncertainty; no paid API requirement |
+| Tooling | Composer, npm/Vite, Git/GitHub, Pest | Pin versions and commands when Phase 2 begins |
+| Delivery | Responsive web first; optional PWA later | HTTPS and reachable backend needed for connected devices |
+
+No package manifests exist yet. Define minimum hardware and supported PHP/Node/MySQL/n8n versions before scaffolding. Separate local Windows development from a reachable deployment with HTTPS, scheduled jobs, persistent stores, and tested backups.
+
+## Data model and integrity contract
+
+```text
+program -> curriculum_version -> course -> module -> lesson -> activity
+curriculum_version -> project -> project_task
+user -> enrollment -> activity_progress / project_submission / assessment_attempt
+project_submission -> rubric_result -> optional portfolio_item
+```
+
+| Area | Proposed entities | Required integrity |
+| --- | --- | --- |
+| Content | programs, curriculum_versions, courses, modules, lessons, activities, resources | Stable IDs/order; version pin; publication state |
+| Learning | users, enrollments, progress, study_sessions, journals, skills | Owner authorization; unique enrollment/activity progress |
+| Evidence | projects, tasks, requirements, submissions, assessments, attempts, answers, rubrics, portfolio | Submission revisions retained; scoring tied to exact published version |
+| Engagement | xp_transactions, achievements, streaks, goals, schedules | Unique source reward and transactional grants; rest-day history retained |
+| Operations | preferences, notifications/deliveries, push_subscriptions, integration_events, audit_logs | Consent, dedupe, bounded retries, sanitized logs |
+
+Use foreign keys, unique constraints, transactions, and owner/version/status indexes. Store UTC timestamps and display learner-local dates. Exact columns, migration constraints, retention periods, and the published-content correction policy are Phase 1 decisions. A public Git repository cannot hold private scored answer keys. See [DECISIONS.md](DECISIONS.md).

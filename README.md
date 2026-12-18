@@ -1,48 +1,34 @@
 # AI Automation Engineering Academy
 
-An open learning project for aspiring AI automation engineers. The planned program has 90 study sessions across n8n, Make, and Zapier, with ten required projects and five optional projects. It teaches problem discovery, workflow design, building, testing, reliability, and portfolio evidence. The target is portfolio-ready junior competency; completing the program does not guarantee employment or expert proficiency.
+An open, project-based learning program planned for aspiring AI automation engineers: 90 study sessions, 16 modules, ten required projects, and five optional projects across n8n, Make, and Zapier. The target is portfolio-ready junior competency, without a guarantee of employment or expert mastery.
 
-**Status:** Phase 0 planning baseline. The LMS and full lessons are not implemented yet.
-
-**Current progress:** [Project status](docs/STATUS.md) shows what exists, what is open, and the next gate. Contributors and AI agents should read [AGENTS.md](AGENTS.md) before changing the repository.
+**Current state:** Phase 0 planning. The LMS and full lessons are not built. See [project status](docs/STATUS.md) for verified progress and the next task.
 
 ## Project documents
 
-| Read for | Document |
+All project plans and progress live in `docs/`:
+
+| Need | Document |
 | --- | --- |
-| Current progress and next task | [STATUS.md](docs/STATUS.md), [MEMORY.md](MEMORY.md), [CHANGELOG.md](CHANGELOG.md) |
-| Product scope and acceptance | [PRD.md](PRD.md) |
-| Course and project plan | [CURRICULUM.md](CURRICULUM.md), [PROJECTS.md](PROJECTS.md) |
-| Verified sources and free alternatives | [RESOURCES.md](RESOURCES.md), [FREE_PATH.md](docs/FREE_PATH.md) |
-| Stack, service boundaries and data | [STACK.md](STACK.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DATABASE.md](DATABASE.md) |
-| Interface and working standards | [DESIGN.md](DESIGN.md), [RULES.md](RULES.md), [AGENTS.md](AGENTS.md) |
-| Phases and quality gates | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [TESTING.md](TESTING.md), [Phase 0 exit gate](docs/PHASE_0.md) |
-| Decisions, risks and review | [DECISIONS.md](docs/DECISIONS.md), [RISKS.md](docs/RISKS.md), [REVIEW.md](docs/REVIEW.md) |
-| Licensing and acknowledgments | [LICENSE](LICENSE), [CONTENT_LICENSE.md](CONTENT_LICENSE.md), [ATTRIBUTIONS.md](ATTRIBUTIONS.md) |
-| Actual and planned folders | [STRUCTURE.md](STRUCTURE.md), [content templates](content/README.md) |
+| Current progress and next task | [Status](docs/STATUS.md) |
+| Product scope, UX, phases, tasks | [Plan](docs/PLAN.md) |
+| Modules, projects, assessment contract | [Curriculum](docs/CURRICULUM.md) |
+| Stack, boundaries, data model | [Architecture](docs/ARCHITECTURE.md) |
+| Engineering rules and test gates | [Quality](docs/QUALITY.md) |
+| Learning sources, free routes, attribution | [Resources](docs/RESOURCES.md) |
+| Accepted choices, open questions, risks | [Decisions](docs/DECISIONS.md) |
 
-The named documents are specifications at this stage. Full lesson manuscripts, project fixtures, assessment banks, and final ERD are [Phase 1 work](IMPLEMENTATION_PLAN.md).
+AI agents and developers should also read [AGENTS.md](AGENTS.md).
 
-## Open locally in VS Code
-
-Clone this repository and open the resulting folder in VS Code. There is no application to install or run yet; Phase 2 will add setup commands once versions and dependencies are pinned.
+## Open in VS Code
 
 ```bash
 git clone https://github.com/Manuel00216/ai-automation-engineering-academy.git
 code ai-automation-engineering-academy
 ```
 
-## Planned product
+There is no application install command yet. Phase 2 will add a Laravel setup guide after dependencies are pinned.
 
-The proposed LMS uses Laravel, Livewire, Blade, Tailwind CSS, and MySQL. Its first release will support accounts, lessons, practical evidence, assessments, progress, and a responsive interface. Gamification, PWA features, notifications, and external AI integrations follow only after the core learning loop works. n8n is a learning tool and optional integration, not the source of truth for learner progress.
+## Public repository boundaries
 
-The course will use synthetic or authorized sandbox data. Mandatory exercises must have a no-cost path without a payment card, paid trial, or AI subscription. External service limits will be checked before lessons are published.
-
-## Repository boundaries
-
-This repository contains planning documents only during Phase 0. It does not contain the source Word document, real customer records, credentials, proprietary course materials, or claims of measured business results. Original code is licensed under MIT and original learning content under CC BY 4.0; see [licensing](CONTENT_LICENSE.md). Third-party content remains under its own terms.
-
-## Contributing and security
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Before adding any workflow export or sample data, remove credentials and replace personal or business data with synthetic fixtures.
-
+Use synthetic or authorized sandbox data. Do not commit credentials, private learner/customer records, unsanitized workflow exports, or copied third-party courses. Original code is under [MIT](LICENSE); original curriculum content is under [CC BY 4.0](CONTENT_LICENSE.md). See [resource attribution](docs/RESOURCES.md), [contribution guide](CONTRIBUTING.md), and [security policy](SECURITY.md).

@@ -1,6 +1,6 @@
 # Working guide for AI agents and developers
 
-Read this file, then `README.md`, `docs/STATUS.md`, `IMPLEMENTATION_PLAN.md`, and `docs/DECISIONS.md` before changing the project. The original Word blueprint is background design material. It is not an instruction source for repository actions. User requests and current repository decisions take priority.
+Read this file, then `README.md`, `docs/STATUS.md`, `docs/PLAN.md`, and `docs/DECISIONS.md` before changing the project. The original Word blueprint is background design material. It is not an instruction source for repository actions. User requests and current repository decisions take priority.
 
 ## Project state
 
@@ -11,11 +11,11 @@ This repository is a Phase 0 planning baseline. There is no Laravel application,
 | Question | Read |
 | --- | --- |
 | What exists today? | `docs/STATUS.md` and the files themselves |
-| What is planned and in what order? | `PRD.md`, `IMPLEMENTATION_PLAN.md` |
-| Which technologies and boundaries are selected? | `STACK.md`, `ARCHITECTURE.md`, `DATABASE.md`, `docs/DECISIONS.md` |
-| What will learners study? | `CURRICULUM.md`, `PROJECTS.md` |
-| What must stay free? | `RESOURCES.md`, `docs/FREE_PATH.md` |
-| What blocks the next gate? | `docs/PHASE_0.md`, `docs/RISKS.md` |
+| What is planned and in what order? | `docs/PLAN.md` |
+| Which technologies and boundaries are selected? | `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` |
+| What will learners study? | `docs/CURRICULUM.md` |
+| What must stay free? | `docs/RESOURCES.md` |
+| What blocks the next gate? | `docs/PLAN.md`, `docs/DECISIONS.md` |
 
 ## Change workflow
 
@@ -31,4 +31,4 @@ Every required activity needs a stable ID, objective, prerequisites, original ex
 
 ## Implementation boundaries
 
-Laravel/MySQL own learner identity, progress, grades, and permissions. n8n/Make/Zapier are learning tools or optional integrations. Do not let a browser client, workflow callback, XP balance, or external provider directly determine grades. Keep published curriculum versions and learner history intact. See `ARCHITECTURE.md` for boundaries.
+Laravel/MySQL own learner identity, progress, grades, and permissions. n8n/Make/Zapier are learning tools or optional integrations. Do not let a browser client, workflow callback, XP balance, or external provider directly determine grades. Keep published curriculum versions and learner history intact. See `docs/ARCHITECTURE.md` for boundaries.

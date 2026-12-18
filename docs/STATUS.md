@@ -1,29 +1,33 @@
-# Project status
+# Project status and change history
 
-Last updated: 18 December 2026. Change this date when the status changes.
+Last updated: 18 December 2026. This is the only progress record. A document marked “drafted” is not a completed learner or software outcome.
 
 ## Current state
 
-**Phase 0: planning baseline published; exit gate open.** The repository contains planning and governance documents. It does not contain a runnable LMS or full course content. Phase 1 and Phase 2 have not started.
+**Phase 0 planning baseline published; exit gate open.** Phase 1 content production and Phase 2 Laravel implementation have not started. No runnable LMS, full lesson set, project fixtures, assessment bank, or final ERD exists.
 
-| Item | State | Evidence |
+| Work | State | Evidence or blocker |
 | --- | --- | --- |
-| Public repository and license split | Done | Root README, `LICENSE`, `CONTENT_LICENSE.md` |
-| Architecture/curriculum audit | Done | `docs/REVIEW.md`, `docs/RISKS.md` |
-| Blueprint-named planning documents | Drafted | Root `PRD.md`, `CURRICULUM.md`, `PROJECTS.md`, `RESOURCES.md`, `ARCHITECTURE.md`, `DATABASE.md`, `DESIGN.md`, `RULES.md`, `IMPLEMENTATION_PLAN.md`, `TESTING.md`, `MEMORY.md`, `CHANGELOG.md`, `ATTRIBUTIONS.md` |
-| Stack, boundaries, phase roadmap | Documented | `STACK.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_PLAN.md` |
-| M01/P01 complete beginner pilot | Open | Authoring templates exist; no lesson manuscripts or fixtures yet |
-| Beginner time trial | Open | Pilot needs learners and observed completion times |
-| Assessment acceptance and final score | Open | Self-check, automated, and human-reviewed states need rules |
-| Public assessment key boundary | Open | Decide open-book self-check versus a private scored item bank before publishing questions |
-| P08/P09 exact free recipes | Open | Limits recorded in `docs/FREE_PATH.md`; connectors and usage budgets not yet proven |
-| Curriculum version contract and detailed ERD | Open | Decisions listed in `docs/DECISIONS.md` |
-| Laravel application | Not started | No application scaffold or tests |
+| Public repo, MIT/CC BY split, centralized documentation | Done | Root README/policies and the seven canonical `docs/` documents |
+| Blueprint review and risk analysis | Done | Active findings in [DECISIONS.md](DECISIONS.md) |
+| M01/P01 complete beginner pilot | Open | Need seven original lessons, synthetic fixtures, failure cases, rubric, and time estimates |
+| Beginner time trial | Open | Requires the pilot and observed learner completion times |
+| Assessment acceptance, score, and public answer-key rules | Open | Decision needed before scored items are authored |
+| P08/P09 exact no-cost recipes | Open | Provider limits are recorded in [RESOURCES.md](RESOURCES.md); connectors and usage budgets unproven |
+| Curriculum correction/version contract and final ERD | Open | Needed before migrations and published content |
+| Local/reachable deployment profiles | Open | Minimum hardware, HTTPS, backups, and cross-device behavior to define |
+| Laravel application and tests | Not started | Phase 2 after Phase 1 gate |
 
-## Next work item
+## Next task
 
-Write and test a complete M01/P01 pilot slice with seven beginner sessions, synthetic fixtures, expected outputs, failure cases, rubric, and time estimates. Use the observations to revise the full curriculum estimate. Then close the remaining Phase 0 decisions before Phase 1 content production.
+Complete P0-01 in [PLAN.md](PLAN.md): M01's seven beginner lessons and the P01 V1 product-listing project using synthetic data, normal/failure tests, free tools, a rubric, and estimated learner time. Pilot it before expanding the course.
 
-## Updating this page
+## Change history
 
-When an item changes, link to the relevant files, test results, or review evidence. Distinguish a drafted document from a verified learner or software outcome. Move completed work out of “Open”; record any new blocker in `docs/RISKS.md`.
+| Date | Change | Result |
+| --- | --- | --- |
+| 2026-12-18 | Created the public planning repository and approved MIT/CC BY 4.0 split | Phase 0 baseline visible |
+| 2026-12-18 | Audited the blueprint and documented scope, stack, projects, risks, phases, and tests | Plan reviewable; gates still open |
+| 2026-12-18 | Consolidated duplicate Markdown files into seven canonical project documents | One status, plan, curriculum, architecture, quality, resource, and decision source |
+
+Update this file with the deliverable, evidence link or test result, remaining blocker, and next gate whenever verified work changes state. Record accepted choices in [DECISIONS.md](DECISIONS.md), not here.
