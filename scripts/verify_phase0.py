@@ -1,4 +1,4 @@
-"""Check the public Phase 0 fixtures, the starter workflow's SKU trim, and local Markdown links. Run with Python 3."""
+"""Check the public Phase 0 fixtures, the starter workflow's SKU trim, acceptance example IDs, and local Markdown links. Run with Python 3."""
 
 import csv
 import json
@@ -46,6 +46,16 @@ has_sku = next(node for node in workflow["nodes"] if node["name"] == "Has SKU")
 sku_value = has_sku["parameters"]["conditions"]["string"][0]["value1"]
 assert ".trim()" in sku_value, f"Starter workflow must trim sku before the empty check, got {sku_value!r}"
 print("Starter workflow: SKU is trimmed before the empty check (static check, not an n8n run)")
+
+# Acceptance example IDs are stable references: each is defined once as a table row in QUALITY.md,
+# and every ID cited anywhere in that file (traceability tables, open questions) must exist.
+quality = (ROOT / "docs/QUALITY.md").read_text(encoding="utf-8")
+defined = re.findall(r"^\| (AC-[A-Z]\d+) \|", quality, flags=re.MULTILINE)
+duplicates = sorted({i for i in defined if defined.count(i) > 1})
+assert not duplicates, f"Duplicate acceptance example IDs in QUALITY.md: {duplicates}"
+undefined = sorted(set(re.findall(r"AC-[A-Z]\d+", quality)) - set(defined))
+assert not undefined, f"QUALITY.md cites undefined acceptance example IDs: {undefined}"
+print(f"Acceptance examples: {len(defined)} defined, IDs unique, every cited ID defined")
 
 markdown_files = list(ROOT.rglob("*.md"))
 broken = []

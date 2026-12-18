@@ -24,6 +24,7 @@ ADRs 001–007 were recorded on 18 December 2026. ADR-008 records the approved i
 - What are the minimum supported hardware profiles and the hosted deployment target for cross-device use?
 - What is the measured beginner time budget after the Phase 4 M01/P01 trial?
 - Which exact Make and Zapier connectors are available on free plans for P08/P09 at lesson publication?
+- Answer the five first-slice questions (validator input and trust, what the project measure counts in a partial slice, whether the M01 self-check yields a score, activity granularity, prerequisite enforcement) listed with recommended defaults in [QUALITY.md](QUALITY.md#open-questions-for-review). They shape the first-slice ERD and must be settled before migrations. Raised 18 December 2026; none is decided.
 
 ## Active risks from the blueprint review
 

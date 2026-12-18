@@ -4,7 +4,7 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 
 ## Current state
 
-**Phase 0 gate closed; Phase 1 design is next.** The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 design and Phase 2 Laravel implementation have not started. No runnable LMS, full course, graduation assessment, or final ERD exists.
+**Phase 0 gate closed; Phase 1 design is under way.** The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has only a proposed draft of first-slice acceptance examples; UX flows, backend actions/authorization, and the ERD have not started, and Phase 2 Laravel implementation has not started. No runnable LMS, full course, graduation assessment, or final ERD exists.
 
 | Work | State | Evidence or blocker |
 | --- | --- | --- |
@@ -16,11 +16,13 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 | P08/P09 exact no-cost recipes | Open for Phase 5 batch | Provider limits are recorded in [RESOURCES.md](RESOURCES.md); connectors and usage budgets unproven |
 | Curriculum correction/version contract | Decided for first slice | Enrollment pin and immutable published scoring content in [DECISIONS.md](DECISIONS.md); exact ERD is Phase 1 work |
 | Local/reachable deployment profiles | Local pilot defined; hosted profile later | Official local n8n route and Node support in [ARCHITECTURE.md](ARCHITECTURE.md); machine minimum needs Phase 4 measurement, reachable HTTPS deployment is later work |
+| Phase 1 first-slice acceptance examples | Drafted, proposed, not reviewed | [Examples and five open questions](QUALITY.md#first-slice-acceptance-examples-phase-1-draft); no example is implemented or tested yet |
+| Phase 1 UX flows, backend actions/authorization, ERD | Not started | Follow the maintainer's review of the examples |
 | Laravel application and tests | Not started | Phase 2 after Phase 1 gate |
 
 ## Next task
 
-Begin Phase 1 with the M01/P01 first-slice UX flow and acceptance examples, then backend actions/authorization and the ERD. Close that design gate before scaffolding the Laravel application. A learner trial follows the usable slice in Phase 4.
+Review the drafted [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft) and answer their five open questions (also listed in [DECISIONS.md](DECISIONS.md)). Then continue Phase 1 with the first-slice UX flows and responsive states, backend actions/authorization, and the ERD. Close that design gate before scaffolding the Laravel application. A learner trial follows the usable slice in Phase 4.
 
 ## Phase 0 gate evidence
 
@@ -47,5 +49,6 @@ Checks were run by the project authoring agent on 18 December 2026. The n8n test
 | 2026-12-18 | Ran the M01 n8n SKU/price segment against C01/C03/C04 and checked fixtures/docs | 3/3 live branch cases passed; Phase 0 planning gate closed; Phase 1 design is next |
 | 2026-12-18 | Re-ran the segment independently, found the Node 24 requirement, fixed a fixture-row count in M01-S04 | 3/3 reproduced; setup guidance now says Node 24+. Known gap, not yet fixed: the starter workflow does not trim spaces, so a whitespace-only SKU passes as `ready_for_next_check` (no fixture covers it; checked by graph walk, not in n8n). Resolve in M02 or add a fixture row. |
 | 2026-12-18 | Made the starter workflow trim `sku` before the empty check; matched M01-S06 and the P01 starter note | Gap above closed for the SKU field and verified in n8n (see “SKU trim fix”). The public fixture is unchanged at seven rows, so the whitespace cases are not in `products.csv`; trimming `product_name` and storing trimmed values remain M02 work |
+| 2026-12-18 | Drafted Phase 1 first-slice acceptance examples in QUALITY.md: 46 examples, traceability to PLAN behaviors, M01 sessions and the P01 rubric, and five open questions | Proposed and unreviewed; nothing is implemented or tested. Open questions recorded in DECISIONS.md. `scripts/verify_phase0.py` now checks that example IDs are unique and every cited ID is defined |
 
 Update this file with the deliverable, evidence link or test result, remaining blocker, and next gate whenever verified work changes state. Record accepted choices in [DECISIONS.md](DECISIONS.md), not here.
