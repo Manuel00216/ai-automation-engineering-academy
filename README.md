@@ -2,7 +2,7 @@
 
 An open, project-based learning program planned for aspiring AI automation engineers: 90 study sessions, 16 modules, ten required projects, and five optional projects across n8n, Make, and Zapier. The target is portfolio-ready junior competency, without a guarantee of employment or expert mastery.
 
-**Current state:** Phase 0 planning, with [M01/P01 pilot drafts](content/pilot/M01.md). The LMS and full course are not built. See [project status](docs/STATUS.md) for verified progress and the next task.
+**Current state:** Phase 2 (Laravel foundation) is in progress, with [M01/P01 pilot drafts](content/pilot/M01.md). The app runs locally with accounts and a basic layout. No lessons are in the app yet, and the full course is not written. See [project status](docs/STATUS.md) for verified progress and the next task.
 
 ## Project documents
 
@@ -30,7 +30,49 @@ git clone https://github.com/Manuel00216/ai-automation-engineering-academy.git
 code ai-automation-engineering-academy
 ```
 
-There is no application install command yet. Phase 2 will add a Laravel setup guide after dependencies are pinned.
+## Run it locally
+
+The app needs PHP 8.4 or newer, Composer, MySQL 8.4, and Node 22.12 or newer. These steps are for Ubuntu 26.04. On Windows, use Ubuntu through WSL 2 (ADR-031): run this once in PowerShell, and restart if asked.
+
+```powershell
+wsl --install -d Ubuntu-26.04
+```
+
+Inside Ubuntu, install the tools:
+
+```bash
+sudo apt update
+sudo apt install -y php8.5-cli php8.5-mbstring php8.5-xml php8.5-curl php8.5-mysql php8.5-zip php8.5-intl php8.5-bcmath composer mysql-server nodejs npm unzip git
+```
+
+Open MySQL with `sudo mysql`, then create the two databases with a password of your own:
+
+```sql
+CREATE DATABASE academy CHARACTER SET utf8mb4;
+CREATE DATABASE academy_testing CHARACTER SET utf8mb4;
+CREATE USER 'academy'@'localhost' IDENTIFIED BY 'your-local-password';
+CREATE USER 'academy'@'127.0.0.1' IDENTIFIED BY 'your-local-password';
+GRANT ALL PRIVILEGES ON academy.* TO 'academy'@'localhost', 'academy'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON academy_testing.* TO 'academy'@'localhost', 'academy'@'127.0.0.1';
+EXIT;
+```
+
+Then, in the project folder:
+
+```bash
+cp .env.example .env
+nano .env              # put your password after DB_PASSWORD=
+composer run setup     # packages, app key, tables, styles
+php artisan serve
+```
+
+Open <http://localhost:8000> and register an account.
+
+- `php artisan test` runs the tests. They empty the `academy_testing` database each time.
+- `php artisan user:make-admin you@example.test` makes an account an administrator.
+- `php artisan user:reset-password you@example.test` sets a new password; the local app sends no email.
+
+The Node version here only builds the app's styles. The n8n lessons need Node 24 or newer ([Architecture](docs/ARCHITECTURE.md)).
 
 ## Public repository boundaries
 

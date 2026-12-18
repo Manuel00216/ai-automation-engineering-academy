@@ -1,6 +1,6 @@
 # Development and release quality
 
-**State:** working standards and planned tests. No application test suite exists yet; exact commands and CI are Phase 2 work. [STATUS.md](STATUS.md) records verified results.
+**State:** working standards and planned tests. A first set of account and access tests runs with `php artisan test` (see the [README](../README.md#run-it-locally)); there is no CI yet. [STATUS.md](STATUS.md) records verified results.
 
 ## Engineering rules
 
@@ -36,7 +36,7 @@ A learner completes and resumes a mandatory module and project with clear eviden
 
 ## First-slice acceptance examples (Phase 1 draft)
 
-**Status: reviewed by the maintainer on 18 December 2026; not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, or an ADR in [DECISIONS.md](DECISIONS.md)). The review changed 21 examples and added 9, for 55 in total. After the review, ADR-025 and ADR-026 added AC-M8 and AC-M9 and changed AC-M6, for 57 in total; those three have not been through a review. ADR-027 and ADR-028 then added AC-A7 to AC-A9, for 60 in total; these have not been through a review either.
+**Status: reviewed by the maintainer on 18 December 2026; only the account examples are implemented (see [STATUS.md](STATUS.md)).** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; STATUS.md lists which are tested. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, or an ADR in [DECISIONS.md](DECISIONS.md)). The review changed 21 examples and added 9, for 55 in total. After the review, ADR-025 and ADR-026 added AC-M8 and AC-M9 and changed AC-M6, for 57 in total; those three have not been through a review. ADR-027 and ADR-028 then added AC-A7 to AC-A9, for 60 in total; these have not been through a review either.
 
 **Decision (OQ-4, ADR-015).** Each M01 session is one required activity, so the pinned slice version has seven. If a later decision splits a session into several activities, the arithmetic changes but the rules do not.
 

@@ -1,6 +1,6 @@
 # Product and implementation plan
 
-**State:** Phase 1 gate closed; Phase 2 foundation is next. No LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
+**State:** Phase 1 gate closed; Phase 2 foundation is in progress (accounts and layout only). No usable LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
 
 ## Learner promise and boundaries
 
