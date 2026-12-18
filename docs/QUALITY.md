@@ -36,9 +36,9 @@ A learner completes and resumes a mandatory module and project with clear eviden
 
 ## First-slice acceptance examples (Phase 1 draft)
 
-**Status: proposed, not reviewed, not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on an [open question](#open-questions-for-review), it says so.
+**Status: proposed and not implemented; the five first-slice questions are decided.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only. Each example becomes an automated test or a manual check at the phase shown; none is verified yet. They use synthetic data from the [public fixtures](../content/pilot/fixtures/products.csv) and four personas: Guest, Learner A, Learner B, and Admin. They do not define a graduation score. Where an example depends on a first-slice decision, it names it (OQ-1 to OQ-5, decided in [DECISIONS.md](DECISIONS.md) as ADR-012 to ADR-016). The maintainer accepted those decisions on 18 December 2026; the examples themselves still need review.
 
-**Assumption.** Each M01 session is one required activity, so the pinned slice version has seven. If Phase 1 splits a session into several activities (OQ-4), the arithmetic changes but the rules do not.
+**Decision (OQ-4, ADR-015).** Each M01 session is one required activity, so the pinned slice version has seven. If a later decision splits a session into several activities, the arithmetic changes but the rules do not.
 
 **Conventions.** IDs are stable: never renumber, and retire an example with a note. *Level*: Unit is one rule with no web request; Feature is a request or Livewire action against a test database; Browser is a real browser; Manual is a person following the steps. *Phase* is the [PLAN](PLAN.md) phase whose gate first runs it. Every outcome is computed on the server. A request that claims a state the server rules do not support is refused and changes nothing. Evidence labels follow ADR-010: *submitted*, *self-checked*, *automatically validated*, *needs revision*, and *human-reviewed*. They are separate labels on a submission, not one chain.
 
@@ -77,7 +77,7 @@ A learner completes and resumes a mandatory module and project with clear eviden
 
 ### Evidence and the P01 first segment
 
-Proposed default for OQ-1: the learner types a results table with one row per case (`case_id`, `validation_status`, `reason`) and a short limitation statement. The first slice has no file upload. Expected outcomes are public (ADR-009) and come from the learner's pinned version:
+Decided for the first slice (OQ-1, ADR-012): the learner types a results table with one row per case (`case_id`, `validation_status`, `reason`) and a short limitation statement. The first slice has no file upload. Expected outcomes are public (ADR-009) and come from the learner's pinned version:
 
 | Case | validation_status | reason |
 | --- | --- | --- |
@@ -176,16 +176,16 @@ P01 requirements R1 and R2 are covered for SKU and price by the segment examples
 
 Out of scope here: XP, streaks, notifications, PWA, portfolio, reviewers, Make, Zapier, AI, hosted deployment, and the full accessibility audit.
 
-### Open questions for review
+### First-slice decisions (OQ-1 to OQ-5)
 
-Each has a recommended default so the examples above are testable now. They shape the first-slice ERD and must be answered, or recorded as decisions in [DECISIONS.md](DECISIONS.md), before migrations.
+The maintainer accepted the recommended default for each question on 18 December 2026. They shape the first-slice ERD and are recorded in [DECISIONS.md](DECISIONS.md).
 
-| ID | Question | Recommended default | Alternative |
-| --- | --- | --- | --- |
-| OQ-1 | What does the validator check, and how far can it be trusted? | Compare a typed results table to the pinned expected outcomes. Label it "reported results", which does not prove the workflow ran. No file upload in the first slice. | Accept a sanitized workflow export and check it statically: stronger evidence, but needs upload handling and a parser for n8n expressions. Running n8n inside Laravel conflicts with ADR-003. |
-| OQ-2 | What does the project measure count while the pinned version holds only a first segment? | Validated required project items in the pinned version, labeled with that scope. It never reads "accepted project" until P01 V1 is complete in M02. | Show "0 of 10 projects accepted" until M02: plain, but no feedback during the slice. |
-| OQ-3 | Does the M01 self-check produce a score, and what feeds skill mastery in the slice? | S07's five prompts are open-ended, so only the learner can mark them. Store self-checked attempts with public explanations and no score. Show mastery as "not yet measured". | Add objective items to M01 before the Phase 3 import to allow a scored practice quiz, labeled formative. |
-| OQ-4 | How granular is a required activity? | One required activity per session, with evidence prompts as parts of it. | Separate guided, independent, and evidence activities: finer progress, more rows and rules. |
-| OQ-5 | Are prerequisites enforced? | Soft: a notice, no lock. It matches revisitable lessons and the rule never to lock essential resources. | Hard lock for the setup step before S06. |
+| ID | Question | Decision | Alternative not chosen | ADR |
+| --- | --- | --- | --- | --- |
+| OQ-1 | What does the validator check, and how far can it be trusted? | Compare a typed results table to the pinned expected outcomes. Label it "reported results", which does not prove the workflow ran. No file upload in the first slice. | Accept a sanitized workflow export and check it statically: stronger evidence, but needs upload handling and a parser for n8n expressions. Running n8n inside Laravel conflicts with ADR-003. | ADR-012 |
+| OQ-2 | What does the project measure count while the pinned version holds only a first segment? | Validated required project items in the pinned version, labeled with that scope. It never reads "accepted project" until P01 V1 is complete in M02. | Show "0 of 10 projects accepted" until M02: plain, but no feedback during the slice. | ADR-013 |
+| OQ-3 | Does the M01 self-check produce a score, and what feeds skill mastery in the slice? | S07's five prompts are open-ended, so only the learner can mark them. Store self-checked attempts with public explanations and no score. Show mastery as "not yet measured". | Add objective items to M01 before the Phase 3 import to allow a scored practice quiz, labeled formative. | ADR-014 |
+| OQ-4 | How granular is a required activity? | One required activity per session, with evidence prompts as parts of it. | Separate guided, independent, and evidence activities: finer progress, more rows and rules. | ADR-015 |
+| OQ-5 | Are prerequisites enforced? | Soft: a notice, no lock. It matches revisitable lessons and the rule never to lock essential resources. | Hard lock for the setup step before S06. | ADR-016 |
 
-This part of the Phase 1 gate is met when the maintainer has reviewed the examples and answered OQ-1 to OQ-5. The remaining Phase 1 work is first-slice UX flows and responsive states, backend actions and authorization, and the ERD.
+The acceptance examples are complete as a Phase 1 deliverable when the maintainer has reviewed them. The remaining Phase 1 work is first-slice UX flows and responsive states, backend actions and authorization, and the ERD.
