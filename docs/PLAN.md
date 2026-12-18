@@ -1,6 +1,6 @@
 # Product and implementation plan
 
-**State:** Phase 0 gate closed; Phase 1 design is next. No LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
+**State:** Phase 1 gate closed; Phase 2 foundation is next. No LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
 
 ## Learner promise and boundaries
 
@@ -18,7 +18,7 @@ Help a beginner gradually design, build, test, and explain AI-assisted business 
 | Priority | Scope | Acceptance gate |
 | --- | --- | --- |
 | P0 essential | Accounts, versioned catalog/lessons, project tasks, assessments, evidence, progress, responsive UI | A learner completes and resumes one module/project; ownership, grading states, and duplicate protection work. |
-| P1 high | Portfolio, flexible calendar, XP ledger, goals, streaks, achievements, mastery ranks | Engagement does not substitute for competency; missed dates do not erase work. |
+| P1 high | Portfolio, flexible calendar (changing the start date and study days is already in the first slice, ADR-025), XP ledger, goals, streaks, achievements, mastery ranks | Engagement does not substitute for competency; missed dates do not erase work. |
 | P2 enhancement | Installable PWA, connected-device sync, opt-in reminders/push, selected offline reading | No private grades, keys, or credentials cached; offline writes clearly unavailable. |
 | P3 future | Optional AI tutor, recommendations, advanced analytics | Core learning works when integrations fail. |
 
@@ -46,7 +46,7 @@ Only one development phase is active at a time. For each phase: prepare the list
 | 0. Pilot specification and decisions | Author M01's seven lessons and P01 V1 with synthetic fixtures and a free route. Decide evidence states, public answer-key boundary, first scoring rule, and content version rule. Record local development assumptions. | Content is reviewable and internally checked; decisions needed for the first schema are recorded. A live beginner trial follows the usable slice in Phase 4. |
 | 1. First-slice design | Detail frontend flows and responsive states for guest/learner/admin; backend actions, authorization and failure paths; a first-slice ERD and content schema. Map each M01/P01 outcome to acceptance checks. | UX flows, service boundaries, entity/constraint list, and acceptance examples reviewed. No unresolved decision blocks migrations. |
 | 2. Foundation | Pin supported Laravel/PHP/Livewire/MySQL versions; scaffold app, auth/policies, first-slice migrations, seed fixtures, responsive shell, and repeatable local setup. | Clean install and auth/ownership/migration tests pass. |
-| 3. Learning loop | Import versioned M01 content; build public catalog, lesson view, activity completion, resume, and basic schedule. | A learner can complete and resume M01; repeated completion and cross-user access tests pass. |
+| 3. Learning loop | Import versioned M01 content; build public catalog, lesson view, activity completion, resume, and a basic schedule the learner can change (ADR-025). | A learner can complete and resume M01; repeated completion and cross-user access tests pass. |
 | 4. Project and assessment slice | Build the M01/P01 kickoff task, submission revisions, rubric/check states, M01 assessment attempts, and four distinct progress measures for the slice. Run the first learner pilot and revise content/time. | M01 and P01's first validation segment work end to end on free tools with normal/failure cases; pilot findings and test evidence recorded. P01 V1 storage follows with M02 in Phase 5. |
 | 5. Curriculum expansion | Author and publish M02–M16 and P02–P10 in reviewed batches: n8n foundations/advanced, then Make, then Zapier/capstone. Add portfolio and skill evidence as their content becomes ready. | Each batch passes content, free-route, assessment, and end-to-end checks before the next batch. All required content exists for P0 release. |
 | 6. Administration and versioning | Add draft/preview/publish, resource verification, audit, curriculum corrections, and learner-version migration behavior. | A content update preserves prior enrollment, attempts, submissions, and grades. |

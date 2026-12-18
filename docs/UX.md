@@ -1,6 +1,6 @@
 # First-slice UX flows and responsive states
 
-**State: proposed and not implemented.** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). These are text wireframes and written flows, not visual design: there is no palette, typography, artwork, or mockup, and no learner has used any screen. The flows follow [PLAN.md](PLAN.md), ADR-004 and ADR-009 to ADR-024 in [DECISIONS.md](DECISIONS.md), and the 55 [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft). The maintainer decided six questions (UQ-1 to UQ-6) on 18 December 2026; a flow that depends on one cites it. The screens and flows themselves still need review. Dates in wireframes are examples.
+**State: accepted by the maintainer, not implemented.** The maintainer accepted the screens and flows on 18 December 2026 with three additions (ADR-027), after seeing a summary and the shell; the other screens were not walked through one by one. Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). These are text wireframes and written flows, not visual design: there is no palette, typography, artwork, or mockup, and no learner has used any screen. The flows follow [PLAN.md](PLAN.md), ADR-004 and ADR-009 to ADR-028 in [DECISIONS.md](DECISIONS.md), and the 60 [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft). The maintainer decided six questions (UQ-1 to UQ-6) on 18 December 2026; a flow that depends on one cites it. Dates in wireframes are examples.
 
 ## Design reference: a guided path, our own version
 
@@ -34,7 +34,7 @@ These words are fixed so every screen says the same thing. Words carry state; co
 
 ## Shell and navigation
 
-Learner navigation in the first slice is Home, Learn, Projects, Resources, and Profile. [PLAN.md](PLAN.md) also lists Skills and Portfolio; they appear when they have content, so no item opens an empty page. Skill mastery shows on Home as "Not yet measured". Admin tools sit behind a separate Admin link in the account menu, visible only to administrators.
+Learner navigation in the first slice is Home, Learn, Projects, Resources, and Profile. [PLAN.md](PLAN.md) also lists Skills and Portfolio; they appear when they have content, so no item opens an empty page. Skill mastery shows on Home as "Not yet measured". Admin tools sit behind a separate Admin link in the account menu, visible only to administrators. The account menu also holds Sign out, and a visitor sees a header with the program name, Sign in, and Register (ADR-027).
 
 ```text
 Desktop (wide)
@@ -61,7 +61,7 @@ Narrow (about 360 px)
 
 ## Screen inventory
 
-Paths are illustrative; the backend deliverable fixes them. A record that belongs to someone else returns the same Not found page as one that does not exist (AC-A3).
+Requests are listed in [BACKEND.md](BACKEND.md#routes). A record that belongs to someone else returns the same Not found page as one that does not exist (AC-A3).
 
 | ID | Screen | Who | Illustrative path | Built in phase | Examples |
 | --- | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Paths are illustrative; the backend deliverable fixes them. A record that belong
 | SC-L7 | Revision and check result | Learner | `/projects/p01/revisions/2` | 4 | AC-P3, AC-P4, AC-P5, AC-P13, AC-P15 |
 | SC-L8 | M01 self-check and attempts | Learner | `/learn/m01-s07/self-check` | 4 | AC-K1, AC-K2, AC-K3, AC-K5 |
 | SC-L9 | Resources | Learner | `/resources` | 3 | AC-L1 |
-| SC-L10 | Profile | Learner | `/profile` | 2 | AC-A2 |
+| SC-L10 | Profile | Learner | `/profile` | 2 (study plan in 3) | AC-A2, AC-A7, AC-A8, AC-M8, AC-M9 |
 | SC-A1 | Curriculum versions | Admin | `/admin/versions` | 6 (Phase 3 uses a console command) | AC-E3, AC-E4 |
 | SC-A2 | Import report | Admin | `/admin/versions/1.0/import` | 6 (console in 3) | AC-E6, AC-E7, AC-E8 |
 | SC-A3 | Resource link repair | Admin | `/admin/resources` | 6 | AC-E5 |
@@ -169,6 +169,8 @@ Examples: AC-K1, AC-K2, AC-K3, AC-K5.
 
 SC-L2 shows four separately labeled measures and nothing else that looks like progress. Values are computed on the server on every view (AC-M4). Schedule uses the rule in UQ-2 and the app time zone, Asia/Manila by default (ADR-023); the planned and the actual date of each session stay visible on SC-L3 (AC-M2).
 
+"Change study plan" beside the schedule measure opens SC-L10, which has the same start date and study day controls and the same refusals as enrollment. Saving gives the sessions not yet completed new planned dates and returns Home, where the schedule reads On track. Completed sessions keep their dates (ADR-025, ADR-026).
+
 ```text
 Continue
 +-----------------------------------------------------+
@@ -185,7 +187,7 @@ Skill mastery   Not yet measured
 Schedule        On track. Next planned: S04, Mon 28 Dec
 ```
 
-Examples: AC-M1, AC-M2, AC-M3, AC-M4, AC-M5, AC-M6, AC-M7.
+Examples: AC-M1, AC-M2, AC-M3, AC-M4, AC-M5, AC-M6, AC-M7, AC-M8, AC-M9.
 
 ### FL-9 Errors, denial, and degraded states
 
@@ -211,6 +213,10 @@ Before Phase 6 an administrator runs the import as a console command (Phase 3). 
 The administrator screens show counts of enrollments per version, never an individual learner's progress. Examples: AC-A4, AC-E3 to AC-E8, AC-P12.
 
 ## Screen specifications
+
+### SC-L10 Profile
+
+Shows the display name, email, pinned curriculum version, and study plan, with four actions: change the display name, change the password (the current one is required), change the study plan, and sign out. The email is read-only (ADR-027, AC-A7, AC-A8). There is no delete button; the maintainer removes accounts with a command (ADR-028, AC-A9).
 
 ### SC-L4 complete panel (all sessions except S05)
 
@@ -302,11 +308,12 @@ The current M01 draft does not yet provide everything the screens show. The cont
 
 ## What the screens ask of the data model and backend
 
-These are requirements for the next two Phase 1 deliverables, not design decisions.
+These requirements are answered in [BACKEND.md](BACKEND.md) and [DATA-MODEL.md](DATA-MODEL.md).
 
 | Screen need | Carried to |
 | --- | --- |
 | Enrollment with pinned version, start date, and study days; planned date and actual completion date per session (AC-M2) | ERD |
+| Every study plan is kept when the learner changes it; only sessions not yet completed get new dates (ADR-025) | ERD, backend action |
 | One completion per enrollment and activity with first timestamp, confirmed checklist, review answer, and the S05 variant (local run or paper fallback) with its short note | ERD, backend action |
 | Numbered submission revisions with method, case rows, limitation, per-criterion state, and a check result per case (expected, reported, match); identical content detected | ERD, backend action |
 | Self-check attempts with answers and optional per-prompt marks, never summed | ERD |
@@ -320,12 +327,12 @@ These are requirements for the next two Phase 1 deliverables, not design decisio
 
 ## UX decisions (UQ-1 to UQ-6)
 
-The maintainer accepted the recommended default for each question on 18 December 2026. They are recorded in [DECISIONS.md](DECISIONS.md) as ADR-017 to ADR-022.
+The maintainer accepted the recommended default for each question on 18 December 2026. They are recorded in [DECISIONS.md](DECISIONS.md) as ADR-017 to ADR-022. UQ-2 was later changed by ADR-025 and ADR-026.
 
 | ID | Question | Decision | Alternative not chosen | Affects |
 | --- | --- | --- | --- | --- |
 | UQ-1 | What must a learner do to complete a session, and does completion depend on validation? | Confirm the session's evidence checklist and write a non-blank answer to the review prompt (the LMS does not judge it). The artifact stays with the learner, as M01 says. Completion never waits for the P01 validator. It is stored once with the answer and is read-only. | A plain "mark complete" button with optional notes (less friction, weaker record); or require typed artifacts (heavy on a phone) | FL-4, FL-5, AC-L2, AC-L3, ERD |
-| UQ-2 | How are planned dates and the schedule measure set? | Study days are weekday checkboxes (default Mon, Wed, Fri) and a start date of today or later. The k-th study day is session k's planned date. "Due" means planned before today. Behind by N means N fewer completed than due; On track means equal; Ahead means more. No rescheduling in the first slice (the P1 flexible calendar); the ERD keeps planned dates so a later plan revision can add to them. A late session shows Behind only while a due session is not completed (AC-M2). | A count of sessions per week; or allow plan revisions now | FL-2, FL-8, AC-M2, ERD |
+| UQ-2 | How are planned dates and the schedule measure set? | Study days are weekday checkboxes (default Mon, Wed, Fri) and a start date of today or later. The k-th study day is session k's planned date. "Due" means planned before today. Behind by N means N fewer completed than due; Ahead by N means N more completed than planned up to and including today; otherwise On track (ADR-026). The learner may change the start date and study days later, and earlier plans are kept (ADR-025). A late session shows Behind only while a due session is not completed (AC-M2). | A count of sessions per week; or no rescheduling until the P1 flexible calendar | FL-2, FL-8, AC-M2, AC-M8, AC-M9, ERD |
 | UQ-3 | What do accounts need in the first slice? | Display name, email, password. No email verification and no password reset in the local pilot; a maintainer console command resets a password. Revisit with the hosted profile. | Mail-based verification and reset now (needs a mail service, which the local free route does not have) | FL-2, SC-G3, SC-G4 |
 | UQ-4 | Can a guest read a full lesson? | No. A guest sees session summaries; the full text needs sign-in and enrollment, because progress records attach to a pinned version. | Public read-only lessons: better discovery, but needs a read-only mode and a rule for which version a guest sees | FL-1, AC-A1, AC-A2 |
 | UQ-5 | How do the four self-attested P01 criteria work, and do they affect the validated item? | Each has a checkbox and an optional one-line note, shown as Self-checked. The first-segment item counts as validated when the machine-checked parts pass, whatever the self-checks say. | Require all five criteria addressed before the item counts: stricter, but it mixes self-attested and machine checks that ADR-010 keeps separate | FL-6, AC-P1, AC-M5, ADR-013, ERD |
@@ -339,6 +346,8 @@ Every acceptance example is covered by a screen or flow. "Behavior" means a rule
 | --- | --- |
 | AC-A1, AC-A2, AC-A5, AC-A6 | SC-G1, SC-G2, SC-G3, SC-G4, FL-1, FL-2, FL-9 |
 | AC-A3 | SC-E1, FL-9 |
+| AC-A7, AC-A8 | SC-L10, account menu |
+| AC-A9 | Behavior (maintainer command; no screen) |
 | AC-A4 | SC-E2, FL-9, FL-10 |
 | AC-E1, AC-E2 | SC-L1, FL-2 |
 | AC-E3, AC-E5 | SC-A1, SC-A3, SC-A4, FL-10 |
@@ -353,9 +362,10 @@ Every acceptance example is covered by a screen or flow. "Behavior" means a rule
 | AC-K4 | Behavior (content lint; no screen) |
 | AC-M1, AC-M2, AC-M5, AC-M6 | SC-L2, SC-L3, FL-8 |
 | AC-M3, AC-M4, AC-M7 | FL-8 (server computes every value) |
+| AC-M8, AC-M9 | SC-L10, SC-L2, FL-8 |
 | AC-F1, AC-F2, AC-F3 | FL-4, FL-6, FL-9 |
 | AC-X1, AC-X2, AC-X3, AC-X4 | Accessibility design requirements, Responsive states, SC-L3, SC-L7 |
 
 ## Not designed here
 
-Portfolio, XP, streaks, achievements, goals, reminders and notifications, PWA and offline reading, reviewers and the Human-reviewed label, Make and Zapier modules, AI tutor, the full course (M02 to M16), localization, dark mode, hosted deployment, and visual identity. Account deletion and data export are also not designed here; they are needed before any public learner pilot and should be decided before then.
+Portfolio, XP, streaks, achievements, goals, reminders and notifications, PWA and offline reading, reviewers and the Human-reviewed label, Make and Zapier modules, AI tutor, the full course (M02 to M16), localization, dark mode, hosted deployment, and visual identity. Self-service account deletion and data export are also not designed here; decide both before any public learner pilot (ADR-028).
