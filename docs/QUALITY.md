@@ -16,7 +16,7 @@
 
 | Area | Minimum checks | Gate |
 | --- | --- | --- |
-| Beginner content | One full module/project with free tools, normal/failure fixture, observed learner time | Phase 0/1 |
+| Beginner content | Original M01/P01 draft with free route and normal/failure fixture; then observed learner time on a usable slice | Phase 0 draft; Phase 4 learner trial |
 | Identity | Guest limits, ownership, admin publish, cross-user denial | Phase 2 onward |
 | Versioning | Enroll/pin, publish correction, retain attempts/rubrics/progress | Phases 3/6 |
 | Grading/progress | Required vs optional, weighted score, duplicate/concurrent completion, revisions | Phases 4/5 |

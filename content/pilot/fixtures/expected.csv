@@ -1,0 +1,8 @@
+case_id,decision,reason,availability
+C01,accept,,in_stock
+C02,accept,,out_of_stock
+C03,reject,missing_sku,
+C04,reject,invalid_price,
+C05,reject,duplicate_sku,
+C06,reject,invalid_quantity,
+C07,reject,missing_name,

@@ -1,0 +1,8 @@
+case_id,sku,product_name,price_php,quantity,category
+C01,SKU-100,Desk Lamp,899.00,12,Lighting
+C02,SKU-101,Cable Organizer,149.50,0,Accessories
+C03,,Notebook,89.00,30,Stationery
+C04,SKU-102,Chair Mat,-50.00,3,Office
+C05,SKU-100,Desk Lamp Duplicate,899.00,2,Lighting
+C06,SKU-103,Storage Box,199.00,-1,Storage
+C07,SKU-104,,399.00,5,Office

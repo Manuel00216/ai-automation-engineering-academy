@@ -11,8 +11,9 @@
 | ADR-005 | Use synthetic fixtures for public examples | Protect real learner, customer, and business data. |
 | ADR-006 | License original code under MIT and original learning content under CC BY 4.0 | User-approved public repository license split; third-party content retains its own terms. |
 | ADR-007 | Publish a sanitized planning baseline, not the source Word file or real business data | Keep private names/data and third-party content out of the public repository. |
+| ADR-008 | Build one M01/P01 learning slice through sequential gates, then author the remaining curriculum in reviewed batches | The user approved phase-by-phase delivery; the blueprint's all-content-before-scaffolding estimate is unproven. Run the first learner trial after the slice is usable. |
 
-These baseline decisions were recorded on 18 December 2026. Subsequent decisions must include a date, alternatives considered, and affected documents.
+ADRs 001–007 were recorded on 18 December 2026. ADR-008 records the approved implementation sequence. Future decisions must include a date, alternatives considered, and affected documents.
 
 ## Decisions required before implementation
 
@@ -20,7 +21,7 @@ These baseline decisions were recorded on 18 December 2026. Subsequent decisions
 - What exactly counts toward the weighted final score, and which evidence is required for the 80% threshold?
 - Which curriculum records are immutable after publication, and how do corrections reach enrolled learners?
 - What are the minimum supported hardware profiles and the hosted deployment target for cross-device use?
-- What is the measured beginner time budget for M01/P01 and later projects?
+- What is the measured beginner time budget after the Phase 4 M01/P01 trial?
 - Which exact Make and Zapier connectors are available on free plans for P08/P09 at lesson publication?
 - Will published assessments be open-book self-checks, or will scored question banks and keys live outside the public repository? Public Git history cannot keep committed keys secret.
 

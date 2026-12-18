@@ -2,7 +2,7 @@
 
 An open, project-based learning program planned for aspiring AI automation engineers: 90 study sessions, 16 modules, ten required projects, and five optional projects across n8n, Make, and Zapier. The target is portfolio-ready junior competency, without a guarantee of employment or expert mastery.
 
-**Current state:** Phase 0 planning. The LMS and full lessons are not built. See [project status](docs/STATUS.md) for verified progress and the next task.
+**Current state:** Phase 0 planning, with [M01/P01 pilot drafts](content/pilot/M01.md). The LMS and full course are not built. See [project status](docs/STATUS.md) for verified progress and the next task.
 
 ## Project documents
 

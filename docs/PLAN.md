@@ -37,33 +37,31 @@ Help a beginner gradually design, build, test, and explain AI-assisted business 
 
 Navigation: Home, Learn, Projects, Skills, Resources, Portfolio, Profile; admin tools separate. Desktop uses a sidebar, central visual path, and optional progress panel. Mobile uses a vertical path, touch-sized cards, and bottom navigation. Provide a linear text alternative to the visual path, readable lesson area, visible focus, clear error/offline states, and progress labels that do not rely on color alone. Learners may revisit completed/reference lessons. Rescheduling must preserve original planned and actual dates. No public leaderboard, limited lives, paid streak recovery, or pressure messaging. Use original engineering-themed visuals, not copied branding or assets.
 
-## Development phases and gates
+## One-phase-at-a-time procedure
 
-Estimates below come from the blueprint and are provisional. Phase 1's original content workload must be re-estimated after a beginner pilot.
+Only one development phase is active at a time. For each phase: prepare the listed artifacts, implement its bounded scope, run its specific checks, record evidence in [STATUS.md](STATUS.md), and close its gate before starting the next phase. A plan or draft is not a passed gate. Re-estimate after the first usable learning slice; the blueprint's 35–51 working-day total is historical and not a release commitment.
 
-| Phase | Estimate | Main deliverable | Exit gate |
-| --- | --- | --- | --- |
-| 0. Planning | Added | Repo baseline, M01/P01 pilot, free-path, scoring and version decisions | Pilot evidence and decisions below complete |
-| 1. Requirements/content | 7–10 working days | Final requirements/UX/ERD, original lesson manuscripts, exact sources, 15 briefs/fixtures, assessment rubrics/banks, license review | Curriculum, priorities, schema reviewed |
-| 2. Foundation | 2–3 days | Laravel/Livewire/MySQL, auth/policies, migrations, seed tests, responsive shell | Clean local install and auth tests |
-| 3. Learning management | 4–6 days | Versioned loader, catalog, lesson player, visual path, resume, flexible calendar | Learner completes/resumes module |
-| 4. Projects/assessments | 4–6 days | Tasks, submissions, quizzes, rubrics, revision | End-to-end project/assessment |
-| 5. Progress/portfolio | 3–4 days | Four progress measures, skills, journal, portfolio, charts; P1 engagement where ready | Correct calculations/deduplication |
-| 6. Administration | 3–4 days | Draft/publish, resource links, versioning, audit | Update preserves history |
-| 7. Enhancements | 3–5 days plus provisional 5–8 PWA allowance | Optional PWA, push, offline reading, n8n/AI adapters | Privacy and graceful fallback |
-| 8. QA/release | 4–5 days | Security, accessibility, responsive/PWA, backup/restore, clean install | Verified release and limits documented |
-
-The blueprint's overall 35–51 working-day estimate is not a committed release date.
-
-## Phase 0 exit gate and immediate tasks
-
-| ID | Work | Evidence required |
+| Phase | Bounded work | Exit gate |
 | --- | --- | --- |
-| P0-01 | Complete M01's seven lessons and P01 V1 | Original text, synthetic fixtures, normal/failure cases, rubric, free route, time estimates |
-| P0-02 | Pilot with true beginners | Observed completion times and confusion points; revise workload without publishing private learner data |
-| P0-03 | Decide grading/check authority and final score | Recorded decision covering self-check, automation, human review, 80% calculation, retries |
-| P0-04 | Prove P08/P09 no-cost recipes | Exact connectors, step counts, credits/tasks, local fallback, verification date |
-| P0-05 | Decide curriculum correction/version policy | Recorded rule for answer keys, rubrics, enrollments, migrations |
-| P0-06 | Define development and reachable deployment profiles | Minimum hardware, HTTPS/cross-device expectations, backup/restore |
+| 0. Pilot specification and decisions | Author M01's seven lessons and P01 V1 with synthetic fixtures and a free route. Decide evidence states, public answer-key boundary, first scoring rule, and content version rule. Record local development assumptions. | Content is reviewable and internally checked; decisions needed for the first schema are recorded. A live beginner trial follows the usable slice in Phase 4. |
+| 1. First-slice design | Detail frontend flows and responsive states for guest/learner/admin; backend actions, authorization and failure paths; a first-slice ERD and content schema. Map each M01/P01 outcome to acceptance checks. | UX flows, service boundaries, entity/constraint list, and acceptance examples reviewed. No unresolved decision blocks migrations. |
+| 2. Foundation | Pin supported Laravel/PHP/Livewire/MySQL versions; scaffold app, auth/policies, first-slice migrations, seed fixtures, responsive shell, and repeatable local setup. | Clean install and auth/ownership/migration tests pass. |
+| 3. Learning loop | Import versioned M01 content; build public catalog, lesson view, activity completion, resume, and basic schedule. | A learner can complete and resume M01; repeated completion and cross-user access tests pass. |
+| 4. Project and assessment slice | Build the M01/P01 kickoff task, submission revisions, rubric/check states, M01 assessment attempts, and four distinct progress measures for the slice. Run the first learner pilot and revise content/time. | M01 and P01's first validation segment work end to end on free tools with normal/failure cases; pilot findings and test evidence recorded. P01 V1 storage follows with M02 in Phase 5. |
+| 5. Curriculum expansion | Author and publish M02–M16 and P02–P10 in reviewed batches: n8n foundations/advanced, then Make, then Zapier/capstone. Add portfolio and skill evidence as their content becomes ready. | Each batch passes content, free-route, assessment, and end-to-end checks before the next batch. All required content exists for P0 release. |
+| 6. Administration and versioning | Add draft/preview/publish, resource verification, audit, curriculum corrections, and learner-version migration behavior. | A content update preserves prior enrollment, attempts, submissions, and grades. |
+| 7. Essential release QA | Security, accessibility, responsive layouts, free-tool path, backup/restore, clean install, and supported browser checks. | P0 release is verified with documented limits. |
+| 8. Optional enhancements | After P0 release, consider P1 engagement, P2 PWA/push/offline reading, and P3 AI tutor/analytics as separate gated increments. | Each enhancement passes its own privacy, fallback, and regression checks. |
 
-After these gates, Phase 1 writes the full course. See [STATUS.md](STATUS.md) for what is actually complete, and [DECISIONS.md](DECISIONS.md) for unresolved choices.
+Testing starts in Phase 2 and continues at every gate; Phase 7 is final release verification. The 90-session course content is produced in batches instead of requiring every manuscript before app scaffolding. This is a reviewed implementation change from the blueprint, recorded in [DECISIONS.md](DECISIONS.md).
+
+## Current Phase 0 work package
+
+| ID | Deliverable | Completion evidence |
+| --- | --- | --- |
+| P0-01 | M01-S01 through M01-S07 and the P01 V1 brief, including its first validation segment | Original lesson text, prerequisites, exercises, synthetic fixture, normal/failure expectations, rubric, time estimates |
+| P0-02 | Assessment and evidence contract | Self-check/automated/reviewer labels, score proposal, open-book/private-key choice recorded |
+| P0-03 | Curriculum version contract | Stable IDs, correction vs new-version rule, learner history behavior recorded |
+| P0-04 | Local development profile | Minimum tool/hardware assumptions and safe local n8n route documented |
+
+P08/P09 exact free-plan recipes are verified before their Phase 5 content batch. A real beginner trial is scheduled after Phase 4 produces an interactive slice; it is not a prerequisite for setting up Laravel. Phase 0 remains open until the four deliverables above are reviewed.

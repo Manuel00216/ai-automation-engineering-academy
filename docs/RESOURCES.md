@@ -5,6 +5,7 @@
 | Provider/resource | Intended modules | Access and verification action |
 | --- | --- | --- |
 | [n8n documentation](https://docs.n8n.io/) and n8n Academy | M01–M08 | Official setup/nodes/AI guidance; verify the exact lesson section and local installation path. |
+| [n8n local npm setup](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm.md), [Docker Compose setup](https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose.md) | M01 | Two self-hosting paths; check current version support before a learner installs. No public tunnel required. |
 | [MySQL reference manual](https://dev.mysql.com/doc/) | M02 and app database | Official SQL reference; pair with beginner-friendly original explanation. |
 | [Postman learning center](https://learning.postman.com/) | M02 | API test reference; a cURL alternative avoids requiring an account. |
 | [Microsoft Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) | M04–M05 | Concept reference; select specific lessons and verify license/access. |

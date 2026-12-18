@@ -35,7 +35,7 @@ A required lesson needs a stable ID/version, one observable outcome, prerequisit
 
 ## Immediate authoring slice
 
-Complete M01 and the P01 V1 brief before bulk writing. Add a local-tooling orientation, simple data-table and debugging concepts, and a no-cost fixture path before MySQL. Test with actual beginners and revise time estimates. Exact lesson manuscripts and assessment questions are Phase 1 deliverables.
+The [M01 pilot draft](../content/pilot/M01.md) and [P01 brief](../content/pilot/P01.md) start this work. Add a local-tooling orientation, simple data-table and debugging concepts, and a no-cost fixture path before MySQL. The interactive beginner trial follows the usable slice in Phase 4; revise time estimates from its observations. Remaining lesson manuscripts and assessment questions are produced in Phase 5 batches.
 
 ## Project Lab
 
@@ -43,7 +43,7 @@ All projects are educational prototypes. Full briefs, fixtures, workflow exports
 
 | ID | Study sessions | Prototype and required evidence |
 | --- | --- | --- |
-| P01 | 5–14; AI extension later | Product listing/data entry: validation, duplicate tests, approved drafts. |
+| P01 | 5–14; AI extension later | Product listing/data entry: M01 validates a record; M02 adds storage and duplicate tests for V1; approved drafts follow. |
 | P02 | 15–21 | Appointment booking: availability, confirmation, reminders, conflict/repeat tests. |
 | P03 | 22–29 | Feedback analytics: classification, validated report, accuracy/uncertainty tests. |
 | P04 | 27–31 | Email/support: categorization, routing, draft, escalation, approval. |
