@@ -22,7 +22,7 @@
 | Grading/progress | Required vs optional, formative open-book score, fixture validation, duplicate/concurrent completion, revisions | Phases 4/5 |
 | AI/projects | Invalid, duplicate, timeout, uncertain, unsupported, escalation, approval | Phases 4/7 |
 | Integrations | Missing service/model, rate limit, invalid JSON, retry cap, replay, sanitized log | Phase 7 |
-| UX/accessibility | Keyboard/focus, narrow and desktop content, chart text alternative, clear errors | Phase 8 |
+| UX/accessibility | Keyboard/focus, narrow and desktop content, chart text alternative, clear errors | Phase 4 minimum checks; Phase 7 full review |
 | PWA/notifications if shipped | Cache update/logout, no private data/key cache, offline write notice, opt-in/quiet hours/dedupe | P2 gate |
 | Operations | Fresh install, restart persistence, MySQL/n8n/content backup and restore | Release |
 
@@ -129,7 +129,7 @@ Decided for the first slice (OQ-1, ADR-012): the learner types a results table w
 
 ### Accessibility and layout minimum
 
-The full review is Phase 8. These checks run once when the Phase 4 slice is usable.
+The full review is Phase 7 (essential release QA). These checks run once when the Phase 4 slice is usable. Screens and layouts are specified in [UX.md](UX.md).
 
 | ID | Given / When / Then | Level | Phase | Source |
 | --- | --- | --- | --- | --- |
@@ -188,4 +188,4 @@ The maintainer accepted the recommended default for each question on 18 December
 | OQ-4 | How granular is a required activity? | One required activity per session, with evidence prompts as parts of it. | Separate guided, independent, and evidence activities: finer progress, more rows and rules. | ADR-015 |
 | OQ-5 | Are prerequisites enforced? | Soft: a notice, no lock. It matches revisitable lessons and the rule never to lock essential resources. | Hard lock for the setup step before S06. | ADR-016 |
 
-The acceptance examples are complete as a Phase 1 deliverable when the maintainer has reviewed them. The remaining Phase 1 work is first-slice UX flows and responsive states, backend actions and authorization, and the ERD.
+The acceptance examples are complete as a Phase 1 deliverable when the maintainer has reviewed them. The first-slice UX flows and responsive states are drafted in [UX.md](UX.md), which accounts for every example above. The remaining Phase 1 work is backend actions and authorization, and the ERD.

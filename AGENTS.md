@@ -12,6 +12,7 @@ This repository is a Phase 0 planning baseline. There is no Laravel application,
 | --- | --- |
 | What exists today? | `docs/STATUS.md` and the files themselves |
 | What is planned and in what order? | `docs/PLAN.md` |
+| What screens, flows, and responsive states are planned? | `docs/UX.md` |
 | Which technologies and boundaries are selected? | `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` |
 | What will learners study? | `docs/CURRICULUM.md` |
 | What must stay free? | `docs/RESOURCES.md` |

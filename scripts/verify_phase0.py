@@ -1,4 +1,4 @@
-"""Check the public Phase 0 fixtures, the starter workflow's SKU trim, acceptance example IDs, and local Markdown links. Run with Python 3."""
+"""Check the public Phase 0 fixtures, the starter workflow's SKU trim, acceptance example IDs, UX document coverage, and local Markdown links. Run with Python 3."""
 
 import csv
 import json
@@ -56,6 +56,25 @@ assert not duplicates, f"Duplicate acceptance example IDs in QUALITY.md: {duplic
 undefined = sorted(set(re.findall(r"AC-[A-Z]\d+", quality)) - set(defined))
 assert not undefined, f"QUALITY.md cites undefined acceptance example IDs: {undefined}"
 print(f"Acceptance examples: {len(defined)} defined, IDs unique, every cited ID defined")
+
+# UX.md must account for every acceptance example, and its own screen (SC-), flow (FL-), and open
+# question (UQ-) IDs must be unique and defined. This is a consistency check, not a design review.
+ux = (ROOT / "docs/UX.md").read_text(encoding="utf-8")
+ux_cited = set(re.findall(r"AC-[A-Z]\d+", ux))
+assert ux_cited <= set(defined), f"UX.md cites undefined acceptance examples: {sorted(ux_cited - set(defined))}"
+assert set(defined) <= ux_cited, f"UX.md does not account for: {sorted(set(defined) - ux_cited)}"
+for label, definition, cite in (
+    ("screen", r"^\| (SC-[A-Z]\d+) \|", r"SC-[A-Z]\d+"),
+    ("flow", r"^### (FL-\d+) ", r"FL-\d+"),
+    ("question", r"^\| (UQ-\d+) \|", r"UQ-\d+"),
+):
+    ids = re.findall(definition, ux, flags=re.MULTILINE)
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    assert not dup, f"Duplicate UX {label} IDs: {dup}"
+    missing = sorted(set(re.findall(cite, ux)) - set(ids))
+    assert not missing, f"UX.md cites undefined {label} IDs: {missing}"
+    print(f"UX {label}s: {len(ids)} defined, IDs unique, every cited ID defined")
+print(f"UX.md accounts for all {len(defined)} acceptance examples")
 
 markdown_files = list(ROOT.rglob("*.md"))
 broken = []
