@@ -1,6 +1,7 @@
-"""Check the public Phase 0 fixtures and local Markdown links. Run with Python 3."""
+"""Check the public Phase 0 fixtures, the starter workflow's SKU trim, and local Markdown links. Run with Python 3."""
 
 import csv
+import json
 import re
 from pathlib import Path
 
@@ -37,6 +38,14 @@ for row in products:
     want = {key: expected[row["case_id"]][key] for key in actual}
     assert actual == want, (row["case_id"], actual, want)
 print("Full-P01 fixture reference: 7/7 expected decisions")
+
+# Static guard only: it reads the workflow JSON and does not run n8n. P01 says to trim text fields
+# before testing them, so a SKU of only spaces must count as missing. Behavior needs an n8n run.
+workflow = json.loads((ROOT / "content/pilot/workflows/P01-M01-segment.json").read_text(encoding="utf-8"))
+has_sku = next(node for node in workflow["nodes"] if node["name"] == "Has SKU")
+sku_value = has_sku["parameters"]["conditions"]["string"][0]["value1"]
+assert ".trim()" in sku_value, f"Starter workflow must trim sku before the empty check, got {sku_value!r}"
+print("Starter workflow: SKU is trimmed before the empty check (static check, not an n8n run)")
 
 markdown_files = list(ROOT.rglob("*.md"))
 broken = []

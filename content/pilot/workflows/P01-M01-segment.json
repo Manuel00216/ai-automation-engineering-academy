@@ -69,7 +69,7 @@
         "conditions": {
           "string": [
             {
-              "value1": "={{$json.sku}}",
+              "value1": "={{ String($json.sku ?? '').trim() }}",
               "operation": "isNotEmpty"
             }
           ]
