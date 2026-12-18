@@ -12,30 +12,28 @@
 | ADR-006 | License original code under MIT and original learning content under CC BY 4.0 | User-approved public repository license split; third-party content retains its own terms. |
 | ADR-007 | Publish a sanitized planning baseline, not the source Word file or real business data | Keep private names/data and third-party content out of the public repository. |
 | ADR-008 | Build one M01/P01 learning slice through sequential gates, then author the remaining curriculum in reviewed batches | The user approved phase-by-phase delivery; the blueprint's all-content-before-scaffolding estimate is unproven. Run the first learner trial after the slice is usable. |
+| ADR-009 | Publish open-book knowledge checks and answer explanations | A public course cannot treat committed answers as secret. Attempts may record practice scores, but these are not secure exam results. |
+| ADR-010 | Separate submitted, self-checked, automatically validated, needs revision, and human-reviewed evidence | The required route uses learner self-checks plus reproducible automated fixture checks. Only a passing validator may set `automatically_validated`; only an authorized human reviewer may set `human_reviewed`. Neither state is implied by submission. |
+| ADR-011 | Pin each enrollment and score to an immutable published curriculum version | Changes to objectives, questions, fixtures, rubrics, weights, or required activities create a new version. Existing learners stay pinned; a future explicit migration must preserve prior attempts, evidence, and grades. Resource-link repairs keep an audit trail and cannot change scoring. |
 
-ADRs 001–007 were recorded on 18 December 2026. ADR-008 records the approved implementation sequence. Future decisions must include a date, alternatives considered, and affected documents.
+ADRs 001–007 were recorded on 18 December 2026. ADR-008 records the approved implementation sequence. ADRs 009–011 record the approved Phase 0 direction on 18 December 2026. Alternatives considered: private scored question bank, mandatory human marking, and in-place edits to published rubrics. Affected documents: PLAN, CURRICULUM, ARCHITECTURE, QUALITY, STATUS, and P01. Future decisions must include a date, alternatives considered, and affected documents.
 
 ## Decisions required before implementation
 
-- How are project submissions marked self-checked, automatically validated, or human-reviewed? Who can change each state?
-- What exactly counts toward the weighted final score, and which evidence is required for the 80% threshold?
-- Which curriculum records are immutable after publication, and how do corrections reach enrolled learners?
+- How will the full set of rubrics yield a defensible final score and 80% threshold? The blueprint's weights are a proposal until the required project validators and evidence rules exist. For the M01 slice, a public open-book knowledge check is formative; a project segment is validated only when the required fixture cases pass and evidence is attached.
 - What are the minimum supported hardware profiles and the hosted deployment target for cross-device use?
 - What is the measured beginner time budget after the Phase 4 M01/P01 trial?
 - Which exact Make and Zapier connectors are available on free plans for P08/P09 at lesson publication?
-- Will published assessments be open-book self-checks, or will scored question banks and keys live outside the public repository? Public Git history cannot keep committed keys secret.
 
 ## Active risks from the blueprint review
 
 | Priority | Risk | Required response |
 | --- | --- | --- |
 | High | Ninety sessions also contain 16 assessments, ten required projects, and five portfolio cases within 180–270 stated learner hours | Pilot M01/P01 with beginners and revise the time budget. Treat sessions as flexible study units. |
-| High | “Accepted” projects and an 80% final result lack an acceptance authority and calculation rule | Decide self-check, automated, and optional human-review states; define rubric and score formula. |
-| High | Public assessment banks conflict with protected answer keys | Use open-book self-checks or keep scored keys in a private store; never commit secret keys. |
+| High | The blueprint's 80% final result lacks complete validated rubrics across ten required projects | Define rubric points and denominator as each batch is authored; test the full formula before graduation is enabled. Open-book scores must be labeled formative. |
 | High | P09's proposed cross-platform handoff may need paid Zapier webhooks | Prove a two-step free Zap and use a manual/local FAQ fixture for mandatory work. |
 | High | The blueprint is a topic map, not a full course | Finish one lesson/project slice before building a 90-session content loader. |
 | Medium | Local Windows hosting cannot guarantee phone sync or reminders when off | Define separate local and reachable HTTPS deployment profiles. |
-| Medium | Published corrections could silently alter old scores or progress | Define version boundaries and migration behavior before migrations. |
 | Medium | Named business contexts and third-party learning materials could be published improperly | Use synthetic fixtures, link-only references, and a publication review. |
 | Medium | Local AI hardware and cloud free limits vary | Keep mock fixtures and smaller local alternatives. |
 

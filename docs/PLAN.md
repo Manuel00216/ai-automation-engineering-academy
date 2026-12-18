@@ -1,6 +1,6 @@
 # Product and implementation plan
 
-**State:** Phase 0 planning; no LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
+**State:** Phase 0 gate closed; Phase 1 design is next. No LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
 
 ## Learner promise and boundaries
 
@@ -28,8 +28,8 @@ Help a beginner gradually design, build, test, and explain AI-assisted business 
 2. Enrollment pins a published curriculum version and learner start date.
 3. Lesson shows objective, prerequisites, original explanation, free source/fallback, guided and independent work, tests, and evidence prompt.
 4. Server records completion once and resumes the next unfinished required activity.
-5. Project submissions retain revisions and a visible check state; quizzes retain attempts without exposing protected keys.
-6. Dashboard separates required learning completion, accepted project progress, demonstrated skill mastery, and schedule position. XP and streaks are engagement only.
+5. Project submissions retain revisions and a visible check state; open-book knowledge checks retain formative attempts and explanations.
+6. Dashboard separates required learning completion, validated project progress, demonstrated skill mastery, and schedule position. XP and streaks are engagement only.
 7. Only authorized admins publish; learners cannot read/write another learner's data.
 8. Essential flows work with keyboard and narrow/desktop layouts.
 
@@ -55,13 +55,13 @@ Only one development phase is active at a time. For each phase: prepare the list
 
 Testing starts in Phase 2 and continues at every gate; Phase 7 is final release verification. The 90-session course content is produced in batches instead of requiring every manuscript before app scaffolding. This is a reviewed implementation change from the blueprint, recorded in [DECISIONS.md](DECISIONS.md).
 
-## Current Phase 0 work package
+## Phase 0 work package and handoff
 
 | ID | Deliverable | Completion evidence |
 | --- | --- | --- |
 | P0-01 | M01-S01 through M01-S07 and the P01 V1 brief, including its first validation segment | Original lesson text, prerequisites, exercises, synthetic fixture, normal/failure expectations, rubric, time estimates |
-| P0-02 | Assessment and evidence contract | Self-check/automated/reviewer labels, score proposal, open-book/private-key choice recorded |
+| P0-02 | Assessment and evidence contract | Open-book self-checks, automated/reviewer labels, and proposed score boundary recorded |
 | P0-03 | Curriculum version contract | Stable IDs, correction vs new-version rule, learner history behavior recorded |
-| P0-04 | Local development profile | Minimum tool/hardware assumptions and safe local n8n route documented |
+| P0-04 | Local development profile | Supported tool versions for the pilot, local n8n route, and hardware measurement plan documented |
 
-P08/P09 exact free-plan recipes are verified before their Phase 5 content batch. A real beginner trial is scheduled after Phase 4 produces an interactive slice; it is not a prerequisite for setting up Laravel. Phase 0 remains open until the four deliverables above are reviewed.
+P0-01 through P0-04 have an internally reviewed draft, local n8n run evidence, first-slice assessment/version decisions, and a local tooling profile. The gate is closed with the limitations recorded in [STATUS.md](STATUS.md). Phase 1 must translate these contracts into first-slice screens, actions, authorization, entities, and acceptance examples before Phase 2 scaffolding. P08/P09 exact free-plan recipes are verified before their Phase 5 content batch. A real beginner trial is scheduled after Phase 4 produces an interactive slice; it is not a prerequisite for setting up Laravel.

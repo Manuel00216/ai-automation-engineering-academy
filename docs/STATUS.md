@@ -4,23 +4,33 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 
 ## Current state
 
-**Phase 0 active; exit gate open.** The M01/P01 pilot has been drafted but not learner-tested. Phase 1 design and Phase 2 Laravel implementation have not started. No runnable LMS, full course, scored assessment bank, or final ERD exists.
+**Phase 0 gate closed; Phase 1 design is next.** The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 design and Phase 2 Laravel implementation have not started. No runnable LMS, full course, graduation assessment, or final ERD exists.
 
 | Work | State | Evidence or blocker |
 | --- | --- | --- |
 | Public repo, MIT/CC BY split, centralized documentation | Done | Root README/policies and the seven canonical `docs/` documents |
 | Blueprint review and risk analysis | Done | Active findings in [DECISIONS.md](DECISIONS.md) |
-| M01/P01 pilot content | Drafted; review pending | [Seven lessons](../content/pilot/M01.md), [project brief](../content/pilot/P01.md), synthetic fixtures and expected outcomes |
+| M01/P01 pilot content | Internal draft check passed; learner review later | [Seven lessons](../content/pilot/M01.md), [project brief](../content/pilot/P01.md), [starter workflow](../content/pilot/workflows/P01-M01-segment.json), synthetic fixtures and expected outcomes |
 | Beginner time trial | Scheduled after Phase 4 slice | Requires a usable interactive learning flow and observed completion times |
-| Assessment acceptance, score, and public answer-key rules | Open | Decision needed before scored items are authored |
+| Assessment acceptance and public answer-key rules | Decided for first slice | Open-book formative checks; distinct self-check, automated validation, and human-review authority in [DECISIONS.md](DECISIONS.md). Full graduation formula remains unverified. |
 | P08/P09 exact no-cost recipes | Open for Phase 5 batch | Provider limits are recorded in [RESOURCES.md](RESOURCES.md); connectors and usage budgets unproven |
-| Curriculum correction/version contract and final ERD | Open | Needed before migrations and published content |
-| Local/reachable deployment profiles | Open | Minimum hardware, HTTPS, backups, and cross-device behavior to define |
+| Curriculum correction/version contract | Decided for first slice | Enrollment pin and immutable published scoring content in [DECISIONS.md](DECISIONS.md); exact ERD is Phase 1 work |
+| Local/reachable deployment profiles | Local pilot defined; hosted profile later | Official local n8n route and Node support in [ARCHITECTURE.md](ARCHITECTURE.md); machine minimum needs Phase 4 measurement, reachable HTTPS deployment is later work |
 | Laravel application and tests | Not started | Phase 2 after Phase 1 gate |
 
 ## Next task
 
-Review P0-01's draft content and verify the local n8n segment. Then resolve P0-02 through P0-04 in [PLAN.md](PLAN.md) before Phase 1 design. A learner trial follows the usable slice in Phase 4.
+Begin Phase 1 with the M01/P01 first-slice UX flow and acceptance examples, then backend actions/authorization and the ERD. Close that design gate before scaffolding the Laravel application. A learner trial follows the usable slice in Phase 4.
+
+## Phase 0 gate evidence
+
+| Check | Environment and procedure | Actual result |
+| --- | --- | --- |
+| Fixture oracle | `python scripts/verify_phase0.py` over seven public CSV rows | 7/7 expected full-P01 decisions matched; this is a reference check, not an n8n V1 implementation |
+| M01 runnable segment | Local Windows, Node 24.14.1, n8n 2.50.15; imported three isolated copies of the [starter workflow](../content/pilot/workflows/P01-M01-segment.json) with C01/C03/C04 values and ran `n8n execute --id` on each; independently checked terminal node JSON | C01 `ready_for_next_check`; C03 `needs_correction/missing_sku`; C04 `needs_correction/invalid_price`; 3/3 passed |
+| Documentation | `python scripts/verify_phase0.py` and `git diff --check` | Fourteen Markdown files checked; no broken relative links or whitespace errors |
+
+Checks were run by the project authoring agent on 18 December 2026. The n8n test data, installation, and generated execution logs stay outside the public repository. The starter workflow contains synthetic fields only. Its M01 branch test does not cover the later name, quantity, duplicate, MySQL, listing-draft, or approval behavior. No beginner has yet completed the lessons; actual session times and hardware suitability are unmeasured.
 
 ## Change history
 
@@ -30,5 +40,7 @@ Review P0-01's draft content and verify the local n8n segment. Then resolve P0-0
 | 2026-12-18 | Audited the blueprint and documented scope, stack, projects, risks, phases, and tests | Plan reviewable; gates still open |
 | 2026-12-18 | Consolidated duplicate Markdown files into seven canonical project documents | One status, plan, curriculum, architecture, quality, resource, and decision source |
 | 2026-12-18 | Approved sequential vertical-slice procedure and drafted M01/P01 Phase 0 pilot | Plan revised; content and fixture review pending |
+| 2026-12-18 | Chose public open-book checks, distinct evidence authority, and immutable published scoring versions | First-slice policy recorded; final graduation formula awaits complete validated rubrics |
+| 2026-12-18 | Ran the M01 n8n SKU/price segment against C01/C03/C04 and checked fixtures/docs | 3/3 live branch cases passed; Phase 0 planning gate closed; Phase 1 design is next |
 
 Update this file with the deliverable, evidence link or test result, remaining blocker, and next gate whenever verified work changes state. Record accepted choices in [DECISIONS.md](DECISIONS.md), not here.

@@ -56,11 +56,11 @@ All projects are educational prototypes. Full briefs, fixtures, workflow exports
 
 Optional P11–P15 cover simulated voice reception, proposal response, sales-call analysis, contract checklist, and churn/win-back. They do not block graduation. Each project needs a simulated client brief, requirements, architecture, synthetic fixture, reproducible sanitized workflow, normal/failure tests, security review, rubric, limitations, and handover. Claims of saved time or accuracy need measured evidence or an explicit estimate label.
 
-## Assessment and evidence policy to decide
+## Assessment and evidence policy
 
-Keep four signals separate: required activity completion, accepted required projects, skill mastery, and schedule position. XP and streaks do not prove mastery. The blueprint proposes weights of 10% knowledge, 15% guided practice, 25% independent challenges, 35% project implementation, and 15% testing/documentation; the final formula, missing work, retries, and the 80% graduation threshold still need an accepted decision.
+Keep four signals separate: required activity completion, validated required projects, skill mastery, and schedule position. XP and streaks do not prove mastery. Knowledge questions and explanations are public and open-book; practice attempts may be scored for feedback, but never described as a secure exam. The blueprint proposes weights of 10% knowledge, 15% guided practice, 25% independent challenges, 35% project implementation, and 15% testing/documentation. These weights and the 80% graduation threshold are a proposal until all required rubrics, missing-work rules, and retry rules are implemented and tested. Do not issue a graduation result from the M01 pilot.
 
-Evidence states should distinguish draft, submitted, self-checked, automatically validated, review requested, accepted, and needs revision. Human review must not be implied when unavailable. Public Git content cannot hold secret scored answer keys: choose open-book self-checks or a separate private item bank before publishing questions. See [DECISIONS.md](DECISIONS.md).
+Evidence states distinguish draft, submitted, self-checked, automatically validated, needs revision, and human-reviewed when a reviewer is actually assigned. A learner can self-check and submit; only the LMS validator can mark a fixture pass, and only an authorized reviewer can claim human review. Each rubric must specify which checks are machine-verifiable and which are self-attested. Do not label a self-attested project as independently verified. See [DECISIONS.md](DECISIONS.md).
 
 ## Authoring contracts
 

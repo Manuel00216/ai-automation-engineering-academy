@@ -16,7 +16,7 @@ Keep a modular monolith. Course, Learning, Project, Assessment, Portfolio, Resou
 
 ## Content and versioning
 
-Author original content in version-controlled files, then import it through stable IDs. Published curriculum versions should be immutable for enrolled learners. Phase 1 must define how corrections to lessons, question keys, rubrics, and resources are released and whether a learner can migrate to a newer version without losing history. The database must enforce ownership, foreign keys, uniqueness, and transactional completion/reward writes.
+Author original content in version-controlled files, then import it through stable IDs. Each enrollment and score pins a published curriculum version. Objectives, questions, fixtures, rubrics, weights, and required activities are immutable after publication; changes create a new version. Existing learners remain pinned. A later explicit migration must retain prior attempts, evidence, and grades. Resource-link repairs require an audit trail and cannot alter scoring. Phase 1 specifies the exact tables and migration path. The database must enforce ownership, foreign keys, uniqueness, and transactional completion/reward writes.
 
 ## Optional integrations
 
@@ -61,7 +61,7 @@ Start with a responsive web app. Add a manifest/service worker only after core f
 | Tooling | Composer, npm/Vite, Git/GitHub, Pest | Pin versions and commands when Phase 2 begins |
 | Delivery | Responsive web first; optional PWA later | HTTPS and reachable backend needed for connected devices |
 
-No package manifests exist yet. Define minimum hardware and supported PHP/Node/MySQL/n8n versions before scaffolding. Separate local Windows development from a reachable deployment with HTTPS, scheduled jobs, persistent stores, and tested backups.
+No package manifests exist yet. Phase 2 pins supported PHP/Node/MySQL/Laravel versions before scaffolding. For the M01 pilot, the [official n8n npm guide](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm.md) currently supports Node 20.19–24.x and installs n8n 2.x; learners should check its live prerequisites before installation. Use `npx n8n` or the official Docker Compose route on a local computer, with the editor bound to localhost, synthetic rows, and no real credentials or public tunnel. The paper table is a setup fallback, not proof that the runnable workflow works. A memory/CPU minimum is not claimed until the Phase 4 beginner trial measures supported machines. A separate reachable deployment needs HTTPS, scheduled jobs, persistent stores, and tested backups before cross-device features are promised.
 
 ## Data model and integrity contract
 
@@ -80,4 +80,4 @@ project_submission -> rubric_result -> optional portfolio_item
 | Engagement | xp_transactions, achievements, streaks, goals, schedules | Unique source reward and transactional grants; rest-day history retained |
 | Operations | preferences, notifications/deliveries, push_subscriptions, integration_events, audit_logs | Consent, dedupe, bounded retries, sanitized logs |
 
-Use foreign keys, unique constraints, transactions, and owner/version/status indexes. Store UTC timestamps and display learner-local dates. Exact columns, migration constraints, retention periods, and the published-content correction policy are Phase 1 decisions. A public Git repository cannot hold private scored answer keys. See [DECISIONS.md](DECISIONS.md).
+Use foreign keys, unique constraints, transactions, and owner/version/status indexes. Store UTC timestamps and display learner-local dates. Exact columns, migration constraints, and retention periods are Phase 1 decisions. Knowledge checks and explanations are public and open-book; no secret scored key belongs in Git. See [DECISIONS.md](DECISIONS.md).

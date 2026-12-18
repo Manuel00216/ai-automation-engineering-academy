@@ -5,11 +5,11 @@
 ## Engineering rules
 
 1. Keep domain rules in authorized Laravel actions/services, not privileged UI components or external workflows. MySQL is authoritative for enrollment, grades, and progress.
-2. Authorize every private read/write and admin action. Validate server input, bound uploads, sanitize Markdown/logs, and protect credentials and assessment keys.
+2. Authorize every private read/write and admin action. Validate server input, bound uploads, sanitize Markdown/logs, and protect credentials. Public knowledge checks are open-book.
 3. Use constraints and transactions for completion, submissions, attempts, and XP; replay and concurrent actions must not double-award.
 4. Keep stable content IDs and learner history across curriculum versions. Do not silently change published scoring.
 5. Pin versions at implementation, document install/migration/seed/test commands, and use synthetic or authorized fixtures.
-6. Never commit `.env`, real learner/customer data, private question banks, or unsanitized workflow exports.
+6. Never commit `.env`, real learner/customer data, credentials, or unsanitized workflow exports.
 7. Each required lesson follows the contract in [CURRICULUM.md](CURRICULUM.md); verify an exact free route before publishing.
 
 ## Verification matrix
@@ -19,7 +19,7 @@
 | Beginner content | Original M01/P01 draft with free route and normal/failure fixture; then observed learner time on a usable slice | Phase 0 draft; Phase 4 learner trial |
 | Identity | Guest limits, ownership, admin publish, cross-user denial | Phase 2 onward |
 | Versioning | Enroll/pin, publish correction, retain attempts/rubrics/progress | Phases 3/6 |
-| Grading/progress | Required vs optional, weighted score, duplicate/concurrent completion, revisions | Phases 4/5 |
+| Grading/progress | Required vs optional, formative open-book score, fixture validation, duplicate/concurrent completion, revisions | Phases 4/5 |
 | AI/projects | Invalid, duplicate, timeout, uncertain, unsupported, escalation, approval | Phases 4/7 |
 | Integrations | Missing service/model, rate limit, invalid JSON, retry cap, replay, sanitized log | Phase 7 |
 | UX/accessibility | Keyboard/focus, narrow and desktop content, chart text alternative, clear errors | Phase 8 |
@@ -32,4 +32,4 @@ Record date, environment/version, command or manual procedure, fixture, expected
 
 ## P0 minimum acceptance
 
-A learner completes and resumes a mandatory module and project with clear evidence status. Auth, ownership, duplicate protection, curriculum pinning, and score calculations pass tests. Core LMS behavior works when n8n, Make, Zapier, Ollama, Gemini, or push is unavailable. Sensitive outgoing messages and financial drafts require human approval.
+A learner completes and resumes a mandatory module and project with clear evidence status. Auth, ownership, duplicate protection, curriculum pinning, and formative score calculations pass tests. A graduation score requires the later full set of validated rubrics and its own release gate. Core LMS behavior works when n8n, Make, Zapier, Ollama, Gemini, or push is unavailable. Sensitive outgoing messages and financial drafts require human approval.

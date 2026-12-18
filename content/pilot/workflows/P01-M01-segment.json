@@ -1,0 +1,236 @@
+{
+  "id": "92aa5c5c-3ef9-58c0-a44d-e56261a1916c",
+  "name": "P01 M01 segment C01",
+  "nodes": [
+    {
+      "id": "054900d1-6014-548b-84e4-e69b1eebb04f",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b1842310-3c36-5ede-b1cf-09a5c7ac92bc",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "case_id",
+              "value": "C01"
+            },
+            {
+              "name": "sku",
+              "value": "SKU-100"
+            },
+            {
+              "name": "product_name",
+              "value": "Desk Lamp"
+            },
+            {
+              "name": "category",
+              "value": "Lighting"
+            }
+          ],
+          "number": [
+            {
+              "name": "price_php",
+              "value": 899.0
+            },
+            {
+              "name": "quantity",
+              "value": 12
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "685a7009-bf21-5c2c-bbbb-33bcccc37c34",
+      "name": "Has SKU",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.sku}}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "73aa6897-9735-5f47-92ce-0aa0f6d13fde",
+      "name": "Positive Price",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.price_php}}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fb49f9fe-1fa8-51be-8476-ec94102fca3d",
+      "name": "Ready",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -180
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "validation_status",
+              "value": "ready_for_next_check"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "72a03ca2-f6de-555b-94d7-534bf0f55e84",
+      "name": "Missing SKU",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        600,
+        120
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "validation_status",
+              "value": "needs_correction"
+            },
+            {
+              "name": "reason",
+              "value": "missing_sku"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "38c193fb-2770-5aad-852b-8b6cce80050c",
+      "name": "Invalid Price",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        800,
+        0
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "validation_status",
+              "value": "needs_correction"
+            },
+            {
+              "name": "reason",
+              "value": "invalid_price"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Has SKU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has SKU": {
+      "main": [
+        [
+          {
+            "node": "Positive Price",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Missing SKU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Positive Price": {
+      "main": [
+        [
+          {
+            "node": "Ready",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Invalid Price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
