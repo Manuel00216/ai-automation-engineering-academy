@@ -1,10 +1,10 @@
 # Project status and change history
 
-Last updated: 24 December 2026. This is the only progress record. A document marked “drafted” is not a completed learner or software outcome.
+Last updated: 25 December 2026. This is the only progress record. A document marked “drafted” is not a completed learner or software outcome.
 
 ## Current state
 
-**Phase 2 (Laravel foundation) is accepted, closing its gate (ADR-033); Phase 3 has started. Step 1 of the Module 1 plan (ADR-035), the lesson files and their import, is built.** The application runs locally with accounts, a landing page and restyled register and sign-in pages (ADR-034), a basic signed-in layout, and all first-slice database tables with their safety rules. The M01 lessons are files in [content/m01](../content/m01/) with a command to import them and one to publish them; no version is imported into or published in the local app database. No screen uses the lesson or progress tables yet, and there is no study plan screen. The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has 60 first-slice acceptance examples (55 reviewed by the maintainer; five added and one changed since), eighteen accepted first-slice decisions (ADR-012 to ADR-029), and accepted UX flows, server actions, and database design. No full course or graduation assessment exists.
+**Phase 2 (Laravel foundation) is accepted, closing its gate (ADR-033); Phase 3 has started. Steps 1 and 2 of the Module 1 plan (ADR-035), the lesson files with their import and the study plan, are built.** The application runs locally with accounts, a landing page and restyled register and sign-in pages (ADR-034), a basic signed-in layout, and all first-slice database tables with their safety rules. The M01 lessons are files in [content/m01](../content/m01/) with a command to import them and one to publish them; no version is imported into or published in the local app database. A learner can choose study days, see every session's planned date, enroll, and change the plan in Profile. No screen shows lessons or progress yet. Because nothing is published in the local app database, the study days page there says that no curriculum is published. The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has 60 first-slice acceptance examples (55 reviewed by the maintainer; five added and one changed since), eighteen accepted first-slice decisions (ADR-012 to ADR-029), and accepted UX flows, server actions, and database design. No full course or graduation assessment exists.
 
 | Work | State | Evidence or blocker |
 | --- | --- | --- |
@@ -12,7 +12,8 @@ Last updated: 24 December 2026. This is the only progress record. A document mar
 | Blueprint review and risk analysis | Done | Active findings in [DECISIONS.md](DECISIONS.md) |
 | M01/P01 pilot content | Internal draft check passed; learner review later | [Seven session files](../content/m01/), [project brief](../content/pilot/P01.md), [starter workflow](../content/pilot/workflows/P01-M01-segment.json), synthetic fixtures and expected outcomes |
 | M01 content the screens need | Written; not yet read on real pages | Access labels, checklist items, section headings, five self-check explanations, the session 5 paper path, product rows and eight optional extra-help links are in [content/m01](../content/m01/) ([list](UX.md#content-these-screens-need)) |
-| Phase 3 step 1: lesson files, `content:import`, `content:publish` | Built and tested locally | [Evidence](#phase-3-evidence-step-1). Version 1.0 is published after step 4, when all seven lessons have been read on the real page (ADR-035). Steps 2 to 6 of the [build order](PLAN.md#phase-3-build-order-module-1) are not built |
+| Phase 3 step 1: lesson files, `content:import`, `content:publish` | Built and tested locally | [Evidence](#phase-3-evidence-step-1). Version 1.0 is published after step 4, when all seven lessons have been read on the real page (ADR-035). Steps 3 to 6 of the [build order](PLAN.md#phase-3-build-order-module-1) are not built |
+| Phase 3 step 2: study days, planned dates, study plan in Profile | Built and tested locally on branch `claude/m01-study-plan`; not merged, and not yet seen by the maintainer | [Evidence](#phase-3-evidence-step-2) |
 | Beginner time trial | Scheduled after Phase 4 slice | Requires a usable interactive learning flow and observed completion times |
 | Assessment acceptance and public answer-key rules | Decided for first slice | Open-book formative checks; distinct self-check, automated validation, and human-review authority in [DECISIONS.md](DECISIONS.md). Full graduation formula remains unverified. |
 | P08/P09 exact no-cost recipes | Open for Phase 5 batch | Provider limits are recorded in [RESOURCES.md](RESOURCES.md); connectors and usage budgets unproven |
@@ -26,9 +27,22 @@ Last updated: 24 December 2026. This is the only progress record. A document mar
 
 ## Next task
 
-Step 2 of the [Module 1 build order](PLAN.md#phase-3-build-order-module-1): choosing study days, the planned dates shown before saving, and the plan in Profile. The maintainer accepted the new short lines in the lessons on 24 December 2026; the full lessons are still to be read on the real pages before 1.0 is published. To try the lessons before publishing, import them into a separate practice database, not the normal local one.
+The maintainer tries step 2 and says whether to merge it. Then step 3 of the [Module 1 build order](PLAN.md#phase-3-build-order-module-1): Home and Learn, with the next session, sessions completed, On track or Behind, and the path. The maintainer accepted the new short lines in the lessons on 24 December 2026; the full lessons are still to be read on the real pages before 1.0 is published. To try the app before publishing, import the lessons into a separate practice database, not the normal local one.
 
-The "Read this lesson in the public repository" links point to `content/m01` on `main`, so they work only after step 1 is merged.
+The "Read this lesson in the public repository" links point to `content/m01` on `main`; step 1 is merged, so they work.
+
+## Phase 3 evidence (step 2)
+
+| Check | Environment and procedure | Actual result |
+| --- | --- | --- |
+| Tests | Ubuntu 26.04 on WSL 2, PHP 8.5.4, MySQL 8.4; `php artisan test`, on the real `content/m01` imported and published into the test database | 120 passed (481 assertions): the 95 earlier tests and 25 new ones. The new tests cover AC-E2 and AC-M9, and the study plan parts of AC-E1, AC-M7, and AC-M8 (Learn and On track or Behind are step 3): one study day for each session, unticked days, refused dates and days, the dates shown before saving being the saved ones, "today" in Manila time, only unfinished sessions moving, the earlier plan being kept, one learner not changing another's plan, and who is sent to `/enroll` |
+| Requests at the same time | A separate script in a practice database: 8 processes enrolling one synthetic learner at the same moment, then 8 changing that plan, five rounds | Every round: one enrollment, one first plan with 7 dates, then exactly one new plan; no errors. The script is not in the repository |
+| Browser | Practice database, built-in browser, one synthetic account: register, untick and tick days, a past date, no day, double-click the start button, change the plan with two sessions marked completed by hand in the database, 375 px phone width | All behaved as described; one enrollment after the double click; only S03 to S07 got new dates; no sideways scroll; day boxes 52 px high; no console errors on the pages checked |
+| Code style and documentation | `./vendor/bin/pint --test`, `python scripts/verify_phase0.py`, `git diff --check` | Style passed; 25 Markdown files with no broken relative links, all 60 acceptance examples accounted for, no whitespace errors |
+
+Run by the project authoring agent on 25 December 2026 with synthetic data. Nothing was imported or published into the normal local database. Not checked: keyboard only, a screen reader, contrast, reduced motion, and other browsers.
+
+Choices made while building, for the maintainer to confirm: the start date may be at most one year ahead; Monday, Wednesday, and Friday are ticked at first (ADR-018), although the screen drawing showed Monday to Saturday; Profile opens the change form with a "Change study plan" button.
 
 ## Phase 3 evidence (step 1)
 
@@ -95,5 +109,6 @@ Checks were run by the project authoring agent on 18 December 2026. The n8n test
 | 2026-12-24 | Built the approved design into the app (ADR-034): a landing page at `/`, restyled register and sign-in pages with a show-password button, clearer messages for a wrong password, a used email and a short password, and the logo in the app header. After the maintainer pointed out a gap, the footer word now fills the page width | PHP 8.5 and MySQL 8.4 in WSL: `php artisan test` 74 passed (182 assertions). Checked by hand in a browser: landing page controls, phone width (390 px) with no sideways scroll, register, sign out and a wrong password with a throwaway account that was then deleted. Not checked: a screen reader, a full keyboard pass, contrast measurements, reduced-motion in a browser, and browsers other than the built-in one. Without a pause button, movement does not meet WCAG 2.2.2 (ADR-034). The design font (Plus Jakarta Sans) is not bundled. Next: the maintainer reviews the pages, then Phase 3 |
 | 2026-12-24 | Maintainer approved the Module 1 plan: five choices, four session-page additions and eight extra-help links (ADR-035) | Plan and screens were drawn outside the repository; the decisions, build order and screen changes are recorded here. AC-L6 moved to Phase 3 and AC-X3 no longer asks for a second list |
 | 2026-12-24 | Built step 1: the M01 lesson files, `content:import`, `content:publish`, their tests, and two security updates. `content/pilot/M01.md` is now a short page that points to the new files | 95 tests passed (337 assertions). Nothing imported or published in the local app database |
+| 2026-12-25 | Built step 2: choosing study days with the planned dates shown first, enrollment, the study plan in Profile, and sending learners who are not enrolled to `/enroll`. The signed-in pages took on the colours and menu icons of the approved drawing | 120 tests passed (481 assertions). Not yet merged. Nothing imported or published in the local app database |
 
 Update this file with the deliverable, evidence link or test result, remaining blocker, and next gate whenever verified work changes state. Record accepted choices in [DECISIONS.md](DECISIONS.md), not here.

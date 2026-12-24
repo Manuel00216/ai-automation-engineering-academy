@@ -1,21 +1,24 @@
-@props(['title'])
+@props(['title', 'nav' => true])
 
 @php
     // Learn, Projects and Resources join this list when their pages exist,
     // so that no item opens an empty page (UX: shell and navigation).
-    $nav = [
-        ['Home', 'home'],
-        ['Profile', 'profile'],
+    $items = [
+        ['Home', 'home', 'home'],
+        ['Profile', 'profile', 'person'],
     ];
+
+    // Choosing study days comes before the rest, so that page has no menu.
+    $sidebar = $nav && auth()->check();
 @endphp
 
 <!DOCTYPE html>
 <html lang="en">
 <x-head :title="$title" />
-<body class="min-h-screen bg-slate-50 text-ink">
+<body class="min-h-screen bg-[#f8f7ff] text-ink">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:shadow">Skip to content</a>
 
-    <header class="border-b border-slate-200 bg-white">
+    <header class="border-b border-line bg-white">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
             <a href="{{ auth()->check() ? route('home') : route('welcome') }}" class="flex min-h-11 min-w-0 items-center">
                 <img src="{{ asset('brand/logo.svg') }}" alt="{{ config('app.name') }}, home" width="199" height="44">
@@ -45,23 +48,26 @@
         </div>
     </header>
 
-    <div @class(['mx-auto max-w-6xl px-4 py-6', 'md:flex md:gap-8' => auth()->check(), 'pb-24 md:pb-6' => auth()->check()])>
-        @auth
+    <div @class(['mx-auto max-w-6xl px-4 py-6', 'md:flex md:gap-10' => $sidebar, 'pb-24 md:pb-6' => $sidebar])>
+        @if ($sidebar)
             {{-- Sidebar on wide screens, bottom bar on narrow ones. --}}
-            <nav aria-label="Main" class="fixed inset-x-0 bottom-0 z-10 border-t border-slate-200 bg-white md:static md:w-44 md:shrink-0 md:border-0 md:bg-transparent">
+            <nav aria-label="Main" class="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white md:static md:w-44 md:shrink-0 md:border-0 md:bg-transparent">
                 <ul class="flex md:flex-col md:gap-1">
-                    @foreach ($nav as [$label, $route])
-                        <li class="flex-1">
+                    @foreach ($items as [$label, $route, $icon])
+                        <li class="flex-1 md:flex-none">
                             <a href="{{ route($route) }}"
                                @if (request()->routeIs($route)) aria-current="page" @endif
-                               class="flex min-h-12 items-center justify-center px-3 md:justify-start md:rounded-md aria-[current=page]:font-semibold aria-[current=page]:underline md:aria-[current=page]:bg-slate-200">{{ $label }}</a>
+                               class="flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[13px] font-semibold text-muted hover:bg-tint aria-[current=page]:bg-[#e6e3ff] aria-[current=page]:font-bold aria-[current=page]:text-[#312e81] md:min-h-12 md:flex-row md:justify-start md:gap-3 md:rounded-[14px] md:px-4 md:text-base">
+                                <x-icon :name="$icon" size="22" />
+                                <span>{{ $label }}</span>
+                            </a>
                         </li>
                     @endforeach
                 </ul>
             </nav>
-        @endauth
+        @endif
 
-        <main id="main" tabindex="-1" class="w-full min-w-0 max-w-2xl">
+        <main id="main" tabindex="-1" @class(['w-full min-w-0', 'max-w-3xl' => $sidebar, 'mx-auto max-w-5xl' => ! $sidebar])>
             {{ $slot }}
         </main>
     </div>

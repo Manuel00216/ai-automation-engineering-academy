@@ -69,6 +69,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Study Time Zone
+    |--------------------------------------------------------------------------
+    |
+    | Timestamps are stored in UTC. This one zone decides what "today" is for
+    | study plans, which sessions are due, and which dates are shown (ADR-023).
+    |
+    */
+
+    'study_timezone' => env('APP_STUDY_TIMEZONE', 'Asia/Manila'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------
     |

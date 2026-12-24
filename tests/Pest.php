@@ -1,5 +1,8 @@
 <?php
 
+use App\Actions\Content\ImportContent;
+use App\Actions\Content\PublishVersion;
+use App\Models\CurriculumVersion;
 use App\Models\Enrollment;
 use App\Models\Project;
 use App\Models\User;
@@ -86,6 +89,17 @@ function learnerRowCounts(): array
     ];
 
     return collect($tables)->mapWithKeys(fn (string $table) => [$table => DB::table($table)->count()])->all();
+}
+
+/**
+ * Imports and publishes the real Module 1 files into the testing database.
+ */
+function publishModuleOne(): CurriculumVersion
+{
+    $version = app(ImportContent::class)->handle(dirname(__DIR__).'/content/m01')['version'];
+    app(PublishVersion::class)->handle($version);
+
+    return $version->refresh();
 }
 
 /**

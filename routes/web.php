@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'pages.welcome')->name('welcome');
 
 Route::middleware('auth')->group(function () {
-    Route::view('/home', 'pages.home')->name('home');
+    // The page itself sends an enrolled learner on to Home.
+    Route::view('/enroll', 'pages.enroll')->name('enroll');
+    Route::view('/home', 'pages.home')->middleware('enrolled')->name('home');
     Route::view('/profile', 'pages.profile')->name('profile');
 });

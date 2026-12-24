@@ -4,6 +4,7 @@
     // Line icons drawn for this project on a 24 by 24 grid.
     $paths = [
         'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+        'home' => '<path d="M4 11l8-7 8 7M6 10v10h12V10"/>',
         'arrow' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
         'check' => '<path d="M4 13l5 5L20 7"/>',
         'chevron' => '<path d="M5 9l7 7 7-7"/>',
