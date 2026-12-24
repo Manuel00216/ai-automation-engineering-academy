@@ -1,0 +1,21 @@
+# M01 Automation foundations. Import with: php artisan content:import content/m01
+# A published version never changes. To change anything here after publishing,
+# give the files a new version number.
+program:
+  key: academy
+  title: AI Automation Engineering Academy
+version: "1.0"
+course:
+  key: C1
+  title: AI Automation Engineering
+module:
+  key: M01
+  title: Automation foundations
+sessions:
+  - s01.md
+  - s02.md
+  - s03.md
+  - s04.md
+  - s05.md
+  - s06.md
+  - s07.md

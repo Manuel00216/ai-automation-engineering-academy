@@ -65,7 +65,7 @@ Requests are listed in [BACKEND.md](BACKEND.md#routes). A record that belongs to
 
 | ID | Screen | Who | Illustrative path | Built in phase | Examples |
 | --- | --- | --- | --- | --- | --- |
-| SC-G1 | Program catalog (`/` is the landing page until then, ADR-034) | Anyone | `/` | 3 | AC-A1 |
+| SC-G1 | Program catalog: the start page keeps its design (ADR-034) and links to SC-G2 (ADR-035) | Anyone | `/` | 3 | AC-A1 |
 | SC-G2 | M01 module page | Anyone | `/modules/m01` | 3 | AC-A1 |
 | SC-G3 | Register | Guest | `/register` | 2 | AC-A2, AC-A6 |
 | SC-G4 | Sign in | Guest | `/login` | 2 | AC-A2, AC-A6 |
@@ -92,7 +92,7 @@ Each flow names the screens it uses and the examples it covers. "If it goes wron
 
 ### FL-1 Discover and start (guest)
 
-1. A guest opens SC-G1: the program summary, the M01 card, the P01 first-segment card, and resource access labels. Nothing asks them to sign in to read.
+1. A guest opens SC-G1, the start page, and follows its link to the M01 page at `/modules/m01` (ADR-035). Nothing asks them to sign in to read.
 2. SC-G2 lists the seven sessions with outcome, time, recommended prerequisite, and source access label, plus the P01 first-segment summary and its five rubric criteria. The main action is "Start M01". The guest sees summaries only (UQ-4).
 3. "Start M01" opens SC-G3 or SC-G4 and remembers SC-L1 as the place to return to.
 
@@ -101,7 +101,7 @@ If it goes wrong: a guest who opens a private page directly is sent to SC-G4 and
 ### FL-2 Register, sign in, enroll
 
 1. SC-G3 asks for display name, email, and password (UQ-3). No real name, phone, or birth date.
-2. SC-L1 shows "M01 Automation foundations, curriculum v1.0", a start date (today or later), and study days (UQ-2). A past start date or no study day is refused. "Enroll" creates one enrollment pinned to the published version.
+2. SC-L1 shows "M01 Automation foundations, curriculum v1.0", a start date (today or later), and study days (UQ-2). A past start date or no study day is refused. The page shows the planned date of each session for the chosen days before anything is saved (ADR-035). "Enroll" creates one enrollment pinned to the published version.
 3. The learner lands on SC-L2 with Continue pointing to M01-S01.
 
 If it goes wrong: a second submit (double click, second tab, two devices) finds the existing enrollment and shows Home, not an error (AC-E2). A learner who is already enrolled and opens SC-L1 goes to Home. If no version is published, SC-L1 says "No curriculum is published yet" and offers nothing to submit. A wrong password is refused without saying whether the email is registered, and registering an already registered email creates no second account (AC-A6). Examples: AC-A6, AC-E1, AC-E2.
@@ -109,7 +109,7 @@ If it goes wrong: a second submit (double click, second tab, two devices) finds 
 ### FL-3 Resume and continue
 
 1. SC-L2 shows one Continue card: the first required session not yet completed.
-2. SC-L3 shows the same data as a path and as a text list. Completed sessions stay readable.
+2. SC-L3 shows the same data as a path, which is one ordered list with state words; there is no separate text list (ADR-035). Completed sessions stay readable.
 3. On another device the same account shows the same state (AC-L4).
 4. A learner may open a later session. It opens with the notice "S04 is recommended before this session" and can be completed; Continue still points to S04 (ADR-016, AC-L5).
 
@@ -121,7 +121,7 @@ Examples: AC-L4, AC-L5, AC-X3.
 2. The complete panel at the end lists the session's evidence items as a checklist the learner confirms and asks the review-prompt question (UQ-1). "Mark session complete" records one completion with a server timestamp. An unticked item or a blank answer records nothing.
 3. The panel then reads "Completed on Mon 21 Dec. Self-checked." and shows the saved answer read-only. Home reads 1 of 7.
 
-For S06 and S07 the panel links to SC-L6, where the P01 results are submitted; the checklist does not ask whether they have been. Completing the session does not require those results to be submitted or validated, or a self-check attempt (AC-L7).
+For S06 and S07 the panel will link (Phase 4) to SC-L6, where the P01 results are submitted; the checklist does not ask whether they have been. Completing the session does not require those results to be submitted or validated, or a self-check attempt (AC-L7).
 
 If it goes wrong: a repeated request (double click, retry, second tab) shows "Already completed on Mon 21 Dec" with the first timestamp and changes nothing (AC-L3). A failed save shows an error, no success state, and keeps the typed text; a retry yields one record (AC-F3). The panel never waits for n8n or the P01 validator (UQ-1). Examples: AC-L1, AC-L2, AC-L3, AC-L7, AC-F1, AC-F3.
 
@@ -130,6 +130,8 @@ If it goes wrong: a repeated request (double click, retry, second tab) shows "Al
 1. S05's panel first asks "How did the session go?" with two choices: "I ran n8n on my computer" and "I could not run n8n".
 2. The first choice asks for a short description of the run. The second asks for a short note on what failed; the paper workflow stays with the learner and is ticked on the checklist.
 3. Completion is labeled "Self-checked, local run" or "Self-checked, paper fallback (setup failure)". The paper path is never shown as a run result.
+
+This choice is built in Phase 3 (ADR-035).
 
 Examples: AC-L6, AC-F1.
 
@@ -169,7 +171,7 @@ Examples: AC-K1, AC-K2, AC-K3, AC-K5.
 
 SC-L2 shows four separately labeled measures and nothing else that looks like progress. Values are computed on the server on every view (AC-M4). Schedule uses the rule in UQ-2 and the app time zone, Asia/Manila by default (ADR-023); the planned and the actual date of each session stay visible on SC-L3 (AC-M2).
 
-"Change study plan" beside the schedule measure opens SC-L10, which has the same start date and study day controls and the same refusals as enrollment. Saving gives the sessions not yet completed new planned dates and returns Home, where the schedule reads On track. Completed sessions keep their dates (ADR-025, ADR-026).
+"Change study plan" beside the schedule measure opens SC-L10, which has the same start date and study day controls, the same refusals, and the same dates preview as enrollment. Saving gives the sessions not yet completed new planned dates and returns Home, where the schedule reads On track. Completed sessions keep their dates (ADR-025, ADR-026).
 
 ```text
 Continue
@@ -217,6 +219,15 @@ The administrator screens show counts of enrollments per version, never an indiv
 ### SC-L10 Profile
 
 Shows the display name, email, pinned curriculum version, and study plan, with four actions: change the display name, change the password (the current one is required), change the study plan, and sign out. The email is read-only (ADR-027, AC-A7, AC-A8). There is no delete button; the maintainer removes accounts with a command (ADR-028, AC-A9).
+
+### SC-L4 additions (ADR-035)
+
+- **Product rows:** session 4 shows the seven rows of the practice file as a table, with a link to download the CSV. A blank value reads "blank".
+- **Extra help:** optional videos and articles, listed apart from the sources, each with its maker, type and length. A session can be completed without them.
+- **Draft answer:** ticks and text are kept in the browser while typing, and removed after saving or signing out. On a shared computer, one learner never sees another's draft.
+- **Continue where you stopped:** the page remembers the last part opened and offers to go back there.
+
+The draft answer and the stopping place stay on one device. Completed sessions are saved in the database, so they follow the learner to every device.
 
 ### SC-L4 complete panel (all sessions except S05)
 
@@ -275,7 +286,7 @@ Revision 1 is still available.
 | --- | --- | --- |
 | Navigation | Bottom bar, five items | Left sidebar |
 | Progress | Summary line at the top, full panel on Home | Optional side panel and Home panel |
-| Path | One column of full-width nodes; each target is at least 44 px high | Central path with the same nodes; text-list toggle |
+| Path | One column of full-width nodes; each target is at least 44 px high | Central path with the same nodes |
 | Session text | One column; code blocks scroll inside their own box and can be reached by keyboard | Readable line length; side panel hidden on session pages |
 | Results form | One card per case, stacked lists | One row per case |
 | Check result | A list of cases with words | A table with the same words |
@@ -288,7 +299,7 @@ The checks in AC-X1 to AC-X4 run when the Phase 4 slice is usable. The full revi
 
 - A skip link, one `h1` per page, and landmark regions.
 - Visible focus on every control; no keyboard trap; logical tab order (AC-X1).
-- The path is an ordered list with state words; the visual path adds to that list and never replaces it (AC-X3).
+- The path is one ordered list with state words, drawn as a path; no separate text list is built (AC-X3, ADR-035).
 - Every field has a visible label. An error summary links to the failing fields and uses plain words that name the case and the field (AC-X4).
 - Save, check, and error messages are announced politely and never rely on color.
 - Touch targets of at least 44 by 44 CSS pixels are the design target. Contrast follows WCAG 2.2 AA as a target, not a claim.
@@ -296,15 +307,15 @@ The checks in AC-X1 to AC-X4 run when the Phase 4 slice is usable. The full revi
 
 ## Content these screens need
 
-The current M01 draft does not yet provide everything the screens show. The content-schema deliverable and the Phase 3 import must cover each item.
+The files in [content/m01](../content/m01/) hold what the screens show (ADR-035), and the import refuses a session without them.
 
-| Needed | Gap in the current draft |
+| Needed | Where it is |
 | --- | --- |
-| Public explanations for the five S07 prompts (AC-K2) | M01 tells the learner to compare with S01 to S06 and P01; no explanations are written |
-| Evidence checklist items per session | The text names an Evidence line per session; the items are not split out |
-| Access label and fallback per resource (AC-E8, AC-L1) | Fallback lines were added to S01 to S04, S06, and S07 on 18 December 2026; M01 does not yet label each source's access |
-| Allowed values for `validation_status` and `reason` | Defined in P01 and M01-S06; they need a machine-readable home |
-| Section names for the session page | The importer needs the lesson headings (Discover, Guided practice, and so on) as fields |
+| Public explanations for the five S07 prompts (AC-K2) | `self-check.yaml` |
+| Evidence checklist items per session | `checklist` in each session file |
+| Access label and fallback per resource (AC-E8, AC-L1) | `resources` in each session file |
+| Allowed values for `validation_status` and `reason` | `p01-segment.yaml` |
+| Section names for the session page | The `##` headings in each session file |
 
 ## What the screens ask of the data model and backend
 
