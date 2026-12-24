@@ -1,6 +1,6 @@
 # Product and implementation plan
 
-**State:** Phase 1 gate closed; Phase 2 foundation is in progress (accounts and layout only). No usable LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
+**State:** Phase 1 gate closed; Phase 2 foundation is built and awaits acceptance (accounts, layout, and database tables). No usable LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
 
 ## Learner promise and boundaries
 
@@ -54,6 +54,21 @@ Only one development phase is active at a time. For each phase: prepare the list
 | 8. Optional enhancements | After P0 release, consider P1 engagement, P2 PWA/push/offline reading, and P3 AI tutor/analytics as separate gated increments. | Each enhancement passes its own privacy, fallback, and regression checks. |
 
 Testing starts in Phase 2 and continues at every gate; Phase 7 is final release verification. The 90-session course content is produced in batches instead of requiring every manuscript before app scaffolding. This is a reviewed implementation change from the blueprint, recorded in [DECISIONS.md](DECISIONS.md).
+
+## Public launch
+
+The website is to be published on the internet once it is finished, planned for after the Phase 7 gate (ADR-032). No host is chosen and nothing is deployed. Before anyone other than the maintainer uses a public copy:
+
+- The password change form has a try limit.
+- Password reset and email confirmation work through a mail service (revisits ADR-019).
+- A privacy notice says what is stored about a learner, and a learner can have it deleted. Decide self-service deletion and data export (ADR-028).
+- The database is backed up automatically, and a restore has been tried.
+- The site uses HTTPS with debug mode off, and secrets are set on the host, not committed.
+- Who may register is decided.
+- Lesson links and resources are checked to be still free and working.
+- Running costs are checked on the providers' own pricing pages.
+
+The app's single time zone is also revisited for learners elsewhere (ADR-023).
 
 ## Phase 0 work package and handoff
 

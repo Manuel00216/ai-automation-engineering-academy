@@ -1,6 +1,6 @@
 # Proposed application architecture
 
-**State:** Phase 2 is in progress. This document describes the target boundaries. So far only the application's accounts and layout are built, with their `users`, `sessions`, and cache tables; no other services or migrations exist. See [STATUS.md](STATUS.md).
+**State:** Phase 2 is built and awaits acceptance. This document describes the target boundaries. So far the accounts, the layout, and all first-slice tables with their models and rules are built; the importer, the learner actions, and the lesson screens are not. See [STATUS.md](STATUS.md).
 
 ## Core request path
 

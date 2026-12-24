@@ -2,7 +2,7 @@
 
 An open, project-based learning program planned for aspiring AI automation engineers: 90 study sessions, 16 modules, ten required projects, and five optional projects across n8n, Make, and Zapier. The target is portfolio-ready junior competency, without a guarantee of employment or expert mastery.
 
-**Current state:** Phase 2 (Laravel foundation) is in progress, with [M01/P01 pilot drafts](content/pilot/M01.md). The app runs locally with accounts and a basic layout. No lessons are in the app yet, and the full course is not written. See [project status](docs/STATUS.md) for verified progress and the next task.
+**Current state:** Phase 2 (Laravel foundation) is built and awaits acceptance, with [M01/P01 pilot drafts](content/pilot/M01.md). The app runs locally with accounts, a basic layout, and the database tables. No lessons are in the app yet, and the full course is not written. See [project status](docs/STATUS.md) for verified progress and the next task.
 
 ## Project documents
 
@@ -71,6 +71,8 @@ Open <http://localhost:8000> and register an account.
 - `php artisan test` runs the tests. They empty the `academy_testing` database each time.
 - `php artisan user:make-admin you@example.test` makes an account an administrator.
 - `php artisan user:reset-password you@example.test` sets a new password; the local app sends no email.
+- `php artisan user:delete you@example.test` deletes an account and everything under it, after a confirmation.
+- `php artisan db:seed --class=SampleCurriculumSeeder` adds a small made-up curriculum for trying things out. It is not the course.
 
 The Node version here only builds the app's styles. The n8n lessons need Node 24 or newer ([Architecture](docs/ARCHITECTURE.md)).
 
