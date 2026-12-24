@@ -1,6 +1,6 @@
 # First-slice UX flows and responsive states
 
-**State: accepted by the maintainer; only register, sign in, Profile, and the shell are built (see [STATUS.md](STATUS.md)).** The maintainer accepted the screens and flows on 18 December 2026 with three additions (ADR-027), after seeing a summary and the shell; the other screens were not walked through one by one. Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). These are text wireframes and written flows, not visual design: there is no palette, typography, artwork, or mockup, and no learner has used any screen. The flows follow [PLAN.md](PLAN.md), ADR-004 and ADR-009 to ADR-028 in [DECISIONS.md](DECISIONS.md), and the 60 [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft). The maintainer decided six questions (UQ-1 to UQ-6) on 18 December 2026; a flow that depends on one cites it. Dates in wireframes are examples.
+**State: accepted by the maintainer; only register, sign in, Profile, and the shell are built (see [STATUS.md](STATUS.md)).** The maintainer accepted the screens and flows on 18 December 2026 with three additions (ADR-027), after seeing a summary and the shell; the other screens were not walked through one by one. Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). These are text wireframes and written flows, not visual design, and no learner has used any screen. A visual design for the start, register, and sign-in pages was added on 24 December 2026 (ADR-034); the other screens have none. The flows follow [PLAN.md](PLAN.md), ADR-004 and ADR-009 to ADR-028 in [DECISIONS.md](DECISIONS.md), and the 60 [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft). The maintainer decided six questions (UQ-1 to UQ-6) on 18 December 2026; a flow that depends on one cites it. Dates in wireframes are examples.
 
 ## Design reference: a guided path, our own version
 
@@ -65,7 +65,7 @@ Requests are listed in [BACKEND.md](BACKEND.md#routes). A record that belongs to
 
 | ID | Screen | Who | Illustrative path | Built in phase | Examples |
 | --- | --- | --- | --- | --- | --- |
-| SC-G1 | Program catalog | Anyone | `/` | 3 | AC-A1 |
+| SC-G1 | Program catalog (`/` is the landing page until then, ADR-034) | Anyone | `/` | 3 | AC-A1 |
 | SC-G2 | M01 module page | Anyone | `/modules/m01` | 3 | AC-A1 |
 | SC-G3 | Register | Guest | `/register` | 2 | AC-A2, AC-A6 |
 | SC-G4 | Sign in | Guest | `/login` | 2 | AC-A2, AC-A6 |

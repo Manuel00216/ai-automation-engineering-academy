@@ -1,15 +1,19 @@
-<x-layouts.app title="Welcome">
-    <h1 class="text-3xl font-bold">{{ config('app.name') }}</h1>
+{{-- The start page. It describes a course that is still being built, so unbuilt features are written as plans. --}}
+<x-layouts.landing title="Learn AI automation">
+    @include('landing.header')
 
-    <p class="mt-4">A project-based course for people learning to build AI automations with n8n, Make and Zapier.</p>
-    <p class="mt-2">It is being built. You can create an account now; lessons are not available yet.</p>
+    <main id="main" tabindex="-1">
+        @include('landing.hero')
+        @include('landing.tour')
+        @include('landing.demo')
+        @include('landing.roadmap')
+        @include('landing.projects')
+        @include('landing.inside')
+        @include('landing.pace')
+        @include('landing.answers')
+        @include('landing.faq')
+        @include('landing.cta')
+    </main>
 
-    <div class="mt-6 flex flex-wrap gap-3">
-        @auth
-            <a href="{{ route('home') }}" class="btn">Go to Home</a>
-        @else
-            <a href="{{ route('register') }}" class="btn">Create an account</a>
-            <a href="{{ route('login') }}" class="btn-quiet">Sign in</a>
-        @endauth
-    </div>
-</x-layouts.app>
+    @include('landing.footer')
+</x-layouts.landing>

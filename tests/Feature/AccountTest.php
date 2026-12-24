@@ -48,7 +48,7 @@ it('never lets registration create an administrator', function () use ($newAccou
 it('answers a wrong password and an unknown email the same way (AC-A6)', function () {
     $user = User::factory()->create();
 
-    $message = 'These credentials do not match our records.';
+    $message = 'The email or password is not correct.';
 
     foreach ([$user->email, 'nobody@example.test'] as $email) {
         $this->followingRedirects()->from('/login')

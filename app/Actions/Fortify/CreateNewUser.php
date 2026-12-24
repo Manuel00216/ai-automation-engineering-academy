@@ -32,6 +32,9 @@ class CreateNewUser implements CreatesNewUsers
                 Rule::unique(User::class),
             ],
             'password' => $this->passwordRules(),
+        ], [
+            'email.unique' => 'This email is already used. Try signing in.',
+            'password.min' => 'Use 8 characters or more.',
         ])->validate();
 
         return User::create([
