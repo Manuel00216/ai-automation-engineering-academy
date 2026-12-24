@@ -1,0 +1,59 @@
+# The first segment of P01 (content/pilot/P01.md). Expected results are public
+# (ADR-009). Files are copied into the version from the paths under "source".
+key: P01
+title: Product listing and data entry
+scope: First segment
+brief: |
+  Harbor Desk Supply receives a small supplier spreadsheet and manually enters product facts into a catalog. The worker sometimes encounters blank identifiers, invalid prices, and repeated SKUs. They want a workflow that detects bad rows, stores valid records once, and prepares a factual listing draft for human approval. The workflow must never publish a listing or send a message automatically.
+
+  **Target user:** catalog worker and approver. **Input:** one synthetic supplier row at a time during M01; a small fixture file in M02. **Output:** accepted record or correction reason, plus an approval-ready draft. **Out of scope:** real supplier accounts, storefront API, payment processing, product images, AI-generated claims, and automatic publication.
+
+  ## What each criterion needs
+
+  | Criterion | Evidence | Segment pass condition |
+  | --- | --- | --- |
+  | Business fit | One-page brief and current/target map | User, pain point, input, output, human approval and exclusions stated |
+  | Data understanding | Typed record and field rules | SKU/name/price/quantity roles correctly explained |
+  | Working segment | Manual Trigger -> Edit Fields -> If branches | C01 reaches next-check branch; C03 and C04 reach correction branches |
+  | Failure evidence | Expected/actual table | Normal and invalid cases tested; missing rules reported honestly |
+  | Handover | Diagram and short demo | Reviewer can reproduce the segment using synthetic data |
+
+  This is a formative segment. Neither a self-check nor automated validation is a graduation score; the complete P01 V1 rubric arrives with M02.
+allowed_statuses:
+  - ready_for_next_check
+  - needs_correction
+allowed_reasons:
+  - missing_sku
+  - invalid_price
+criteria:
+  - key: business_fit
+    name: Business fit
+    check: self
+  - key: data_understanding
+    name: Data understanding
+    check: self
+  - key: working_segment
+    name: Working segment
+    check: machine
+  - key: failure_evidence
+    name: Failure evidence
+    check: partly_machine
+  - key: handover
+    name: Handover
+    check: self
+cases:
+  - case: C01
+    status: ready_for_next_check
+  - case: C03
+    status: needs_correction
+    reason: missing_sku
+  - case: C04
+    status: needs_correction
+    reason: invalid_price
+files:
+  - label: Practice product rows
+    source: ../pilot/fixtures/products.csv
+  - label: Starter workflow for n8n
+    source: ../pilot/workflows/P01-M01-segment.json
+  - label: Answers for the full project
+    source: ../pilot/fixtures/expected.csv

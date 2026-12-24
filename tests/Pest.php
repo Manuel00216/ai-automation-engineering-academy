@@ -87,3 +87,57 @@ function learnerRowCounts(): array
 
     return collect($tables)->mapWithKeys(fn (string $table) => [$table => DB::table($table)->count()])->all();
 }
+
+/**
+ * A throwaway copy of the real M01 files, so that a test can change or break them.
+ *
+ * @return string The copied m01 folder.
+ */
+function copyContent(): string
+{
+    $root = sys_get_temp_dir().'/academy-content-'.bin2hex(random_bytes(6));
+
+    // The project files sit beside the content folder, so both are copied.
+    foreach (['m01', 'pilot'] as $folder) {
+        $source = dirname(__DIR__)."/content/{$folder}";
+        mkdir("{$root}/{$folder}", 0700, true);
+
+        $items = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::SELF_FIRST,
+        );
+
+        foreach ($items as $item) {
+            $target = "{$root}/{$folder}/{$items->getSubPathname()}";
+            $item->isDir() ? mkdir($target) : copy($item->getPathname(), $target);
+        }
+    }
+
+    return "{$root}/m01";
+}
+
+/** Replaces text in one copied file, and fails when the text is not there. */
+function changeContent(string $folder, string $file, string $old, string $new): void
+{
+    $text = str_replace("\r\n", "\n", (string) file_get_contents("{$folder}/{$file}"));
+
+    if (! str_contains($text, $old)) {
+        throw new RuntimeException("{$file} does not contain: {$old}");
+    }
+
+    file_put_contents("{$folder}/{$file}", str_replace($old, $new, $text));
+}
+
+function removeContent(string $folder): void
+{
+    $items = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator(dirname($folder), FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST,
+    );
+
+    foreach ($items as $item) {
+        $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+    }
+
+    rmdir(dirname($folder));
+}

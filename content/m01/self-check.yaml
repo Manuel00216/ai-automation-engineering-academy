@@ -1,0 +1,33 @@
+# Open-book and formative (ADR-009, ADR-014): the answers are public, and there
+# is no score or answer key. The maintainer approved the explanations on
+# 24 December 2026.
+session: M01-S07
+prompts:
+  - prompt: Name the trigger and two actions in your segment.
+    explanation: >-
+      The trigger is Manual Trigger: you start the run by hand. The actions are
+      the Edit Fields nodes: they set the product fields and write
+      validation_status. The If nodes are decisions, not actions.
+  - prompt: Give one deterministic rule and one later AI-assisted task.
+    explanation: >-
+      Rule: the SKU must not be blank. The same input always gives the same
+      result. Later AI task: draft a listing description from approved facts. A
+      person still reviews it. AI never decides a price or publishes.
+  - prompt: Why must the same SKU be checked against stored records?
+    explanation: >-
+      A repeat can come in another row or another run (C01 and C05 share
+      SKU-100), and one run sees only its own row. Only a check against stored
+      records finds it. M02 adds this, plus a database unique key. M01 does not
+      check duplicates yet.
+  - prompt: What evidence shows C03 was handled safely?
+    explanation: >-
+      C03 has a blank SKU. It takes the false branch and ends with
+      needs_correction and missing_sku, not ready_for_next_check, so no draft is
+      made. Your run screenshot or test table shows this. A paper table shows
+      your reasoning only, not a run.
+  - prompt: What is the difference between a submitted draft and an approved live listing?
+    explanation: >-
+      A submitted draft is text waiting for a person to check. An approved live
+      listing was approved by an authorized person and published to customers.
+      P01 never publishes by itself. ready_for_next_check does not mean
+      approved.
