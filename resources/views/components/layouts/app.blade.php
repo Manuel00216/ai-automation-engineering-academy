@@ -11,22 +11,18 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title }} · {{ config('app.name') }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @livewireStyles
-</head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
+<x-head :title="$title" />
+<body class="min-h-screen bg-slate-50 text-ink">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:shadow">Skip to content</a>
 
     <header class="border-b border-slate-200 bg-white">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
-            <a href="{{ auth()->check() ? route('home') : route('welcome') }}" class="flex min-h-11 items-center font-semibold">{{ config('app.name') }}</a>
+            <a href="{{ auth()->check() ? route('home') : route('welcome') }}" class="flex min-h-11 min-w-0 items-center">
+                <img src="{{ asset('brand/logo.svg') }}" alt="{{ config('app.name') }}, home" width="199" height="44">
+            </a>
 
             @auth
-                <div class="relative" x-data="{ open: false }" @keydown.escape.window="open = false">
+                <div class="relative flex-none" x-data="{ open: false }" @keydown.escape.window="open = false">
                     <button type="button" class="btn-quiet" @click="open = ! open" :aria-expanded="open" aria-controls="account-menu">
                         <span class="max-w-32 truncate">{{ auth()->user()->name }}</span>
                         <span aria-hidden="true">▾</span>
@@ -41,7 +37,7 @@
                     </div>
                 </div>
             @else
-                <nav aria-label="Account" class="flex gap-2">
+                <nav aria-label="Account" class="flex flex-none gap-2">
                     <a href="{{ route('login') }}" class="btn-quiet">Sign in</a>
                     <a href="{{ route('register') }}" class="btn">Register</a>
                 </nav>
