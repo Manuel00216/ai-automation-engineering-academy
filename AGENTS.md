@@ -4,7 +4,7 @@ Read this file, then `README.md`, `docs/STATUS.md`, `docs/PLAN.md`, and `docs/DE
 
 ## Project state
 
-Phase 2 (Laravel foundation) is built and awaits acceptance. There is a Laravel application with accounts, a basic layout, and the first-slice database tables; no lessons are imported yet, and the full lesson manuscript set is not written. Run and test steps are in `README.md`. Do not describe planned features as shipped. Update `docs/STATUS.md` when a verified deliverable or gate changes state.
+Phase 2 (Laravel foundation) is accepted (ADR-033); Phase 3 (the learning loop) is next. There is a Laravel application with accounts, a basic layout, and the first-slice database tables; no lessons are imported yet, and the full lesson manuscript set is not written. Run and test steps are in `README.md`. Do not describe planned features as shipped. Update `docs/STATUS.md` when a verified deliverable or gate changes state.
 
 ## Sources of truth
 

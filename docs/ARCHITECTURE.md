@@ -1,6 +1,6 @@
 # Proposed application architecture
 
-**State:** Phase 2 is built and awaits acceptance. This document describes the target boundaries. So far the accounts, the layout, and all first-slice tables with their models and rules are built; the importer, the learner actions, and the lesson screens are not. See [STATUS.md](STATUS.md).
+**State:** Phase 2 is built and accepted (ADR-033). This document describes the target boundaries. So far the accounts, the layout, and all first-slice tables with their models and rules are built; the importer, the learner actions, and the lesson screens are not. See [STATUS.md](STATUS.md).
 
 ## Core request path
 

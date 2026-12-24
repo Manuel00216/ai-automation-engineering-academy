@@ -1,6 +1,6 @@
 # Product and implementation plan
 
-**State:** Phase 1 gate closed; Phase 2 foundation is built and awaits acceptance (accounts, layout, and database tables). No usable LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
+**State:** Phase 1 and Phase 2 gates closed (ADR-029, ADR-033); the foundation has accounts, a layout, and the database tables, and Phase 3 is next. No usable LMS exists yet. This document is the canonical product scope, experience specification, phase roadmap, and task queue. The 90 learner study sessions are separate from the development schedule. “P0” means essential release priority; “Phase 0” means predevelopment.
 
 ## Learner promise and boundaries
 
