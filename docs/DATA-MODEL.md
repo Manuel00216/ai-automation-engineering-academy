@@ -45,7 +45,7 @@ Frozen once their version is published (ADR-011). Only a resource link repair ma
 | `modules` | course_id, key, title, position | course_id + key |
 | `lessons` | module_id, key, position, title, outcome, recommended_lesson_id, minutes_min, minutes_max, sections (ordered names and Markdown), review_prompt | module_id + key |
 | `activities` | lesson_id, key, required, kind (standard, setup choice), checklist (keys and labels) | lesson_id + key |
-| `resources` | lesson_id, role (primary, fallback), title, url (empty for the lesson itself), access label, position | lesson_id + position |
+| `resources` | lesson_id, role (primary, fallback, optional), title, url (empty for the lesson itself), access label, position | lesson_id + position |
 | `projects` | curriculum_version_id, key, title, scope, brief, allowed statuses, allowed reasons | curriculum_version_id + key |
 | `project_criteria` | project_id, key, name, check type (machine, self, partly machine), position | project_id + key |
 | `project_cases` | project_id, case_key, expected_status, expected_reason, position | project_id + case_key |
@@ -83,21 +83,24 @@ Laravel's own session and cache tables are added in Phase 2. The check runs duri
 
 ## Content files
 
-The importer reads structured files instead of parsing prose. Phase 3 converts the current [M01 draft](../content/pilot/M01.md) into them; nothing is converted yet.
+The importer reads structured files instead of parsing prose. M01 is in [content/m01](../content/m01/).
 
 ```text
 content/m01/
-  module.yaml         version number, module key, title, order of sessions
+  module.yaml         program, version number, course, module, order of sessions
   s01.md ... s07.md   header: key, title, outcome, recommended session, minutes,
-                      resources with access labels, checklist, review prompt
+                      resources with access labels, checklist, review prompt,
+                      and for session 5 the kind "setup_choice"
                       body: one "##" heading per section of the lesson
-  p01-segment.yaml    criteria, cases and expected results, allowed values, files
+  p01-segment.yaml    brief, criteria, cases and expected results, allowed values, files
   self-check.yaml     five prompts and their public explanations
 ```
 
 The import fails, and saves nothing, if a session has no stable key, or a required activity has no primary resource or no fallback (AC-E6, AC-E8). A content check refuses a hidden scoring key (AC-K4).
 
-Before Phase 3 can import, M01 still needs the access label of each source, split-out checklist items, section headings, and the five self-check explanations.
+A resource is `primary`, `fallback`, or `optional`. Optional links are extra help: a session can be completed without them (ADR-035). A field the importer does not know is refused, so a typo cannot be dropped silently. Links in lesson text must be full addresses.
+
+`content:import` creates or rebuilds a draft. The same files change nothing. A published version is never changed: changed files need a new version number, and a link repaired after publishing is not treated as a change. `content:publish` asks first and writes an audit entry.
 
 ## Not in this design
 

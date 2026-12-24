@@ -78,7 +78,7 @@ A learner completes and resumes a mandatory module and project with clear eviden
 | AC-L3 | **Given** A already completed S01, **when** completion is sent again (double click, retry, second tab or device, or two simultaneous requests), **then** one completion exists with the first timestamp and the first saved answer, and progress still reads 1 of 7. | Feature | 3 | PLAN behavior 4 |
 | AC-L4 | **Given** A completed S01 to S03 and closed the browser, **when** A signs in on another device, **then** Learn says to continue with M01-S04 and S01 to S03 are marked complete and still readable. | Feature | 3 | PLAN behavior 4 |
 | AC-L5 | **Given** A has completed S01 to S03 only, **when** A opens S05, **then** it opens with a notice that S04 is a recommended prerequisite, A may complete it, and the continue pointer still shows S04 (OQ-5). | Feature | 3 | PLAN behavior 4 |
-| AC-L6 | **Given** S05 and A cannot run n8n, **when** A chooses that they could not run n8n, writes a short note on what failed, ticks that the paper workflow is done, and answers the review prompt, **then** S05 is completed, labeled self-checked as a setup failure or paper fallback, and never shown as a run result. The paper workflow stays with the learner. | Feature | 4 | M01-S05, ADR-017 |
+| AC-L6 | **Given** S05 and A cannot run n8n, **when** A chooses that they could not run n8n, writes a short note on what failed, ticks that the paper workflow is done, and answers the review prompt, **then** S05 is completed, labeled self-checked as a setup failure or paper fallback, and never shown as a run result. The paper workflow stays with the learner. | Feature | 3 | M01-S05, ADR-017, ADR-035 |
 | AC-L7 | **Given** A has not submitted P01 results, or they have not passed, and has made no self-check attempt, **when** A completes S06 or S07, **then** the completion is recorded. | Feature | 4 | ADR-017 |
 
 ### Evidence and the P01 first segment
@@ -149,7 +149,7 @@ The full review is Phase 7 (essential release QA). These checks run once when th
 | --- | --- | --- | --- | --- |
 | AC-X1 | **Given** keyboard only, **when** a person goes from the public catalog through registering, enrolling, completing S01, doing the self-check, and submitting P01 results, **then** every step is reachable, focus is visible, and there is no keyboard trap. | Manual | 4 | PLAN behavior 8 |
 | AC-X2 | **Given** a narrow viewport of about 360 px and a desktop viewport, **then** every learner screen is usable without sideways scrolling of the page; code blocks may scroll inside their own box. | Manual | 4 | PLAN behavior 8 |
-| AC-X3 | **Given** the learning path, **then** a linear text list shows the same states, and state is conveyed by words, not color alone. | Manual | 4 | PLAN experience direction |
+| AC-X3 | **Given** the learning path, **then** it is one ordered list that shows the state of each session in words, not by color alone, and needs no second text list (ADR-035). | Manual | 4 | PLAN experience direction |
 | AC-X4 | **Given** a form or check fails on any screen, **then** the message uses plain words, names the field (for results, the case and field), links to it, and is announced to screen readers. | Manual | 4 | PLAN behavior 8 |
 
 ### Traceability

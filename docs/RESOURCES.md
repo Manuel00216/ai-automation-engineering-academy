@@ -19,6 +19,21 @@
 
 Other blueprint suggestions, including specific videos, CS50 Python, LangGraph, Gemini, and provider AI-agent courses, are candidates until exact lessons, access, and licensing are checked. Mandatory exercises must work without a card, paid trial, paid certification, or paid AI API.
 
+## Module 1 extra help (optional)
+
+Approved by the maintainer on 24 December 2026 (ADR-035). These are linked only, never copied, and no session needs them. On 24 December 2026 all eight opened without an account or payment. The three articles were read; the videos were checked by title, description, owner and length, not watched. The n8n screen in an older video may differ from the version installed today.
+
+| Session | Title and link | By | Type and length | Good to know |
+| --- | --- | --- | --- | --- |
+| S01 | [Introduction to Automation](https://www.youtube.com/watch?v=4BVTkqbn_tY) | n8n | Video, 12 min | Official n8n course |
+| S01 | [How to Create a Simple Process Map](https://www.youtube.com/watch?v=nRqrXl3SzIA) | Adriana Girdler | Video, 11 min | The topic does not age |
+| S02 | [Problem Statements](https://www.nngroup.com/articles/problem-statements/) | Nielsen Norman Group | Article, about 8 min | Written for designers; the method fits any request |
+| S03 | [How does n8n handle data?](https://www.youtube.com/watch?v=2YfWuNziPE4) | n8n | Video, 15 min | Official n8n course |
+| S04 | [Deterministic AI: what it is and when to use it](https://zapier.com/blog/deterministic-ai/) | Zapier | Article, about 15 min | Also promotes Zapier products |
+| S05 | [Build Your First Workflow](https://www.youtube.com/watch?v=4cQWJViybAQ) | n8n | Video, 14 min | It connects Slack; the lesson does not need Slack |
+| S06 | [The If Node Explained](https://www.youtube.com/watch?v=ONw785bLUxA) | Tommy Eberle | Video, 14 min | Not made by n8n |
+| S07 | [Negative testing](https://www.browserstack.com/guide/negative-testing) | BrowserStack | Article, about 11 min | Some difficult words; no good short video was found |
+
 ## No-cost route and current limits
 
 Checked 18 December 2026. Provider plans and feature access may change; verify again when each lesson is published. For each mandatory exercise, record the exact connector, number of steps, estimated credits/tasks, test data, and fallback. A free plan's existence does not prove that a specific exercise works without payment.
