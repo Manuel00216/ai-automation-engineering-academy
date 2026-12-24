@@ -29,8 +29,8 @@
         <p class="basis-full border-t border-line pt-5 text-[13px] text-muted">Code: MIT. Lessons: CC BY 4.0. n8n, Make and Zapier are names of their owners. This course is not made or endorsed by them.</p>
     </div>
 
-    {{-- textLength makes the word fill the width with any font; the short viewBox cuts off the bottom of the letters. --}}
-    <svg viewBox="0 0 1000 124" aria-hidden="true" class="block w-full fill-brand px-2 font-extrabold tracking-tighter">
+    {{-- textLength makes the word fill the width with any font; the viewBox is tall enough to show the whole letters. --}}
+    <svg viewBox="0 0 1000 168" aria-hidden="true" class="block w-full fill-brand px-2 font-extrabold tracking-tighter">
         <text x="0" y="158" font-size="220" textLength="1000" lengthAdjust="spacingAndGlyphs">Automate</text>
     </svg>
 </footer>
