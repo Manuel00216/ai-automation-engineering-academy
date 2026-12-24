@@ -1,10 +1,10 @@
 # Project status and change history
 
-Last updated: 18 December 2026. This is the only progress record. A document marked “drafted” is not a completed learner or software outcome.
+Last updated: 24 December 2026. This is the only progress record. A document marked “drafted” is not a completed learner or software outcome.
 
 ## Current state
 
-**Phase 2 (Laravel foundation) is in progress; its gate is not met.** The application runs locally with accounts and a basic layout. It has no curriculum tables, lessons, or study plan yet. The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has 60 first-slice acceptance examples (55 reviewed by the maintainer; five added and one changed since), eighteen accepted first-slice decisions (ADR-012 to ADR-029), and accepted UX flows, server actions, and database design. No full course or graduation assessment exists.
+**Phase 2 (Laravel foundation) is built and its tests pass; the gate closes when the maintainer accepts it.** The application runs locally with accounts, a basic layout, and all first-slice database tables with their safety rules. No screen uses the lesson or progress tables yet, no lessons are imported, and there is no study plan screen. The M01/P01 pilot is internally checked and its first n8n segment ran locally, but has not been learner-tested. Phase 1 has 60 first-slice acceptance examples (55 reviewed by the maintainer; five added and one changed since), eighteen accepted first-slice decisions (ADR-012 to ADR-029), and accepted UX flows, server actions, and database design. No full course or graduation assessment exists.
 
 | Work | State | Evidence or blocker |
 | --- | --- | --- |
@@ -16,16 +16,16 @@ Last updated: 18 December 2026. This is the only progress record. A document mar
 | Assessment acceptance and public answer-key rules | Decided for first slice | Open-book formative checks; distinct self-check, automated validation, and human-review authority in [DECISIONS.md](DECISIONS.md). Full graduation formula remains unverified. |
 | P08/P09 exact no-cost recipes | Open for Phase 5 batch | Provider limits are recorded in [RESOURCES.md](RESOURCES.md); connectors and usage budgets unproven |
 | Curriculum correction/version contract | Decided for first slice | Enrollment pin and immutable published scoring content in [DECISIONS.md](DECISIONS.md); exact ERD is Phase 1 work |
-| Local/reachable deployment profiles | Local pilot defined; hosted profile later | Official local n8n route and Node support in [ARCHITECTURE.md](ARCHITECTURE.md); machine minimum needs Phase 4 measurement, reachable HTTPS deployment is later work |
+| Local/reachable deployment profiles | Local pilot defined; public launch planned, host not chosen | Official local n8n route and Node support in [ARCHITECTURE.md](ARCHITECTURE.md); machine minimum needs Phase 4 measurement. The website is to be published once finished (ADR-032); [launch requirements](PLAN.md#public-launch) are not started and nothing is deployed |
 | Phase 1 first-slice acceptance examples | Reviewed by the maintainer except six added or changed by ADR-025 to ADR-028; not implemented or tested | [60 examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft) and the decisions in [DECISIONS.md](DECISIONS.md) (ADR-012 to ADR-029) |
 | Phase 1 UX flows and responsive states | Accepted by the maintainer with three additions (ADR-027), from a summary rather than a screen-by-screen walk-through; six UX questions decided (ADR-017 to ADR-022, with UQ-2 changed by ADR-025 and ADR-026) | [UX.md](UX.md): 20 screens, 10 flows, responsive and accessibility requirements; text wireframes only, no visual design, nothing built or learner-tested. `scripts/verify_phase0.py` checks that it accounts for all 60 acceptance examples and that its IDs are consistent; that is a consistency check, not a design review |
-| Phase 1 backend actions/authorization, ERD | Accepted by the maintainer (ADR-029) | [BACKEND.md](BACKEND.md) and [DATA-MODEL.md](DATA-MODEL.md); only the accounts part is built |
+| Phase 1 backend actions/authorization, ERD | Accepted by the maintainer (ADR-029) | [BACKEND.md](BACKEND.md) and [DATA-MODEL.md](DATA-MODEL.md); the accounts part and all tables are built, the other actions are not |
 | Phase 2 application: accounts, permissions, layout | Built and tested locally | Register, sign in and out, change name and password, the admin ability, `user:make-admin`, `user:reset-password`, header and navigation, error pages; 19 tests ([evidence](#phase-2-evidence-first-part)) |
-| Phase 2 content, enrollment, and evidence tables | Not started | The other tables in [DATA-MODEL.md](DATA-MODEL.md), their ownership tests, seed fixtures, and `user:delete` (ADR-028) |
+| Phase 2 content, enrollment, and evidence tables | Built and tested locally | The tables in [DATA-MODEL.md](DATA-MODEL.md), models, the published-content guard, owner-only policies, `user:delete`, and made-up sample data (`SampleCurriculumSeeder`). On a fresh copy, PHP 8.5.4 and MySQL 8.4.13: `php artisan test` 64 passed (156 assertions); all migrations undone and redone on the test database. No learner screens use these tables yet, so ownership is tested through test-only routes. The guard covers writes through the models only; a raw database query would bypass it |
 
 ## Next task
 
-Finish Phase 2: the first-slice migrations from [DATA-MODEL.md](DATA-MODEL.md), policies and ownership tests for them, seed fixtures, and `user:delete`. The start page is a placeholder until the program catalog (SC-G1) in Phase 3. Write the five self-check explanations before Phase 4. A learner trial follows the usable slice in Phase 4.
+Start Phase 3 (the learning loop): first finish the M01 content the importer needs (access labels, split-out checklist items, section headings; see [the list](UX.md#content-these-screens-need)) and convert it to the content files in [DATA-MODEL.md](DATA-MODEL.md), then build `content:import` and `content:publish`, the catalog, enrollment, the lesson view, completion, and the study plan. The start page is a placeholder until the program catalog (SC-G1). Write the five self-check explanations before Phase 4. A learner trial follows the usable slice in Phase 4.
 
 ## Phase 2 evidence (first part)
 
@@ -74,5 +74,7 @@ Checks were run by the project authoring agent on 18 December 2026. The n8n test
 | 2026-12-18 | Maintainer accepted the server and database design (ADR-029), closing the Phase 1 gate | Accepted as a whole after a summary; the five added and one changed acceptance examples and the two design documents were not walked through one by one. Phase 2 is next |
 | 2026-12-18 | Maintainer chose the TALL stack with PHP 8.4, MySQL 8.4, Fortify, and Pest (ADR-030) | Recorded; nothing is installed |
 | 2026-12-18 | Moved development to Ubuntu on WSL 2 with PHP 8.5 (ADR-031), created the Laravel application, and built accounts, the admin ability, two console commands, and the responsive layout. `scripts/verify_phase0.py` now skips installed packages when it checks links | 19 tests pass locally and on a fresh copy. Phase 2 continues with the remaining tables |
+| 2026-12-18 | Built all first-slice tables, their models, the published-content guard (AC-E4, model part), owner-only policies (AC-A3), `user:delete` (AC-A9), and a made-up sample curriculum for tests | 64 tests pass; migrations undone and redone. Phase 2 is ready for the maintainer's acceptance; Phase 3 is next |
+| 2026-12-24 | Maintainer plans to publish the website on the internet once it is finished (ADR-032) | Recorded in DECISIONS and PLAN with the launch requirements; no host chosen, nothing built or deployed for it |
 
 Update this file with the deliverable, evidence link or test result, remaining blocker, and next gate whenever verified work changes state. Record accepted choices in [DECISIONS.md](DECISIONS.md), not here.

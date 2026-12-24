@@ -1,6 +1,89 @@
 <?php
 
+use App\Models\Enrollment;
+use App\Models\Project;
+use App\Models\User;
+use Database\Seeders\SampleCurriculumSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class)->in('Feature');
+
+/**
+ * Gives a learner one of every kind of record, on the sample curriculum.
+ */
+function enrollWithHistory(User $user): Enrollment
+{
+    test()->seed(SampleCurriculumSeeder::class);
+
+    $project = Project::where('key', 'P01')->sole();
+    $version = $project->version;
+    $lessons = $version->courses->first()->modules->first()->lessons;
+    [$first, $second] = [$lessons[0], $lessons[1]];
+
+    $enrollment = $user->enrollments()->create([
+        'program_id' => $version->program_id,
+        'curriculum_version_id' => $version->id,
+        'enrolled_at' => now(),
+    ]);
+
+    $enrollment->studyPlans()->create(['number' => 1, 'start_date' => '2027-01-04', 'weekdays' => [1, 3, 5]])
+        ->sessions()->create(['lesson_id' => $first->id, 'planned_date' => '2027-01-04']);
+
+    $enrollment->completions()->create([
+        'activity_id' => $first->activities()->sole()->id,
+        'completed_at' => now(),
+        'review_answer' => 'A synthetic answer.',
+        'confirmed_checklist' => ['evidence'],
+    ]);
+
+    $enrollment->submissionDrafts()->create(['project_id' => $project->id, 'rows' => []]);
+
+    $enrollment->submissions()->create([
+        'project_id' => $project->id,
+        'revision' => 1,
+        'method' => 'tool',
+        'rows' => [['case_key' => 'C01', 'status' => 'ready_for_next_check']],
+        'content_hash' => hash('sha256', 'revision 1'),
+        'submitted_at' => now(),
+    ])->checks()->create([
+        'case_key' => 'C01',
+        'expected_status' => 'ready_for_next_check',
+        'reported_status' => 'ready_for_next_check',
+        'matches' => true,
+    ]);
+
+    $enrollment->criterionSelfChecks()->create([
+        'project_criterion_id' => $project->criteria()->where('key', 'brief')->sole()->id,
+        'checked' => true,
+    ]);
+
+    $enrollment->selfCheckAttempts()->create([
+        'lesson_id' => $second->id,
+        'number' => 1,
+        'answers' => ['A synthetic answer.'],
+        'form_token' => 'token-1',
+        'submitted_at' => now(),
+    ])->marks()->create([
+        'self_check_prompt_id' => $second->selfCheckPrompts()->sole()->id,
+        'mark' => 'covered',
+    ]);
+
+    return $enrollment;
+}
+
+/**
+ * Row counts of every learner table, to show what was and was not removed.
+ *
+ * @return array<string, int>
+ */
+function learnerRowCounts(): array
+{
+    $tables = [
+        'enrollments', 'study_plans', 'planned_sessions', 'activity_completions', 'submission_drafts',
+        'submissions', 'submission_checks', 'criterion_self_checks', 'self_check_attempts', 'self_check_marks',
+    ];
+
+    return collect($tables)->mapWithKeys(fn (string $table) => [$table => DB::table($table)->count()])->all();
+}

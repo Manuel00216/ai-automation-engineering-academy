@@ -1,6 +1,6 @@
 # First-slice database and content design
 
-**State: accepted by the maintainer on 18 December 2026 (ADR-029); only the `users` table has a migration.** Drafted 18 December 2026 (Phase 1). It serves the actions in [BACKEND.md](BACKEND.md). Package versions are pinned by the lock files (ADR-030, ADR-031).
+**State: accepted by the maintainer on 18 December 2026 (ADR-029); every table below has a migration, models, and tests (Phase 2).** Drafted 18 December 2026 (Phase 1). It serves the actions in [BACKEND.md](BACKEND.md). Package versions are pinned by the lock files (ADR-030, ADR-031).
 
 ## Conventions
 
@@ -8,6 +8,7 @@
 - Timestamps are UTC. Calendar dates (start date, planned date) are `DATE` values in the app time zone (ADR-023).
 - Content has stable text keys such as `M01-S01`, unique inside its version.
 - Every relationship has a foreign key.
+- Content tables, drafts, and self-marks also carry Laravel's `created_at` and `updated_at`. The model for `resources` is `LearningResource`, because `Resource` is a reserved word in PHP.
 
 ## Overview
 
