@@ -1,29 +1,41 @@
+@php($version = auth()->user()->enrollments()->first()?->version)
+
 <x-layouts.app title="Profile">
-    <h1 class="text-2xl font-bold">Profile</h1>
+    <h1 class="text-3xl font-extrabold">Profile</h1>
 
     <div role="status" class="mt-4">
         @if (session('status') === 'name-updated')
-            <p class="rounded-md border border-green-700 bg-green-50 px-3 py-2">Name saved.</p>
+            <p class="rounded-xl border border-green-700 bg-green-50 px-4 py-3">Name saved.</p>
         @elseif (session('status') === 'password-updated')
-            <p class="rounded-md border border-green-700 bg-green-50 px-3 py-2">Password changed. Other sessions were signed out.</p>
+            <p class="rounded-xl border border-green-700 bg-green-50 px-4 py-3">Password changed. Other sessions were signed out.</p>
         @endif
     </div>
 
-    <dl class="mt-4">
-        <dt class="font-medium">Email</dt>
-        <dd class="break-all">{{ auth()->user()->email }}</dd>
-        <dd class="text-sm text-slate-600">The email cannot be changed.</dd>
-    </dl>
-
-    <section class="mt-8" aria-labelledby="name-heading">
-        <h2 id="name-heading" class="mb-3 text-lg font-semibold">Display name</h2>
-        <livewire:profile.update-name />
+    <section class="mt-6 rounded-[20px] border border-line bg-white p-5 sm:p-7" aria-labelledby="plan-heading">
+        <h2 id="plan-heading" class="text-[22px] font-extrabold">Study plan</h2>
+        <livewire:profile.edit-study-plan />
     </section>
 
-    <section class="mt-8" aria-labelledby="password-heading">
-        <h2 id="password-heading" class="mb-3 text-lg font-semibold">Password</h2>
+    <section class="mt-5 rounded-[20px] border border-line bg-white p-5 sm:p-7" aria-labelledby="account-heading">
+        <h2 id="account-heading" class="text-[22px] font-extrabold">Account</h2>
 
-        <form method="POST" action="{{ route('user-password.update') }}" class="space-y-4">
+        <dl class="mt-4 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-6 gap-y-2">
+            <dt class="text-muted">Email</dt>
+            <dd class="break-all font-bold">{{ auth()->user()->email }}</dd>
+            @if ($version)
+                <dt class="text-muted">Lessons</dt>
+                <dd class="font-bold">Version {{ $version->number }}</dd>
+            @endif
+        </dl>
+        <p class="mt-1 text-sm text-muted">The email cannot be changed.</p>
+
+        <div class="mt-7">
+            <livewire:profile.update-name />
+        </div>
+
+        <h3 id="password-heading" class="mb-3 mt-7 text-lg font-extrabold">Password</h3>
+
+        <form method="POST" action="{{ route('user-password.update') }}" class="space-y-4" aria-labelledby="password-heading">
             @csrf
             @method('PUT')
 

@@ -44,6 +44,16 @@ class CurriculumVersion extends Model
         return $this->state === self::PUBLISHED;
     }
 
+    /** The version a new learner starts on. */
+    public static function latestPublished(): ?self
+    {
+        return self::query()
+            ->where('state', self::PUBLISHED)
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->first();
+    }
+
     public function program(): BelongsTo
     {
         return $this->belongsTo(Program::class);
