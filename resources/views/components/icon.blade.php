@@ -6,6 +6,7 @@
         'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
         'home' => '<path d="M4 11l8-7 8 7M6 10v10h12V10"/>',
         'arrow' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+        'path' => '<circle cx="7" cy="6" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 6h5a3 3 0 0 1 3 3v7M7 8v10"/>',
         'check' => '<path d="M4 13l5 5L20 7"/>',
         'chevron' => '<path d="M5 9l7 7 7-7"/>',
         'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>',

@@ -1,7 +1,6 @@
 <?php
 
 use App\Actions\Learning\ChangeStudyPlan;
-use App\Actions\Learning\Enroll;
 use App\Learning\Sessions;
 use App\Learning\StudyCalendar;
 use App\Livewire\Enrollment\ChooseStudyDays;
@@ -33,24 +32,6 @@ function datesByCode(Enrollment $enrollment): array
     return Sessions::of($enrollment->version)
         ->mapWithKeys(fn ($lesson) => [Str::afterLast($lesson->key, '-') => $dates[$lesson->id]])
         ->all();
-}
-
-/** Marks the first sessions of an enrollment as completed. */
-function completeSessions(Enrollment $enrollment, int $count): void
-{
-    foreach (Sessions::of($enrollment->version)->take($count) as $lesson) {
-        $enrollment->completions()->create([
-            'activity_id' => $lesson->activities()->sole()->id,
-            'completed_at' => now(),
-            'review_answer' => 'A synthetic answer.',
-            'confirmed_checklist' => ['evidence'],
-        ]);
-    }
-}
-
-function enroll(User $user, string $start = '2027-01-04', array $weekdays = [1, 3, 5]): Enrollment
-{
-    return app(Enroll::class)->handle($user, $start, $weekdays);
 }
 
 it('pins the published version and plans one study day for each session (AC-E1)', function () {
@@ -276,7 +257,8 @@ it('sends a learner to choose study days until they are enrolled', function () {
     enroll($this->learner);
 
     $this->get('/enroll')->assertRedirect('/home');
-    $this->get('/home')->assertOk()->assertSee('Your next session, S01, is planned for Mon 4 Jan 2027.');
+    $this->get('/home')->assertOk()
+        ->assertSeeInOrder(['Your next session, planned for today', 'S01: What an automation engineer does']);
     $this->get('/profile')->assertOk()->assertSee('Version 1.0');
 });
 

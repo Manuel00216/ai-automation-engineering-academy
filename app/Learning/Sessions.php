@@ -2,6 +2,7 @@
 
 namespace App\Learning;
 
+use App\Models\Activity;
 use App\Models\CurriculumVersion;
 use App\Models\Enrollment;
 use App\Models\Lesson;
@@ -9,6 +10,7 @@ use App\Models\PlannedSession;
 use App\Models\StudyPlan;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 /** The sessions of a version, and what an enrollment has done with them. */
 class Sessions
@@ -40,6 +42,59 @@ class Sessions
                 ->whereNotIn('id', $done))
             ->pluck('lessons.id')
             ->all();
+    }
+
+    /**
+     * The day each completed session was finished, in the study time zone
+     * (AC-M7).
+     *
+     * @return array<int, string> Lesson id to date.
+     */
+    public static function completionDates(Enrollment $enrollment): array
+    {
+        return $enrollment->completions()
+            ->join('activities', 'activities.id', '=', 'activity_completions.activity_id')
+            ->where('activities.required', true)
+            ->whereIn('activities.lesson_id', self::completed($enrollment))
+            ->get(['activities.lesson_id', 'activity_completions.completed_at'])
+            ->groupBy('lesson_id')
+            // A session with more than one activity is finished with its last one.
+            ->map(fn (Collection $done) => $done->max('completed_at')
+                ->setTimezone(config('app.study_timezone'))
+                ->toDateString())
+            ->all();
+    }
+
+    /**
+     * How many of these sessions have a required activity. Optional ones never
+     * count towards progress (AC-M3).
+     *
+     * @param  Collection<int, Lesson>  $lessons
+     */
+    public static function requiredCount(Collection $lessons): int
+    {
+        return Activity::query()
+            ->where('required', true)
+            ->whereIn('lesson_id', $lessons->pluck('id'))
+            ->distinct()
+            ->count('lesson_id');
+    }
+
+    /** "S04" for the key M01-S04. */
+    public static function code(Lesson $lesson): string
+    {
+        return Str::afterLast($lesson->key, '-');
+    }
+
+    /** How long a session takes, such as "2 to 2.5 hours". */
+    public static function length(int $min, int $max): string
+    {
+        $inHours = $min >= 60 && $min % 30 === 0 && $max % 30 === 0;
+
+        $amount = fn (int $minutes) => $inHours ? (string) ($minutes / 60) : (string) $minutes;
+        $range = $min === $max ? $amount($min) : "{$amount($min)} to {$amount($max)}";
+
+        return $range.' '.($inHours ? ($range === '1' ? 'hour' : 'hours') : 'minutes');
     }
 
     /**
