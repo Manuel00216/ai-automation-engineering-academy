@@ -11,6 +11,18 @@ use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
  */
 class LessonText
 {
+    /**
+     * The addresses a section links to, in the order they appear.
+     *
+     * @return list<string>
+     */
+    public static function links(string $markdown): array
+    {
+        preg_match_all('#\]\(\s*(https?://[^)\s]+)#', $markdown, $matches);
+
+        return $matches[1];
+    }
+
     public static function html(string $markdown): string
     {
         $html = Str::markdown($markdown, [

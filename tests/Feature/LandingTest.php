@@ -11,6 +11,14 @@ it('shows a visitor the course and that it is not open yet', function () {
         ->assertSee(route('login'));
 });
 
+it('links to the module page once a version is published', function () {
+    $this->get('/')->assertOk()->assertDontSee(route('module', 'm01'));
+
+    publishModuleOne();
+
+    $this->get('/')->assertOk()->assertSee('See the sessions of Module 1')->assertSee(route('module', 'm01'));
+});
+
 it('offers a signed-in learner Home instead of registration', function () {
     $this->actingAs(User::factory()->create())->get('/')
         ->assertOk()

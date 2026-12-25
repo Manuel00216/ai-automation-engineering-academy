@@ -54,6 +54,15 @@ class CurriculumVersion extends Model
             ->first();
     }
 
+    /** The module with this key, such as "M01", if this version has one. */
+    public function findModule(string $key): ?Module
+    {
+        return Module::query()
+            ->where('key', $key)
+            ->whereRelation('course', 'curriculum_version_id', $this->getKey())
+            ->first();
+    }
+
     public function program(): BelongsTo
     {
         return $this->belongsTo(Program::class);
