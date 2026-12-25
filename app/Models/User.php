@@ -37,4 +37,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Enrollment::class);
     }
+
+    /**
+     * Names this account in what the browser keeps for it, such as a draft, so
+     * that two learners on one computer never share a name. The creation time
+     * keeps a reused id apart.
+     */
+    public function browserKey(): string
+    {
+        return $this->getKey().'-'.$this->created_at?->getTimestamp();
+    }
 }

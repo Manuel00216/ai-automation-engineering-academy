@@ -25,6 +25,12 @@ class Sessions
         return self::inPathOrder($version)->get();
     }
 
+    /** The session with this key, such as "M01-S04", if the version has one. */
+    public static function find(CurriculumVersion $version, string $key): ?Lesson
+    {
+        return self::inPathOrder($version)->where('lessons.key', $key)->first();
+    }
+
     /**
      * A session is completed when none of its required activities is left
      * (ADR-015: today each session has one).

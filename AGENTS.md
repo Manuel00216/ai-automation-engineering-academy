@@ -4,7 +4,7 @@ Read this file, then `README.md`, `docs/STATUS.md`, `docs/PLAN.md`, and `docs/DE
 
 ## Project state
 
-Phase 2 (Laravel foundation) is accepted (ADR-033); Phase 3 (the learning loop) has started. There is a Laravel application with accounts, a basic layout, and the first-slice database tables; the Module 1 lessons are files in `content/m01/` with import and publish commands but are not published, and the rest of the lessons are not written. A learner can choose study days, change the study plan, and see progress and the seven sessions on Home and Learn; no page shows a lesson or completes a session yet. Run and test steps are in `README.md`. Do not describe planned features as shipped. Update `docs/STATUS.md` when a verified deliverable or gate changes state.
+Phase 2 (Laravel foundation) is accepted (ADR-033); Phase 3 (the learning loop) has started. There is a Laravel application with accounts, a basic layout, and the first-slice database tables; the Module 1 lessons are files in `content/m01/` with import and publish commands but are not published, and the rest of the lessons are not written. A learner can choose study days, change the study plan, and see progress and the seven sessions on Home and Learn; a session page shows each lesson and records one completion. Run and test steps are in `README.md`. Do not describe planned features as shipped. Update `docs/STATUS.md` when a verified deliverable or gate changes state.
 
 ## Sources of truth
 

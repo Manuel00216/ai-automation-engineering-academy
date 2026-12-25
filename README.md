@@ -2,7 +2,7 @@
 
 An open, project-based learning program planned for aspiring AI automation engineers: 90 study sessions, 16 modules, ten required projects, and five optional projects across n8n, Make, and Zapier. The target is portfolio-ready junior competency, without a guarantee of employment or expert mastery.
 
-**Current state:** Phase 2 (Laravel foundation) is accepted and Phase 3 (the learning loop) has started, with the [M01 lesson files](content/m01/) and the [P01 brief](content/pilot/P01.md). The app runs locally with accounts, a basic layout, and the database tables. No screen shows lessons yet, and the full course is not written. See [project status](docs/STATUS.md) for verified progress and the next task.
+**Current state:** Phase 2 (Laravel foundation) is accepted and Phase 3 (the learning loop) has started, with the [M01 lesson files](content/m01/) and the [P01 brief](content/pilot/P01.md). The app runs locally: a learner can register, choose study days, read a Module 1 lesson, and complete it. The lessons are not published yet, and the full course is not written. See [project status](docs/STATUS.md) for verified progress and the next task.
 
 ## Project documents
 

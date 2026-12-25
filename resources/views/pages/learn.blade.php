@@ -16,8 +16,6 @@
         <x-progress-bar :done="$progress->done" :total="$progress->total" class="max-w-105 flex-[1_1_260px]" />
         <p>{{ $progress->done }} of {{ $progress->total }} required sessions completed ({{ $progress->percent() }}%). <strong>{{ Schedule::label($progress->difference) }}.</strong></p>
     </div>
-    <p class="mt-3 text-sm text-muted">You cannot open a session yet. The session page is not built.</p>
-
     {{-- One ordered list with state words, drawn as a path (AC-X3, ADR-035). --}}
     <ol class="mt-7">
         @foreach ($sessions as $session)
@@ -81,6 +79,20 @@
                         </div>
                         <h2 @class(['mt-1.5 font-extrabold leading-snug', 'text-2xl' => $next, 'text-[19px]' => ! $next])>{{ $session['title'] }}</h2>
                         <p class="mt-1 text-muted">{{ implode(' ', $facts) }}</p>
+
+                        @php($url = route('session', strtolower($session['key'])))
+
+                        @if ($next)
+                            <a href="{{ $url }}" class="btn mt-3">Continue<span class="sr-only"> {{ $session['code'] }}</span></a>
+                        @else
+                            <a href="{{ $url }}" class="inline-flex min-h-11 items-center font-bold text-brand underline">
+                                @if ($completed)
+                                    Read<span class="sr-only"> {{ $session['code'] }}</span>&nbsp;again
+                                @else
+                                    Open<span class="sr-only"> {{ $session['code'] }}</span>
+                                @endif
+                            </a>
+                        @endif
                     </div>
 
                     @if ($next)

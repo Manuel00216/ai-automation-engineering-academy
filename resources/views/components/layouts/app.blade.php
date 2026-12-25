@@ -34,7 +34,8 @@
                     </button>
                     <div id="account-menu" x-cloak x-show="open" @click.outside="open = false" class="absolute right-0 z-10 mt-1 w-48 rounded-md border border-slate-200 bg-white p-1 shadow-lg">
                         <a href="{{ route('profile') }}" class="flex min-h-11 items-center rounded px-3 hover:bg-slate-100">Profile</a>
-                        <form method="POST" action="{{ route('logout') }}">
+                        {{-- data-sign-out: the browser removes this learner's drafts (resources/js/session.js). --}}
+                        <form method="POST" action="{{ route('logout') }}" data-sign-out="{{ auth()->user()->browserKey() }}">
                             @csrf
                             <button type="submit" class="flex min-h-11 w-full items-center rounded px-3 text-left hover:bg-slate-100">Sign out</button>
                         </form>
