@@ -1,6 +1,6 @@
 # First-slice server actions and permissions
 
-**State: accepted by the maintainer on 18 December 2026 (ADR-029); only the account actions, the three user commands (`make-admin`, `reset-password`, `delete`), the two content commands (`content:import`, `content:publish`), and the study plan actions (`Enroll`, `ChangeStudyPlan`) are implemented (see [STATUS.md](STATUS.md)).** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). It follows [UX.md](UX.md), the [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft), and the decisions in [DECISIONS.md](DECISIONS.md). Tables are in [DATA-MODEL.md](DATA-MODEL.md).
+**State: accepted by the maintainer on 18 December 2026 (ADR-029); only the account actions, the three user commands (`make-admin`, `reset-password`, `delete`), the two content commands (`content:import`, `content:publish`), the study plan actions (`Enroll`, `ChangeStudyPlan`), and `CompleteActivity` are implemented (see [STATUS.md](STATUS.md)).** Drafted 18 December 2026 for the M01 pilot and the P01 first segment only (Phase 1). It follows [UX.md](UX.md), the [acceptance examples](QUALITY.md#first-slice-acceptance-examples-phase-1-draft), and the decisions in [DECISIONS.md](DECISIONS.md). Tables are in [DATA-MODEL.md](DATA-MODEL.md).
 
 ## Ground rules
 

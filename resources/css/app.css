@@ -61,6 +61,29 @@
     display: none !important;
 }
 
+/* Lesson text comes from Markdown, so its elements have no classes of their own. */
+@layer components {
+    .lesson {
+        overflow-wrap: break-word;
+
+        & > * + * { margin-top: --spacing(3.5); }
+        & h3 { font-size: 1.125rem; font-weight: 800; }
+        & ul { list-style: disc; padding-left: --spacing(6); }
+        & ol { list-style: decimal; padding-left: --spacing(6); }
+        & li + li { margin-top: --spacing(1); }
+        & a { color: var(--color-brand); font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
+        & code { border-radius: 6px; background-color: var(--color-tint); padding: 0.1em 0.35em; font-size: 0.9em; overflow-wrap: anywhere; }
+        & pre { overflow-x: auto; border-radius: 12px; background-color: var(--color-tint); padding: --spacing(4); }
+        & pre code { padding: 0; overflow-wrap: normal; }
+
+        /* A wide table scrolls inside its box, so codes such as SKU-100 stay on one line. */
+        & .lesson-table { overflow-x: auto; border: 1px solid var(--color-line); border-radius: 12px; background-color: var(--color-white); }
+        & table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        & th, & td { border-top: 1px solid var(--color-line); padding: --spacing(2) --spacing(3); text-align: left; vertical-align: top; white-space: nowrap; }
+        & th { border-top: 0; background-color: var(--color-tint); font-weight: 700; }
+    }
+}
+
 /* Edge draws its own eye in password fields; the app has its own button. */
 input::-ms-reveal {
     display: none;

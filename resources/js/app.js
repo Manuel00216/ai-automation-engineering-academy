@@ -1,4 +1,7 @@
-// Alpine comes with Livewire. This file only adds the start page's demo.
+// Alpine comes with Livewire. This file adds the start page's demo and, from
+// session.js, what the session page keeps in the browser.
+
+import './session';
 
 document.addEventListener('alpine:init', () => {
     window.Alpine.data('workflowDemo', () => ({

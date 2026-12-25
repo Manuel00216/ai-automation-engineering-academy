@@ -12,6 +12,9 @@ class Activity extends Model
 {
     use FrozenOncePublished;
 
+    /** The kind of activity that asks how the session went. */
+    public const SETUP_CHOICE = 'setup_choice';
+
     protected function casts(): array
     {
         return ['required' => 'boolean', 'checklist' => 'array'];

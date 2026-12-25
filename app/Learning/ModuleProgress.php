@@ -20,7 +20,7 @@ class ModuleProgress
     public const NOT_STARTED = 'not-started';
 
     /**
-     * @param  list<array{id: int, code: string, title: string, outcome: string, length: string, state: string, planned: ?string, completed: ?string}>  $sessions  In path order. Dates are Y-m-d.
+     * @param  list<array{id: int, key: string, code: string, title: string, outcome: string, length: string, state: string, planned: ?string, completed: ?string}>  $sessions  In path order. Dates are Y-m-d.
      * @param  int  $done  Required sessions completed.
      * @param  int  $total  Required sessions in the pinned version.
      * @param  int  $difference  See Schedule::difference().
@@ -47,6 +47,7 @@ class ModuleProgress
 
         $sessions = $lessons->map(fn (Lesson $lesson) => [
             'id' => $lesson->id,
+            'key' => $lesson->key,
             'code' => Sessions::code($lesson),
             'title' => $lesson->title,
             'outcome' => $lesson->outcome,
@@ -83,7 +84,7 @@ class ModuleProgress
     /**
      * The first session not completed yet, or null when all are done.
      *
-     * @return array{id: int, code: string, title: string, outcome: string, length: string, state: string, planned: ?string, completed: ?string}|null
+     * @return array{id: int, key: string, code: string, title: string, outcome: string, length: string, state: string, planned: ?string, completed: ?string}|null
      */
     public function next(): ?array
     {
@@ -93,7 +94,7 @@ class ModuleProgress
     /**
      * The sessions after the next one that are still to do.
      *
-     * @return list<array{id: int, code: string, title: string, outcome: string, length: string, state: string, planned: ?string, completed: ?string}>
+     * @return list<array{id: int, key: string, code: string, title: string, outcome: string, length: string, state: string, planned: ?string, completed: ?string}>
      */
     public function comingUp(int $limit = 3): array
     {
@@ -103,7 +104,7 @@ class ModuleProgress
     /**
      * The first session not completed whose planned date has passed.
      *
-     * @return array{id: int, code: string, title: string, outcome: string, length: string, state: string, planned: ?string, completed: ?string}|null
+     * @return array{id: int, key: string, code: string, title: string, outcome: string, length: string, state: string, planned: ?string, completed: ?string}|null
      */
     public function overdue(): ?array
     {

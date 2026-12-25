@@ -33,7 +33,10 @@
                 <h2 id="next-heading" class="mt-2 text-[28px] font-extrabold leading-tight">{{ $next['code'] }}: {{ $next['title'] }}</h2>
                 <p class="mt-3 max-w-[46ch] text-[#e6e3ff]">{{ $next['outcome'] }}</p>
                 <p class="mt-1 text-[#e6e3ff]">About {{ $next['length'] }}</p>
-                <p class="mt-5 text-sm text-[#e6e3ff]">You cannot open a session yet. The session page is not built.</p>
+                <a href="{{ route('session', strtolower($next['key'])) }}" class="btn mt-5 min-h-12 bg-sun px-7 text-ink">
+                    Continue<span class="sr-only"> {{ $next['code'] }}</span>
+                    <x-icon name="arrow" size="20" stroke="2.5" />
+                </a>
             </div>
             <div class="grid size-44 flex-none place-items-center self-center rounded-full bg-[#d9d5ff]" aria-hidden="true">
                 <x-nodi class="h-auto w-27" />
