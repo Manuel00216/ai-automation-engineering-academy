@@ -17,10 +17,12 @@
                     <h2 class="mt-7 text-lg font-extrabold">Your sessions</h2>
                     <x-session-dates :sessions="$sessions" class="mt-2.5" />
 
-                    <button type="submit" class="btn mt-6 min-h-12" wire:loading.attr="disabled" wire:target="save">
+                    <button type="submit" class="btn mt-6 min-h-12">
                         Start Module {{ $module->position }}
                     </button>
                 @endif
+
+                <x-save-trouble />
             </form>
 
             <p class="mt-4 text-sm text-muted">You will study curriculum version {{ $version->number }}. If the lessons change later, yours stay the same.</p>

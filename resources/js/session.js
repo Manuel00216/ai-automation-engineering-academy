@@ -2,6 +2,8 @@
 // no answer, and the part of the lesson the learner stopped at. What is kept
 // here stays in this browser, under the account's own name (ADR-035).
 
+import { watchSaves } from './saves';
+
 const read = (key) => {
     try {
         return JSON.parse(localStorage.getItem(key));
@@ -44,30 +46,8 @@ document.addEventListener('alpine:init', () => {
         trouble: '', // '', 'offline', 'signed-out' or 'failed'
 
         init() {
-            this.stopWatching = this.$wire.$interceptRequest(({ request, onSend, onFailure, onError, onRedirect }) => {
-                onSend(() => {
-                    this.trouble = '';
-                });
-
-                // The request did not arrive, or no answer came back.
-                onFailure(() => {
-                    this.trouble = 'offline';
-                });
-
-                // Left alone, Livewire offers to reload the page, which would lose the text.
-                onError(({ response, preventDefault }) => {
-                    preventDefault();
-                    this.trouble = [401, 403, 419].includes(response.status) ? 'signed-out' : 'failed';
-                });
-
-                // An ended sign-in is answered with the sign-in page, and Livewire would go there.
-                onRedirect(({ url, preventDefault }) => {
-                    if (new URL(url, window.location.href).pathname !== signInPath) return;
-
-                    preventDefault();
-                    request.cancel();
-                    this.trouble = 'signed-out';
-                });
+            this.stopWatching = watchSaves(this.$wire, signInPath, (trouble) => {
+                this.trouble = trouble;
             });
 
             this.onStorage = (event) => {

@@ -231,6 +231,19 @@ it('starts the change form from today when the plan started earlier', function (
         ->assertSet('weekdays', [1, 3, 5]);
 });
 
+// The browser moves the focus; this checks that the rule and both places it goes to are there.
+it('names where the keyboard goes when the change form opens and closes', function () {
+    enroll($this->learner);
+
+    Livewire::actingAs($this->learner)->test(EditStudyPlan::class)
+        ->assertSee("\$watch('\$wire.editing'", false)
+        ->assertSee('<button type="button" id="change-plan"', false)
+        ->call('edit')
+        ->assertSee('<input id="start-date"', false)
+        ->call('cancel')
+        ->assertSee('<button type="button" id="change-plan"', false);
+});
+
 it('never lets one learner change the plan of another (AC-M9)', function () {
     $mine = enroll($this->learner);
     $other = User::factory()->create();
