@@ -1,6 +1,8 @@
-// Alpine comes with Livewire. This file adds the start page's demo and, from
-// session.js, what the session page keeps in the browser.
+// Alpine comes with Livewire. This file adds the start page's demo, from
+// saves.js what to say after a save that got no answer, and from session.js
+// what the session page keeps in the browser.
 
+import './saves';
 import './session';
 
 document.addEventListener('alpine:init', () => {
