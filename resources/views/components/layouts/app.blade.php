@@ -1,16 +1,17 @@
-@props(['title', 'nav' => true])
+@props(['title', 'nav' => true, 'wide' => false])
 
 @php
-    // Projects and Resources join this list when their pages exist, so that no
-    // item opens an empty page (UX: shell and navigation).
+    // Projects joins this list when its page exists, so that no item opens an
+    // empty page (UX: shell and navigation).
     $items = [
         ['Home', 'home', 'home'],
         ['Learn', 'learn', 'path'],
+        ['Resources', 'resources', 'book'],
         ['Profile', 'profile', 'person'],
     ];
 
     // Choosing study days comes before the rest, so that page has no menu.
-    $sidebar = $nav && auth()->check();
+    $sidebar = $nav && ! $wide && auth()->check();
 @endphp
 
 <!DOCTYPE html>
@@ -50,7 +51,8 @@
         </div>
     </header>
 
-    <div @class(['mx-auto max-w-6xl px-4 py-6', 'md:flex md:gap-10' => $sidebar, 'pb-24 md:pb-6' => $sidebar])>
+    {{-- A wide page draws its own bands across the whole window. --}}
+    <div @class(['mx-auto max-w-6xl px-4 py-6' => ! $wide, 'md:flex md:gap-10' => $sidebar, 'pb-24 md:pb-6' => $sidebar])>
         @if ($sidebar)
             {{-- Sidebar on wide screens, bottom bar on narrow ones. --}}
             <nav aria-label="Main" class="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white md:static md:w-44 md:shrink-0 md:border-0 md:bg-transparent">
@@ -69,7 +71,7 @@
             </nav>
         @endif
 
-        <main id="main" tabindex="-1" @class(['w-full min-w-0', 'max-w-3xl' => $sidebar, 'mx-auto max-w-5xl' => ! $sidebar])>
+        <main id="main" tabindex="-1" @class(['w-full min-w-0', 'max-w-3xl' => $sidebar, 'mx-auto max-w-5xl' => ! $sidebar && ! $wide])>
             {{ $slot }}
         </main>
     </div>

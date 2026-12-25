@@ -6,6 +6,9 @@
         ['Chat', 'chat', 'text-pink-700', 'right-0 bottom-[15%]', '-3s'],
     ];
 
+    // Linked once there is a published module to show, so it never leads to an empty page.
+    $hasModule = \App\Models\CurriculumVersion::latestPublished()?->findModule('M01') !== null;
+
     $wires = [
         ['M62 108C110 110 110 170 160 190', '#4338CA'],
         ['M338 100C290 105 290 170 240 190', '#F59E0B'],
@@ -33,6 +36,10 @@
                 @endauth
                 <a href="#try" class="btn-quiet min-h-14 border-2 text-[17px]">Try the demo</a>
             </div>
+
+            @if ($hasModule)
+                <a href="{{ route('module', 'm01') }}" class="-my-2 inline-flex min-h-11 items-center gap-2 font-bold text-brand underline">See the sessions of Module 1<x-icon name="arrow" size="18" /></a>
+            @endif
 
             <ul class="flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] font-semibold">
                 @foreach (['No payment card', 'No paid trial', 'No AI subscription'] as $promise)

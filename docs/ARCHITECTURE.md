@@ -1,6 +1,6 @@
 # Proposed application architecture
 
-**State:** Phase 2 is built and accepted (ADR-033); Phase 3 has started. This document describes the target boundaries. Built so far: the accounts, the layout, all first-slice tables with their models and rules, the lesson import and publish commands, the study plan, and the Home, Learn, and session screens with completion. Not built: the public module page and Resources, the P01 submission and validator, the self-check, and the administrator screens. See [STATUS.md](STATUS.md).
+**State:** Phase 2 is built and accepted (ADR-033); Phase 3 has started. This document describes the target boundaries. Built so far: the accounts, the layout, all first-slice tables with their models and rules, the lesson import and publish commands, the study plan, the Home, Learn, and session screens with completion, and the public module page and Resources. Not built: the P01 submission and validator, the self-check, and the administrator screens. See [STATUS.md](STATUS.md).
 
 ## Core request path
 
