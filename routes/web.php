@@ -10,5 +10,6 @@ Route::middleware('auth')->group(function () {
     // The page itself sends an enrolled learner on to Home.
     Route::view('/enroll', 'pages.enroll')->name('enroll');
     Route::view('/home', 'pages.home')->middleware('enrolled')->name('home');
+    Route::view('/learn', 'pages.learn')->middleware('enrolled')->name('learn');
     Route::view('/profile', 'pages.profile')->name('profile');
 });

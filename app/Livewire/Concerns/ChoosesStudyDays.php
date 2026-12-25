@@ -2,11 +2,11 @@
 
 namespace App\Livewire\Concerns;
 
+use App\Learning\Sessions;
 use App\Learning\StudyCalendar;
 use App\Learning\StudyPlanInput;
 use App\Models\Lesson;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -46,7 +46,7 @@ trait ChoosesStudyDays
     protected function rows(Collection $lessons, array $dates, array $completed = []): array
     {
         return $lessons->values()->map(fn (Lesson $lesson) => [
-            'code' => Str::afterLast($lesson->key, '-'),
+            'code' => Sessions::code($lesson),
             'title' => $lesson->title,
             'date' => isset($dates[$lesson->id]) ? StudyCalendar::label($dates[$lesson->id]) : 'No date',
             'completed' => in_array($lesson->id, $completed),

@@ -57,6 +57,12 @@ class StudyCalendar
         return CarbonImmutable::parse($date, 'UTC')->format('D j M');
     }
 
+    /** "Monday 4 January 2027" */
+    public static function longLabel(string $date): string
+    {
+        return CarbonImmutable::parse($date, 'UTC')->format('l j F Y');
+    }
+
     /** "Mon 4 Jan 2027" */
     public static function fullLabel(string $date): string
     {

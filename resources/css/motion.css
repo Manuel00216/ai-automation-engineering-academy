@@ -1,4 +1,4 @@
-/* Movement on the landing and sign-in pages: the robot Nodi and the workflow drawings. */
+/* Movement: the robot Nodi and the workflow drawings. */
 
 .nd-float { animation: nd-float 3s ease-in-out infinite; }
 .nd-shadow { transform-box: fill-box; transform-origin: center; animation: nd-shadow 3s ease-in-out infinite; }
@@ -32,6 +32,9 @@
     .wire i { top: 0; left: -4px; margin: -6px 0 0; animation-name: travel-y; }
 }
 
+/* The dot that runs down the Learn path towards the next session. */
+.path-dot { animation: path-dot 1.8s linear infinite; }
+
 .lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .lift:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgb(30 27 75 / 0.1); }
 
@@ -55,6 +58,7 @@
 @keyframes nd-blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes travel-x { from { left: 0; } to { left: 100%; } }
 @keyframes travel-y { from { top: 0; } to { top: 100%; } }
+@keyframes path-dot { from { top: 0; } to { top: calc(100% - 12px); } }
 @keyframes glow { 0%, 22% { box-shadow: 0 0 0 5px #ffd84d; transform: translateY(-6px); } 26%, 100% { box-shadow: 0 0 0 0 #ffd84d; transform: none; } }
 @keyframes take-turns { 0% { opacity: 1; transform: translateY(10px); } 3%, 24.9% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; } }
 @keyframes pop-a { from { opacity: 0.15; transform: scale(0.94); } }
@@ -64,5 +68,5 @@
 @media (prefers-reduced-motion: reduce) {
     .cap { position: static; opacity: 1; }
     .say-first { opacity: 1; }
-    .wire i, .flow-run, .nd-ring { display: none; }
+    .wire i, .path-dot, .flow-run, .nd-ring { display: none; }
 }

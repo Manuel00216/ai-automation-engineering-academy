@@ -1,10 +1,11 @@
 @props(['title', 'nav' => true])
 
 @php
-    // Learn, Projects and Resources join this list when their pages exist,
-    // so that no item opens an empty page (UX: shell and navigation).
+    // Projects and Resources join this list when their pages exist, so that no
+    // item opens an empty page (UX: shell and navigation).
     $items = [
         ['Home', 'home', 'home'],
+        ['Learn', 'learn', 'path'],
         ['Profile', 'profile', 'person'],
     ];
 

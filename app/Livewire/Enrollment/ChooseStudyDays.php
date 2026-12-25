@@ -7,8 +7,6 @@ use App\Learning\Sessions;
 use App\Learning\StudyCalendar;
 use App\Livewire\Concerns\ChoosesStudyDays;
 use App\Models\CurriculumVersion;
-use App\Models\Lesson;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
@@ -56,25 +54,9 @@ class ChooseStudyDays extends Component
             'version' => $version,
             'module' => $lessons->first()->module,
             'count' => $lessons->count(),
-            'length' => $this->length($lessons),
+            'length' => Sessions::length($lessons->min('minutes_min'), $lessons->max('minutes_max')),
             'sessions' => $choice ? $this->preview($lessons, ...$choice) : [],
             'problem' => $problem,
         ]);
-    }
-
-    /**
-     * How long one session takes, such as "2 to 3 hours".
-     *
-     * @param  Collection<int, Lesson>  $lessons
-     */
-    private function length(Collection $lessons): string
-    {
-        [$min, $max] = [$lessons->min('minutes_min'), $lessons->max('minutes_max')];
-        $inHours = $min >= 60 && $min % 30 === 0 && $max % 30 === 0;
-
-        $amount = fn (int $minutes) => $inHours ? (string) ($minutes / 60) : (string) $minutes;
-        $range = $min === $max ? $amount($min) : "{$amount($min)} to {$amount($max)}";
-
-        return $range.' '.($inHours ? ($range === '1' ? 'hour' : 'hours') : 'minutes');
     }
 }

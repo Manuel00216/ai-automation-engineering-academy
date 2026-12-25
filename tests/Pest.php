@@ -2,10 +2,13 @@
 
 use App\Actions\Content\ImportContent;
 use App\Actions\Content\PublishVersion;
+use App\Actions\Learning\Enroll;
+use App\Learning\Sessions;
 use App\Models\CurriculumVersion;
 use App\Models\Enrollment;
 use App\Models\Project;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Database\Seeders\SampleCurriculumSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -100,6 +103,34 @@ function publishModuleOne(): CurriculumVersion
     app(PublishVersion::class)->handle($version);
 
     return $version->refresh();
+}
+
+/** Enrolls a learner on the latest published version. */
+function enroll(User $user, string $start = '2027-01-04', array $weekdays = [1, 3, 5]): Enrollment
+{
+    return app(Enroll::class)->handle($user, $start, $weekdays);
+}
+
+/** Marks the first sessions of an enrollment as completed. */
+function completeSessions(Enrollment $enrollment, int $count): void
+{
+    foreach (Sessions::of($enrollment->version)->take($count) as $lesson) {
+        completeSession($enrollment, Sessions::code($lesson));
+    }
+}
+
+/** Marks one session, such as "S02", as completed now or at the given moment. */
+function completeSession(Enrollment $enrollment, string $code, ?DateTimeInterface $at = null): void
+{
+    $lesson = Sessions::of($enrollment->version)->first(fn ($lesson) => Sessions::code($lesson) === $code);
+
+    $enrollment->completions()->create([
+        'activity_id' => $lesson->activities()->where('required', true)->sole()->id,
+        // Saved in UTC, as the app saves it.
+        'completed_at' => $at ? CarbonImmutable::instance($at)->utc() : now(),
+        'review_answer' => 'A synthetic answer.',
+        'confirmed_checklist' => ['evidence'],
+    ]);
 }
 
 /**
