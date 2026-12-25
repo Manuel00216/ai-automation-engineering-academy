@@ -19,6 +19,29 @@ it('links to the module page once a version is published', function () {
     $this->get('/')->assertOk()->assertSee('See the sessions of Module 1')->assertSee(route('module', 'm01'));
 });
 
+it('says Module 1 is open only once it is published', function (string $path) {
+    $this->get($path)->assertOk()
+        ->assertSee('Lessons are not open yet.')
+        ->assertDontSee('Module 1 is open.');
+
+    publishModuleOne();
+
+    $this->get($path)->assertOk()
+        ->assertSee('Module 1 is open.')
+        ->assertDontSee('Lessons are not open yet.');
+})->with(['/', '/login', '/register']);
+
+it('changes the lower part of the start page once Module 1 is published', function () {
+    $this->get('/')->assertSee('Lessons open later.')->assertSee('Module 1 is being built first.');
+
+    publishModuleOne();
+
+    $this->get('/')
+        ->assertSee('Module 1 is ready. The other modules are still being written.')
+        ->assertDontSee('Lessons open later.')
+        ->assertDontSee('Module 1 is being built first.');
+});
+
 it('offers a signed-in learner Home instead of registration', function () {
     $this->actingAs(User::factory()->create())->get('/')
         ->assertOk()

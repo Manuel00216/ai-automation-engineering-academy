@@ -4,7 +4,7 @@
         'Which accounts do I need?' => 'n8n runs on your own computer. Later you make free accounts for Make and Zapier.',
         'How long does it take?' => 'About 15 weeks at six sessions a week, or 30 weeks at three. These estimates are not tested yet.',
         'What if my work is not right?' => 'Fix it and try again. The checks are there to help you learn.',
-        'Are the lessons ready?' => 'Not yet. Module 1 is being built first.',
+        'Are the lessons ready?' => $hasModule ? 'Module 1 is ready. The other modules are still being written.' : 'Not yet. Module 1 is being built first.',
     ];
 @endphp
 
