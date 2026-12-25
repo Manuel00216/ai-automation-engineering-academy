@@ -6,9 +6,6 @@
         ['Chat', 'chat', 'text-pink-700', 'right-0 bottom-[15%]', '-3s'],
     ];
 
-    // Linked once there is a published module to show, so it never leads to an empty page.
-    $hasModule = \App\Models\CurriculumVersion::latestPublished()?->findModule('M01') !== null;
-
     $wires = [
         ['M62 108C110 110 110 170 160 190', '#4338CA'],
         ['M338 100C290 105 290 170 240 190', '#F59E0B'],
@@ -21,7 +18,7 @@
     <div class="mx-auto flex max-w-[1160px] flex-wrap items-center gap-10 px-5 pb-18 pt-8">
         <div class="flex min-w-0 flex-[1_1_460px] flex-col items-start gap-5 max-[520px]:basis-full">
             <p class="flex items-center gap-2.5 rounded-full bg-[#fff3c4] px-4 py-1.5 text-sm font-bold">
-                <span aria-hidden="true" class="size-2.5 flex-none rounded-full bg-amber-700"></span>In development. Lessons are not open yet.
+                <span aria-hidden="true" class="size-2.5 flex-none rounded-full bg-amber-700"></span>In development. {{ $hasModule ? 'Module 1 is open.' : 'Lessons are not open yet.' }}
             </p>
 
             <h1 class="text-[clamp(40px,5.6vw,66px)] font-extrabold leading-[1.08] tracking-tight">Learn AI automation<br><span class="text-brand">by building it.</span></h1>

@@ -54,6 +54,12 @@ class CurriculumVersion extends Model
             ->first();
     }
 
+    /** Whether the newest published version has this module, so pages can say it is open. */
+    public static function hasPublishedModule(string $key): bool
+    {
+        return self::latestPublished()?->findModule($key) !== null;
+    }
+
     /** The module with this key, such as "M01", if this version has one. */
     public function findModule(string $key): ?Module
     {

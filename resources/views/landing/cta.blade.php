@@ -6,9 +6,9 @@
             <h2 class="mb-1.5 text-[clamp(28px,3.6vw,42px)] font-extrabold leading-tight tracking-tight">Ready to start?</h2>
             <p class="text-lg text-indigo-100">
                 @auth
-                    Your account is ready. Lessons open later.
+                    Your account is ready. {{ $hasModule ? 'Module 1 is open.' : 'Lessons open later.' }}
                 @else
-                    Create your account now. Lessons open later.
+                    Create your account now. {{ $hasModule ? 'Module 1 is open.' : 'Lessons open later.' }}
                 @endauth
             </p>
         </div>

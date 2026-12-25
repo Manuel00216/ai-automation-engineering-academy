@@ -36,6 +36,6 @@
                 </li>
             @endforeach
         </ol>
-        <p class="text-center text-sm text-indigo-200">Example path. Lessons are not open yet.</p>
+        <p class="text-center text-sm text-indigo-200">Example path. {{ \App\Models\CurriculumVersion::hasPublishedModule('M01') ? 'Module 1 is open.' : 'Lessons are not open yet.' }}</p>
     </x-slot:aside>
 </x-layouts.auth>
